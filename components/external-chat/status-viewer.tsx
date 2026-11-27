@@ -216,7 +216,7 @@ export default function StatusViewer({
             There are no status updates to show right now.
           </p>
           {onCreateStatus && (
-            <Button onClick={onCreateStatus} className="bg-[#25D366] hover:bg-[#128C7E] text-white">
+            <Button onClick={onCreateStatus} className="bg-[#2563EB] hover:bg-[#128C7E] text-white">
               Add Your Status
             </Button>
           )}
@@ -383,7 +383,7 @@ export default function StatusViewer({
             )}
             {comments.map(comment => (
               <div key={comment.id} className="flex gap-3">
-                <div className="h-8 w-8 rounded-full overflow-hidden bg-[#25D366]/15 flex-shrink-0 flex items-center justify-center">
+                <div className="h-8 w-8 rounded-full overflow-hidden bg-[#2563EB]/15 flex-shrink-0 flex items-center justify-center">
                   {comment.author.imageUrl ? (
                     <NextImage
                       src={comment.author.imageUrl}
@@ -393,7 +393,7 @@ export default function StatusViewer({
                       className="h-full w-full object-cover"
                     />
                   ) : (
-                    <span className="text-xs font-semibold text-[#25D366]">
+                    <span className="text-xs font-semibold text-[#2563EB]">
                       {(comment.author.name?.[0] || comment.author.email?.[0] || "U").toUpperCase()}
                     </span>
                   )}
@@ -418,7 +418,7 @@ export default function StatusViewer({
               className="flex-1 bg-[#FFFFFF] dark:bg-[#1F2C33] border-[#E9EDEF] dark:border-[#2A3942] text-foreground placeholder:text-muted-foreground"
               onKeyDown={(e) => e.key === "Enter" && handleComment()}
             />
-            <Button onClick={handleComment} size="icon" className="bg-[#25D366] hover:bg-[#128C7E] text-white">
+            <Button onClick={handleComment} size="icon" className="bg-[#2563EB] hover:bg-[#128C7E] text-white">
               <Send className="h-4 w-4" />
             </Button>
           </div>

@@ -184,7 +184,7 @@ export default function StatusTabContent({ userId, onViewStatus }: StatusTabCont
               size="sm"
               variant="outline"
               onClick={() => setCreatorOpen(true)}
-              className="h-7 gap-1 px-2 text-xs border-[#25D366] text-[#25D366] hover:bg-[#25D366]/10"
+              className="h-7 gap-1 px-2 text-xs border-[#2563EB] text-[#2563EB] hover:bg-[#2563EB]/10"
             >
               <Plus className="h-3.5 w-3.5" /> Add Story
             </Button>
@@ -199,7 +199,7 @@ export default function StatusTabContent({ userId, onViewStatus }: StatusTabCont
                 <div className="h-12 w-12 rounded-full overflow-hidden bg-primary/15 flex items-center justify-center">
                   <Camera className="h-5 w-5 text-muted-foreground" />
                 </div>
-                <div className="absolute -bottom-1 -right-1 h-5 w-5 rounded-full bg-[#25D366] flex items-center justify-center">
+                <div className="absolute -bottom-1 -right-1 h-5 w-5 rounded-full bg-[#2563EB] flex items-center justify-center">
                   <Plus className="h-3 w-3 text-white" />
                 </div>
               </div>
@@ -217,7 +217,7 @@ export default function StatusTabContent({ userId, onViewStatus }: StatusTabCont
                   onClick={() => onViewStatus(ownItem, ownIndex, allCombinedStatuses)}
                 >
                   <div className="relative shrink-0">
-                    <div className="h-11 w-11 rounded-full overflow-hidden bg-primary/15 flex items-center justify-center ring-2 ring-[#25D366]">
+                    <div className="h-11 w-11 rounded-full overflow-hidden bg-primary/15 flex items-center justify-center ring-2 ring-[#2563EB]">
                       {ownItem.attachment?.downloadUrl ? (
                         <NextImage
                           src={ownItem.attachment.downloadUrl}

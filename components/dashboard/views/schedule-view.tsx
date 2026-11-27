@@ -450,26 +450,26 @@ export default function ScheduleView() {
   return (
     <div className="mx-auto max-w-6xl space-y-6 pb-12">
       {/* Header */}
-      <header className="flex flex-col gap-4 border-b border-border/60 pb-5 sm:flex-row sm:items-center sm:justify-between">
+      <header className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-600/10 text-blue-500 border border-blue-500/20">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-600/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 shadow-xs">
             <CalendarDays className="h-5 w-5" />
           </div>
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
               Schedule Meeting
             </h1>
-            <p className="mt-0.5 text-sm text-muted-foreground">
-              Plan secure meetings, send calendar invites, and manage waiting room approvals.
+            <p className="mt-0.5 text-xs sm:text-sm text-muted-foreground">
+              Plan meetings, configure waiting rooms, and automatically invite participants.
             </p>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-muted/50 px-3 py-1.5 font-medium text-foreground/90">
-            <CalendarCheck className="h-3.5 w-3.5 text-blue-500" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-3 py-1.5 font-medium text-foreground">
+            <CalendarCheck className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
             {meetings.length} scheduled
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-muted/50 px-3 py-1.5 font-medium text-foreground/90">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-3 py-1.5 font-medium text-foreground">
             <Users className="h-3.5 w-3.5 text-emerald-500" />
             {totalAttendees} attendees
           </span>
@@ -478,7 +478,7 @@ export default function ScheduleView() {
             size="sm"
             onClick={fetchMeetings}
             disabled={isLoading}
-            className="h-8 rounded-full border-border/70 px-3 text-xs hover:bg-muted"
+            className="h-8 rounded-full border-border px-3 text-xs hover:bg-muted"
           >
             <RefreshCw className={`mr-1.5 h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} />
             Refresh
@@ -495,20 +495,20 @@ export default function ScheduleView() {
 
       <section className="grid items-start gap-6 lg:grid-cols-[360px_minmax(0,1fr)]">
         {/* Left Side: Compact Calendar & Schedule Feed */}
-        <Card className="border-border/80 bg-card/90 shadow-sm">
-          <CardHeader className="pb-3">
-            <CardTitle className="text-base font-semibold">Select Date</CardTitle>
-            <CardDescription className="text-xs">
+        <Card className="border-border bg-card rounded-2xl shadow-sm overflow-hidden">
+          <CardHeader className="pb-3 border-b border-border/60">
+            <CardTitle className="text-base font-bold text-foreground">Select Date</CardTitle>
+            <CardDescription className="text-xs text-muted-foreground">
               Pick a date to schedule or inspect meetings
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent className="space-y-4 pt-4">
             <div className="flex justify-center">
               <Calendar
                 mode="single"
                 selected={selectedDate}
                 onSelect={(d) => d && setSelectedDate(d)}
-                className="rounded-xl border border-border/70 bg-background/60 p-2"
+                className="rounded-xl border border-border bg-background/60 p-2 shadow-xs"
               />
             </div>
 
@@ -637,10 +637,10 @@ export default function ScheduleView() {
         </Card>
 
         {/* Right Side: Clean Scheduler Form */}
-        <Card className="border-border/80 bg-card/90 shadow-sm">
+        <Card className="border-border bg-card rounded-2xl shadow-sm overflow-hidden">
           <CardHeader className="border-b border-border/60 bg-muted/20 pb-4">
-            <CardTitle className="text-lg font-semibold">New Meeting Schedule</CardTitle>
-            <CardDescription className="text-xs sm:text-sm">
+            <CardTitle className="text-lg font-bold text-foreground">New Meeting Schedule</CardTitle>
+            <CardDescription className="text-xs sm:text-sm text-muted-foreground">
               Configure duration, timezone, invitations, and host moderation controls.
             </CardDescription>
           </CardHeader>
@@ -655,7 +655,7 @@ export default function ScheduleView() {
                   placeholder="e.g. Weekly Product Sync"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="h-10 rounded-lg border-border/80 bg-background/70"
+                  className="h-10 rounded-xl border-border bg-background/80 focus-visible:ring-blue-600"
                 />
               </div>
               <div className="space-y-1.5">
@@ -666,7 +666,7 @@ export default function ScheduleView() {
                   placeholder="e.g. Review deliverables and checklist"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="h-10 rounded-lg border-border/80 bg-background/70"
+                  className="h-10 rounded-xl border-border bg-background/80 focus-visible:ring-blue-600"
                 />
               </div>
             </div>
@@ -982,7 +982,7 @@ export default function ScheduleView() {
                 variant="outline"
                 onClick={handleCancel}
                 disabled={isSubmitting}
-                className="h-10 rounded-lg px-4"
+                className="h-11 rounded-xl px-4 border-border hover:bg-muted"
               >
                 Reset
               </Button>
@@ -990,7 +990,7 @@ export default function ScheduleView() {
                 type="button"
                 onClick={handleScheduleMeeting}
                 disabled={isSubmitting}
-                className="h-10 rounded-lg bg-blue-600 px-6 font-semibold text-white hover:bg-blue-700"
+                className="h-11 rounded-xl bg-blue-600 px-6 font-semibold text-white hover:bg-blue-700 shadow-md shadow-blue-500/20 active:scale-[0.99] transition-transform"
               >
                 {isSubmitting ? (
                   <>

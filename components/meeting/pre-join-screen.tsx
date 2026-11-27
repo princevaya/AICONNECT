@@ -447,14 +447,14 @@ export default function PreJoinScreen({
     const isCompleted = waitState.type === "Completed";
     const isCancelled = waitState.type === "Cancelled";
 
-    let color = "bg-blue-500/10 text-indigo-500 border-indigo-500/20";
+    let color = "bg-blue-500/10 text-blue-500 border-blue-500/20";
     let Icon = Clock;
 
     if (isWaiting) {
       color = "bg-amber-500/10 text-amber-500 border-amber-500/20";
       Icon = Loader2;
     } else if (isCompleted) {
-      color = "bg-zinc-500/10 text-zinc-500 border-zinc-500/20";
+      color = "bg-muted text-muted-foreground border-border";
       Icon = PhoneOff;
     } else if (isCancelled) {
       color = "bg-rose-500/10 text-rose-500 border-rose-500/20";
@@ -463,26 +463,26 @@ export default function PreJoinScreen({
 
     return (
       <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4">
-        <Card className="w-full max-w-md shadow-2xl border-border/80 text-center">
-          <CardHeader className="flex flex-col items-center pb-2">
-            <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${color} mb-3`}>
+        <Card className="w-full max-w-md shadow-xl border-border bg-card text-center rounded-2xl overflow-hidden">
+          <CardHeader className="flex flex-col items-center pb-2 pt-8">
+            <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${color} mb-3`}>
               {isWaiting ? <Loader2 className="h-3 w-3 animate-spin" /> : <Icon className="h-3 w-3" />}
               {waitState.badge}
             </span>
-            <CardTitle className="text-xl font-extrabold tracking-tight mt-1">
+            <CardTitle className="text-xl font-bold tracking-tight text-foreground mt-1">
               {waitState.title}
             </CardTitle>
             <CardDescription className="text-sm text-muted-foreground mt-2 leading-relaxed max-w-xs">
               {waitState.description}
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-6 pt-4 pb-6">
+          <CardContent className="space-y-6 pt-4 pb-8 px-6">
             {isScheduled && (
-              <div className="bg-secondary/40 border rounded-2xl p-6">
-                <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2">
+              <div className="bg-muted/40 border border-border/80 rounded-2xl p-6">
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
                   Starts In
                 </p>
-                <div className="font-mono text-3xl font-extrabold bg-gradient-to-r from-indigo-500 to-purple-600 bg-clip-text text-transparent">
+                <div className="font-mono text-3xl font-extrabold text-blue-600 dark:text-blue-400">
                   {formatCountdown(secondsLeft)}
                 </div>
               </div>
@@ -491,9 +491,9 @@ export default function PreJoinScreen({
             {isWaiting && (
               <div className="flex flex-col items-center py-6">
                 <div className="relative">
-                  <div className="h-16 w-16 rounded-full border-4 border-indigo-500/20 border-t-indigo-500 animate-spin" />
+                  <div className="h-16 w-16 rounded-full border-4 border-blue-500/20 border-t-blue-600 animate-spin" />
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <Loader2 className="h-6 w-6 text-indigo-500 animate-pulse" />
+                    <Loader2 className="h-6 w-6 text-blue-600 animate-pulse" />
                   </div>
                 </div>
                 <p className="text-xs text-muted-foreground mt-4 animate-pulse">
@@ -504,17 +504,17 @@ export default function PreJoinScreen({
 
             {(isCompleted || isCancelled) && (
               <div className="py-6 flex flex-col items-center">
-                <div className="h-12 w-12 rounded-full bg-secondary flex items-center justify-center">
-                  <AlertCircle className="h-6 w-6 text-muted-foreground" />
+                <div className="h-14 w-14 rounded-2xl bg-muted/60 flex items-center justify-center">
+                  <AlertCircle className="h-7 w-7 text-muted-foreground" />
                 </div>
               </div>
             )}
 
             <Button
-              className="w-full mt-4"
+              className="w-full mt-4 h-11 rounded-xl bg-muted text-muted-foreground font-semibold"
               disabled={true}
             >
-              Join Meeting
+              Waiting for Host
             </Button>
           </CardContent>
         </Card>
@@ -524,103 +524,132 @@ export default function PreJoinScreen({
 
   /* ---------- STANDARD PRE-JOIN SCREEN ---------- */
   return (
-    <div className="min-h-screen bg-background px-3 py-4 sm:px-6 sm:py-6">
-      <div className="mx-auto max-w-6xl space-y-5 sm:space-y-6">
-        <header className="flex justify-between items-center border-b pb-4">
-          <div>
-            <h1 className="text-2xl font-bold sm:text-3xl bg-gradient-to-r from-indigo-500 to-purple-600 bg-clip-text text-transparent">
-              Ready to join?
-            </h1>
-            <p className="text-sm text-muted-foreground sm:text-base mt-0.5">
-              Set up your camera and microphone before joining
-            </p>
+    <div className="min-h-screen bg-background px-4 py-6 sm:px-8 sm:py-10 flex flex-col justify-center">
+      <div className="mx-auto w-full max-w-5xl space-y-6">
+        <header className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-border pb-5">
+          <div className="flex items-center gap-3">
+            <div className="h-10 w-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
+              <Video className="h-5 w-5" />
+            </div>
+            <div>
+              <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                Ready to Join?
+              </h1>
+              <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
+                Set up your audio and video before entering the meeting
+              </p>
+            </div>
           </div>
           {meetingDetails && (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border bg-emerald-500/10 text-emerald-500 border-emerald-500/20">
-              <Video className="h-3 w-3" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border bg-emerald-500/10 text-emerald-500 border-emerald-500/20">
+              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
               Live Room
             </span>
           )}
         </header>
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-6">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
           {/* Video Preview */}
-          <div className="lg:col-span-2">
-            <Card className="shadow-lg border-border/80">
-              <CardContent className="p-3 sm:p-6">
-                <div className="relative aspect-video bg-secondary/30 border rounded-lg overflow-hidden flex items-center justify-center">
+          <div className="lg:col-span-7">
+            <Card className="rounded-2xl border-border bg-card shadow-sm overflow-hidden">
+              <CardContent className="p-4 sm:p-5">
+                <div className="relative aspect-video bg-muted/30 border border-border/80 rounded-xl overflow-hidden flex items-center justify-center shadow-inner">
                   {isVideoEnabled ? (
                     <video
                       ref={videoRef}
                       autoPlay
                       playsInline
                       muted
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover scale-x-[-1]"
                     />
                   ) : (
-                    <div className="text-center">
-                      <VideoOff className="h-16 w-16 mx-auto mb-4 text-muted-foreground" />
-                      <p className="text-muted-foreground text-sm font-medium">
-                        Camera is off
+                    <div className="text-center p-6">
+                      <div className="h-16 w-16 rounded-2xl bg-muted/60 flex items-center justify-center mx-auto mb-3">
+                        <VideoOff className="h-8 w-8 text-muted-foreground" />
+                      </div>
+                      <p className="text-foreground font-medium text-sm">
+                        Camera is turned off
+                      </p>
+                      <p className="text-xs text-muted-foreground mt-1">
+                        Turn on your camera to preview your video
                       </p>
                     </div>
                   )}
+
+                  {/* Overlay Controls */}
+                  <div className="absolute bottom-4 inset-x-0 flex justify-center gap-3 z-10">
+                    <Button
+                      variant={isVideoEnabled ? "default" : "outline"}
+                      onClick={toggleVideo}
+                      disabled={mediaBusy}
+                      className={`h-11 w-11 rounded-full p-0 shadow-md transition-all ${
+                        isVideoEnabled
+                          ? "bg-blue-600 hover:bg-blue-700 text-white"
+                          : "bg-card/90 hover:bg-muted text-foreground border-border backdrop-blur-sm"
+                      }`}
+                      title={isVideoEnabled ? "Turn off camera" : "Turn on camera"}
+                    >
+                      {isVideoEnabled ? <Video className="h-5 w-5" /> : <VideoOff className="h-5 w-5 text-rose-500" />}
+                    </Button>
+
+                    <Button
+                      variant={isAudioEnabled ? "default" : "outline"}
+                      onClick={toggleAudio}
+                      disabled={mediaBusy}
+                      className={`h-11 w-11 rounded-full p-0 shadow-md transition-all ${
+                        isAudioEnabled
+                          ? "bg-blue-600 hover:bg-blue-700 text-white"
+                          : "bg-card/90 hover:bg-muted text-foreground border-border backdrop-blur-sm"
+                      }`}
+                      title={isAudioEnabled ? "Mute microphone" : "Unmute microphone"}
+                    >
+                      {isAudioEnabled ? <Mic className="h-5 w-5" /> : <MicOff className="h-5 w-5 text-rose-500" />}
+                    </Button>
+                  </div>
                 </div>
 
-                <div className="mt-4 flex justify-center gap-3 sm:mt-6 sm:gap-4">
-                  <Button
-                    variant={isVideoEnabled ? "default" : "outline"}
-                    onClick={toggleVideo}
-                    disabled={mediaBusy}
-                    className="w-12 h-12 rounded-full p-0"
-                  >
-                    {isVideoEnabled ? <Video /> : <VideoOff />}
-                  </Button>
-
-                  <Button
-                    variant={isAudioEnabled ? "default" : "outline"}
-                    onClick={toggleAudio}
-                    disabled={mediaBusy}
-                    className="w-12 h-12 rounded-full p-0"
-                  >
-                    {isAudioEnabled ? <Mic /> : <MicOff />}
-                  </Button>
+                <div className="mt-4 flex items-center justify-between text-xs text-muted-foreground px-1">
+                  <span>Microphone: {isAudioEnabled ? "Active" : "Muted"}</span>
+                  <span>Camera: {isVideoEnabled ? "Active" : "Off"}</span>
                 </div>
               </CardContent>
             </Card>
           </div>
 
-          {/* Right Panel */}
-          <div className="space-y-6">
-            <Card className="shadow-lg border-border/80">
-              <CardHeader>
-                <CardTitle className="text-lg font-bold">
-                  {isHost ? "Start Meeting" : "Join Meeting"}
+          {/* Right Panel / Join Card */}
+          <div className="lg:col-span-5 space-y-4">
+            <Card className="rounded-2xl border-border bg-card shadow-sm">
+              <CardHeader className="pb-3 border-b border-border/60">
+                <CardTitle className="text-base sm:text-lg font-bold text-foreground">
+                  {isHost ? "Host Meeting" : "Join Details"}
                 </CardTitle>
+                <CardDescription className="text-xs text-muted-foreground">
+                  Enter your name to be identified in the meeting
+                </CardDescription>
               </CardHeader>
-              <CardContent className="space-y-4">
-                <div>
-                  <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                    Display Name
+              <CardContent className="space-y-4 pt-4">
+                <div className="space-y-1.5">
+                  <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                    Your Display Name
                   </Label>
                   <Input
                     value={participantName}
                     onChange={(e) => setParticipantName(e.target.value)}
-                    placeholder="Enter display name"
-                    className="mt-1 focus-visible:ring-indigo-500"
+                    placeholder="e.g. Sarah Connor"
+                    className="h-10 rounded-xl border-border bg-background/80 focus-visible:ring-blue-600"
                   />
                 </div>
 
-                <div>
-                  <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                <div className="space-y-1.5">
+                  <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                     Room Code
                   </Label>
-                  <div className="mt-1 flex gap-2">
+                  <div className="flex gap-2">
                     <Input
                       value={roomName}
                       disabled={true}
                       onChange={(e) => setRoomName(e.target.value)}
-                      className="bg-secondary/40 font-mono"
+                      className="h-10 font-mono text-xs rounded-xl bg-muted/40 border-border"
                     />
                     <Button
                       size="sm"
@@ -629,70 +658,82 @@ export default function PreJoinScreen({
                         void copyToClipboard(roomName.trim(), "Room code copied.");
                       }}
                       disabled={!roomName.trim()}
-                      className="hover:bg-secondary shrink-0"
+                      className="h-10 px-3 rounded-xl border-border hover:bg-muted shrink-0 text-xs"
                     >
                       Copy
                     </Button>
                   </div>
 
                   {isHost && meetingCode && (
-                    <>
-                      <p className="text-xs mt-2 font-medium text-muted-foreground">
-                        Room ID: <span className="font-mono text-foreground font-bold">{meetingCode}</span>
+                    <div className="mt-3 p-3 rounded-xl border border-border/70 bg-muted/20 space-y-2">
+                      <p className="text-xs font-medium text-muted-foreground flex items-center justify-between">
+                        <span>Invite link for participants:</span>
                       </p>
-
-                      <div className="mt-3 flex gap-2">
-                        <Input value={inviteLink} readOnly className="text-xs font-mono bg-secondary/40" />
+                      <div className="flex gap-2">
+                        <Input
+                          value={inviteLink}
+                          readOnly
+                          className="h-9 text-xs font-mono rounded-lg bg-background/80 border-border"
+                        />
                         <Button
                           size="sm"
                           onClick={() => {
                             void copyToClipboard(inviteLink, "Invite link copied.");
                           }}
-                          className="bg-indigo-600 text-white hover:bg-indigo-700 shrink-0"
+                          className="h-9 px-3 rounded-lg bg-blue-600 text-white hover:bg-blue-700 shrink-0 text-xs font-semibold"
                         >
                           Copy
                         </Button>
                       </div>
-                    </>
+                    </div>
                   )}
                 </div>
 
                 {/* Password Passcode input if required */}
                 {meetingDetails?.meetingPassword && !isHost && (
-                  <div className="transition-all duration-300">
-                    <Label className="text-xs font-bold uppercase tracking-wider text-amber-600 flex items-center gap-1">
-                      <Key className="h-3 w-3" />
-                      Passcode Password Required
+                  <div className="space-y-1.5 pt-1">
+                    <Label className="text-xs font-semibold text-amber-500 uppercase tracking-wider flex items-center gap-1.5">
+                      <Key className="h-3.5 w-3.5" />
+                      Meeting Passcode Required
                     </Label>
                     <Input
                       type="password"
-                      placeholder="Enter meeting password passcode"
+                      placeholder="Enter room passcode"
                       value={passwordInput}
                       onChange={(e) => setPasswordInput(e.target.value)}
-                      className="mt-1 focus-visible:ring-amber-500 border-amber-300 bg-amber-500/[0.02]"
+                      className="h-10 rounded-xl border-amber-500/40 bg-amber-500/5 focus-visible:ring-amber-500"
                     />
                   </div>
                 )}
 
                 {joinError ? (
-                  <div className="flex items-center gap-2 border border-red-200 bg-red-50 p-3 rounded-lg text-xs text-red-700 font-medium">
+                  <div className="flex items-center gap-2 border border-rose-500/30 bg-rose-500/10 p-3 rounded-xl text-xs text-rose-500 font-medium">
                     <AlertCircle className="h-4 w-4 shrink-0" />
                     <span>{joinError}</span>
                   </div>
                 ) : null}
-                {joinMessage ? <p className="text-xs text-emerald-600 font-semibold">{joinMessage}</p> : null}
-                {copyMessage ? <p className="text-xs text-muted-foreground font-medium">{copyMessage}</p> : null}
+
+                {joinMessage ? (
+                  <div className="flex items-center gap-2 border border-emerald-500/30 bg-emerald-500/10 p-3 rounded-xl text-xs text-emerald-500 font-semibold">
+                    <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
+                    <span>{joinMessage}</span>
+                  </div>
+                ) : null}
+
+                {copyMessage ? (
+                  <p className="text-xs text-muted-foreground font-medium text-center">{copyMessage}</p>
+                ) : null}
+
+                <Button
+                  className="w-full h-11 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-md shadow-blue-500/20 text-sm mt-2 transition-transform active:scale-[0.99]"
+                  onClick={handleJoinMeeting}
+                  disabled={waitingForApproval || mediaBusy}
+                >
+                  {waitingForApproval ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                  {isHost ? "Start Meeting as Host" : "Join Meeting"}
+                </Button>
               </CardContent>
             </Card>
-
-            <Button
-              className="w-full h-11 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-lg shadow-indigo-500/20"
-              onClick={handleJoinMeeting}
-              disabled={waitingForApproval || mediaBusy}
-            >
-              {waitingForApproval ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-              {isHost ? "Start Meeting" : "Join Meeting"}
-            </Button>
           </div>
         </div>
       </div>

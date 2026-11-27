@@ -269,13 +269,13 @@ export default function DirectCallModal({ roomCode, callType, targetUser, onClos
     <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/80 p-4">
       <div className="w-full max-w-md rounded-2xl border border-border/70 bg-[#FFFFFF] dark:bg-[#1F2C33] p-6 backdrop-blur-xl shadow-2xl">
         <div className="mb-4 text-center">
-          <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-[#25D366]/20">
+          <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-[#2563EB]/20">
             {status === "initiating" || status === "ringing" ? (
-              <Loader2 className="h-10 w-10 animate-spin text-[#25D366]" />
+              <Loader2 className="h-10 w-10 animate-spin text-[#2563EB]" />
             ) : status === "rejected" || status === "missed" || status === "error" || status === "ended" ? (
               <AlertCircle className="h-10 w-10 text-red-500" />
             ) : status === "connected" ? (
-              <Check className="h-10 w-10 text-[#25D366]" />
+              <Check className="h-10 w-10 text-[#2563EB]" />
             ) : callType === "video" ? (
               <Video className="h-10 w-10 text-foreground" />
             ) : (
@@ -311,7 +311,7 @@ export default function DirectCallModal({ roomCode, callType, targetUser, onClos
                 variant={videoEnabled ? "default" : "outline"}
                 size="icon"
                 onClick={toggleVideo}
-                className={`rounded-full h-10 w-10 ${videoEnabled ? "bg-[#25D366] hover:bg-[#128C7E] text-white" : ""}`}
+                className={`rounded-full h-10 w-10 ${videoEnabled ? "bg-[#2563EB] hover:bg-[#128C7E] text-white" : ""}`}
                 title={videoEnabled ? "Turn off camera" : "Turn on camera"}
               >
                 {videoEnabled ? <Video className="h-4 w-4" /> : <VideoOff className="h-4 w-4" />}
@@ -321,7 +321,7 @@ export default function DirectCallModal({ roomCode, callType, targetUser, onClos
                 variant={audioEnabled ? "default" : "outline"}
                 size="icon"
                 onClick={toggleAudio}
-                className={`rounded-full h-10 w-10 ${audioEnabled ? "bg-[#25D366] hover:bg-[#128C7E] text-white" : ""}`}
+                className={`rounded-full h-10 w-10 ${audioEnabled ? "bg-[#2563EB] hover:bg-[#128C7E] text-white" : ""}`}
                 title={audioEnabled ? "Mute microphone" : "Unmute microphone"}
               >
                 {audioEnabled ? <Mic className="h-4 w-4" /> : <MicOff className="h-4 w-4" />}
@@ -337,7 +337,7 @@ export default function DirectCallModal({ roomCode, callType, targetUser, onClos
               variant={audioEnabled ? "default" : "outline"}
               size="sm"
               onClick={toggleAudio}
-              className={`rounded-full ${audioEnabled ? "bg-[#25D366] hover:bg-[#128C7E] text-white" : ""}`}
+              className={`rounded-full ${audioEnabled ? "bg-[#2563EB] hover:bg-[#128C7E] text-white" : ""}`}
             >
               {audioEnabled ? <Mic className="mr-1.5 h-4 w-4" /> : <MicOff className="mr-1.5 h-4 w-4" />}
               {audioEnabled ? "Mic Ready" : "Mic Muted"}
@@ -350,7 +350,7 @@ export default function DirectCallModal({ roomCode, callType, targetUser, onClos
             <Button type="button" variant="outline" className="flex-1" onClick={() => void cancelCall()}>
               Cancel
             </Button>
-            <Button type="button" className="flex-1 bg-[#25D366] hover:bg-[#128C7E] text-white" onClick={() => void startCall()}>
+            <Button type="button" className="flex-1 bg-[#2563EB] hover:bg-[#128C7E] text-white" onClick={() => void startCall()}>
               <Phone className="mr-2 h-4 w-4" /> Start Call
             </Button>
           </div>

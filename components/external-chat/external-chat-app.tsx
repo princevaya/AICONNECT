@@ -3304,7 +3304,7 @@ export default function ExternalChatApp() {
         <div className="relative flex items-center">
           <Search className="pointer-events-none absolute left-3 h-4 w-4 text-[#54656F] dark:text-[#8696A0]" />
           <Input
-            className="h-9 rounded-lg border-0 bg-[#F0F2F5] dark:bg-[#202C33] pl-9 pr-8 text-sm text-[#111B21] dark:text-[#E9EDEF] placeholder:text-[#667781] dark:placeholder:text-[#8696A0] focus-visible:ring-1 focus-visible:ring-[#00A884]"
+            className="h-9 rounded-lg border-0 bg-[#F0F2F5] dark:bg-[#202C33] pl-9 pr-8 text-sm text-[#111B21] dark:text-[#E9EDEF] placeholder:text-[#667781] dark:placeholder:text-[#8696A0] focus-visible:ring-1 focus-visible:ring-[#2563EB]"
             value={directorySearch}
             onChange={(e) => setDirectorySearch(e.target.value)}
             placeholder="Search app members by name or email"
@@ -3325,7 +3325,7 @@ export default function ExternalChatApp() {
       <div className="flex-1 overflow-y-auto px-2 pb-3 space-y-3">
         {incoming.length > 0 ? (
           <div className="space-y-1">
-            <p className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#00A884]">
+            <p className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#2563EB]">
               Friend Requests ({incoming.length})
             </p>
             {incoming.map((r) => (
@@ -3337,7 +3337,7 @@ export default function ExternalChatApp() {
                   <UserAvatar
                     user={r.sender}
                     className="h-9 w-9 shrink-0 rounded-full object-cover"
-                    fallbackClassName="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#00A884]/15 text-xs font-semibold text-[#00A884]"
+                    fallbackClassName="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#2563EB]/15 text-xs font-semibold text-[#2563EB]"
                   />
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium text-[#111B21] dark:text-[#E9EDEF]">
@@ -3352,7 +3352,7 @@ export default function ExternalChatApp() {
                   <Button
                     size="sm"
                     onClick={() => void actRequest(r.id, "accept")}
-                    className="h-7 px-2.5 text-xs bg-[#00A884] hover:bg-[#008f6f] text-white"
+                    className="h-7 px-2.5 text-xs bg-[#2563EB] hover:bg-[#1D4ED8] text-white"
                   >
                     <Check className="h-3 w-3 mr-1" /> Accept
                   </Button>
@@ -3373,14 +3373,14 @@ export default function ExternalChatApp() {
 
         <div className="space-y-1">
           <div className="flex items-center justify-between px-2 py-1">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#00A884]">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#2563EB]">
               App Members ({directoryUsers.length})
             </p>
             <button
               type="button"
               onClick={() => void loadDirectory(directorySearch, true)}
               disabled={loadingDirectory}
-              className="inline-flex items-center gap-1 text-[11px] text-[#54656F] dark:text-[#AEBAC1] hover:text-[#00A884]"
+              className="inline-flex items-center gap-1 text-[11px] text-[#54656F] dark:text-[#AEBAC1] hover:text-[#2563EB]"
             >
               <RefreshCw className={`h-3 w-3 ${loadingDirectory ? "animate-spin" : ""}`} />
               Refresh
@@ -3389,7 +3389,7 @@ export default function ExternalChatApp() {
 
           {loadingDirectory && directoryUsers.length === 0 ? (
             <div className="flex items-center justify-center py-6 text-xs text-[#667781] dark:text-[#AEBAC1]">
-              <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#00A884]" />
+              <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#2563EB]" />
               Loading logged-in members...
             </div>
           ) : null}
@@ -3413,7 +3413,7 @@ export default function ExternalChatApp() {
                   <UserAvatar
                     user={u}
                     className="h-9 w-9 shrink-0 rounded-full object-cover"
-                    fallbackClassName="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#00A884]/15 text-xs font-semibold text-[#00A884]"
+                    fallbackClassName="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#2563EB]/15 text-xs font-semibold text-[#2563EB]"
                   />
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium text-[#111B21] dark:text-[#E9EDEF]">
@@ -3430,7 +3430,7 @@ export default function ExternalChatApp() {
                       size="sm"
                       variant="outline"
                       onClick={() => void startDirectMessageWithUser(u)}
-                      className="h-7 px-2.5 text-xs border-[#00A884] text-[#00A884] hover:bg-[#00A884]/10"
+                      className="h-7 px-2.5 text-xs border-[#2563EB] text-[#2563EB] hover:bg-[#2563EB]/10"
                     >
                       <MessageSquare className="h-3 w-3 mr-1" /> Chat
                     </Button>
@@ -3438,7 +3438,7 @@ export default function ExternalChatApp() {
                     <Button
                       size="sm"
                       onClick={() => void actRequest(rel.requestId, "accept")}
-                      className="h-7 px-2.5 text-xs bg-[#00A884] hover:bg-[#008f6f] text-white"
+                      className="h-7 px-2.5 text-xs bg-[#2563EB] hover:bg-[#1D4ED8] text-white"
                     >
                       Accept
                     </Button>
@@ -3450,7 +3450,7 @@ export default function ExternalChatApp() {
                     <Button
                       size="sm"
                       onClick={() => void sendRequest(u.clerkId)}
-                      className="h-7 px-2.5 text-xs bg-[#00A884] hover:bg-[#008f6f] text-white"
+                      className="h-7 px-2.5 text-xs bg-[#2563EB] hover:bg-[#1D4ED8] text-white"
                     >
                       <UserPlus className="h-3 w-3 mr-1" /> Add Friend
                     </Button>
@@ -3547,13 +3547,13 @@ export default function ExternalChatApp() {
                   }}
                   className={`relative flex h-10 w-10 items-center justify-center rounded-full transition-colors ${
                     active
-                      ? "bg-[#D9FDD3] text-[#008069] dark:bg-[#00A884]/20 dark:text-[#00A884]"
+                      ? "bg-[#D9FDD3] text-[#1D4ED8] dark:bg-[#2563EB]/20 dark:text-[#2563EB]"
                       : "text-[#54656F] dark:text-[#AEBAC1] hover:bg-black/5 dark:hover:bg-white/10"
                   }`}
                 >
                   <Icon className="h-5 w-5" />
                   {tab.badge > 0 ? (
-                    <span className="absolute -right-0.5 -top-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#25D366] px-1 text-[10px] font-semibold text-[#111B21]">
+                    <span className="absolute -right-0.5 -top-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#2563EB] px-1 text-[10px] font-semibold text-[#111B21]">
                       {tab.badge > 99 ? "99+" : tab.badge}
                     </span>
                   ) : null}
@@ -3570,13 +3570,13 @@ export default function ExternalChatApp() {
               }}
               className={`relative flex h-10 w-10 items-center justify-center rounded-full transition-colors ${
                 starredPanelOpen
-                  ? "bg-[#D9FDD3] text-[#008069] dark:bg-[#00A884]/20 dark:text-[#00A884]"
+                  ? "bg-[#D9FDD3] text-[#1D4ED8] dark:bg-[#2563EB]/20 dark:text-[#2563EB]"
                   : "text-[#54656F] dark:text-[#AEBAC1] hover:bg-black/5 dark:hover:bg-white/10"
               }`}
             >
               <Star className="h-5 w-5" />
               {serverStarred.length > 0 || bookmarkedMessages.length > 0 ? (
-                <span className="absolute -right-0.5 -top-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#25D366] px-1 text-[10px] font-semibold text-[#111B21]">
+                <span className="absolute -right-0.5 -top-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#2563EB] px-1 text-[10px] font-semibold text-[#111B21]">
                   {(serverStarred.length || bookmarkedMessages.length) > 9 ? "9+" : serverStarred.length || bookmarkedMessages.length}
                 </span>
               ) : null}
@@ -3591,13 +3591,13 @@ export default function ExternalChatApp() {
               onClick={() => setNotificationsOpen((v) => !v)}
               className={`relative flex h-10 w-10 items-center justify-center rounded-full transition-colors ${
                 notificationsOpen
-                  ? "bg-[#D9FDD3] text-[#008069] dark:bg-[#00A884]/20 dark:text-[#00A884]"
+                  ? "bg-[#D9FDD3] text-[#1D4ED8] dark:bg-[#2563EB]/20 dark:text-[#2563EB]"
                   : "text-[#54656F] dark:text-[#AEBAC1] hover:bg-black/5 dark:hover:bg-white/10"
               }`}
             >
               <Bell className="h-5 w-5" />
               {inAppNotifications.length > 0 ? (
-                <span className="absolute -right-0.5 -top-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#25D366] px-1 text-[10px] font-semibold text-[#111B21]">
+                <span className="absolute -right-0.5 -top-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#2563EB] px-1 text-[10px] font-semibold text-[#111B21]">
                   {inAppNotifications.length > 9 ? "9+" : inAppNotifications.length}
                 </span>
               ) : null}
@@ -3608,12 +3608,12 @@ export default function ExternalChatApp() {
               onClick={() => setProfileSettingsOpen(true)}
               title="Profile, Wallpaper & E2EE Settings"
               aria-label="Open Profile & Settings"
-              className="h-9 w-9 overflow-hidden rounded-full border border-[#D1D7DB] dark:border-[#2A3942] bg-[#00A884]/15 transition hover:ring-2 hover:ring-[#00A884]/50"
+              className="h-9 w-9 overflow-hidden rounded-full border border-[#D1D7DB] dark:border-[#2A3942] bg-[#2563EB]/15 transition hover:ring-2 hover:ring-[#2563EB]/50"
             >
               <UserAvatar
                 user={selfUser || { id: "self", clerkId: "self", name: "You", email: null, imageUrl: profileImageUrl }}
                 className="h-full w-full object-cover"
-                fallbackClassName="flex h-full w-full items-center justify-center text-xs font-semibold text-[#00A884]"
+                fallbackClassName="flex h-full w-full items-center justify-center text-xs font-semibold text-[#2563EB]"
               />
             </button>
           </div>
@@ -3637,7 +3637,7 @@ export default function ExternalChatApp() {
                 size="sm"
                 onClick={() => setCreateGroupOpen(true)}
                 title="Create new group"
-                className="h-8 gap-1 rounded-full px-2.5 text-xs font-medium text-[#00A884] hover:bg-[#00A884]/10"
+                className="h-8 gap-1 rounded-full px-2.5 text-xs font-medium text-[#2563EB] hover:bg-[#2563EB]/10"
               >
                 <PlusCircle className="h-4 w-4" />
                 <span>Group</span>
@@ -3666,7 +3666,7 @@ export default function ExternalChatApp() {
                     onClick={() => setCallHistoryFilter(f)}
                     className={`rounded-full px-2.5 py-0.5 text-[11px] capitalize transition ${
                       callHistoryFilter === f
-                        ? "bg-[#D9FDD3] text-[#008069] font-medium dark:bg-[#0A332C] dark:text-[#00A884]"
+                        ? "bg-[#D9FDD3] text-[#1D4ED8] font-medium dark:bg-[#0A332C] dark:text-[#2563EB]"
                         : "bg-[#F0F2F5] text-[#54656F] dark:bg-[#202C33] dark:text-[#AEBAC1]"
                     }`}
                   >
@@ -3677,7 +3677,7 @@ export default function ExternalChatApp() {
               <div className="flex-1 overflow-y-auto">
                 {loadingCalls ? (
                   <div className="flex items-center text-xs text-[#667781] dark:text-[#AEBAC1] py-4 justify-center">
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#00A884]" /> Loading call log...
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#2563EB]" /> Loading call log...
                   </div>
                 ) : null}
                 {callHistory
@@ -3701,7 +3701,7 @@ export default function ExternalChatApp() {
                         className="flex items-center justify-between gap-2 border-b border-[#F0F2F5] dark:border-[#222D34]/60 px-2 py-2.5 hover:bg-[#F5F6F6] dark:hover:bg-[#202C33]"
                       >
                         <div className="flex min-w-0 items-center gap-2.5">
-                          <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${c.status === "missed" ? "bg-red-500/15 text-red-500" : "bg-[#00A884]/15 text-[#00A884]"}`}>
+                          <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${c.status === "missed" ? "bg-red-500/15 text-red-500" : "bg-[#2563EB]/15 text-[#2563EB]"}`}>
                             {c.status === "missed" ? (
                               <PhoneMissed className="h-4 w-4" />
                             ) : isOutgoing ? (
@@ -3730,7 +3730,7 @@ export default function ExternalChatApp() {
                               setActiveCall({ type: c.type, targetUser: peerMember });
                             }}
                             title={`Call back (${c.type})`}
-                            className="h-8 w-8 p-0 shrink-0 rounded-full text-[#00A884] hover:bg-[#00A884]/10"
+                            className="h-8 w-8 p-0 shrink-0 rounded-full text-[#2563EB] hover:bg-[#2563EB]/10"
                           >
                             {c.type === "video" ? <Video className="h-4 w-4" /> : <Phone className="h-4 w-4" />}
                           </Button>
@@ -3759,7 +3759,7 @@ export default function ExternalChatApp() {
                   <Search className="pointer-events-none absolute left-3 h-4 w-4 text-[#54656F] dark:text-[#8696A0]" />
                   <Input
                     id="whatsapp-sidebar-search"
-                    className="h-9 rounded-lg border-0 bg-[#F0F2F5] dark:bg-[#202C33] pl-9 pr-8 text-sm text-[#111B21] dark:text-[#E9EDEF] placeholder:text-[#667781] dark:placeholder:text-[#8696A0] focus-visible:ring-1 focus-visible:ring-[#00A884]"
+                    className="h-9 rounded-lg border-0 bg-[#F0F2F5] dark:bg-[#202C33] pl-9 pr-8 text-sm text-[#111B21] dark:text-[#E9EDEF] placeholder:text-[#667781] dark:placeholder:text-[#8696A0] focus-visible:ring-1 focus-visible:ring-[#2563EB]"
                     value={desktopChatSearch || query}
                     onChange={(e) => {
                       const val = e.target.value;
@@ -3783,7 +3783,7 @@ export default function ExternalChatApp() {
                   ) : null}
                 </div>
                 {selectedGroupMemberIds.length > 0 ? (
-                  <div className="mt-1.5 flex items-center justify-between rounded-md bg-[#D9FDD3]/60 dark:bg-[#0A332C]/60 px-2.5 py-1 text-[11px] text-[#008069] dark:text-[#00A884]">
+                  <div className="mt-1.5 flex items-center justify-between rounded-md bg-[#D9FDD3]/60 dark:bg-[#0A332C]/60 px-2.5 py-1 text-[11px] text-[#1D4ED8] dark:text-[#2563EB]">
                     <span>{selectedGroupMemberIds.length} selected for group</span>
                     <button type="button" onClick={() => setCreateGroupOpen(true)} className="font-semibold underline">
                       Create Group
@@ -3799,7 +3799,7 @@ export default function ExternalChatApp() {
               <div className="flex-1 overflow-y-auto">
                 {query.trim() ? (
                   <div className="border-b border-[#E9EDEF] dark:border-[#222D34] pb-2 mb-1">
-                    <p className="px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#00A884]">
+                    <p className="px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#2563EB]">
                       People &amp; Directory
                     </p>
                     {searching ? <p className="px-4 py-1 text-xs text-[#667781] dark:text-[#AEBAC1]">Searching...</p> : null}
@@ -3820,7 +3820,7 @@ export default function ExternalChatApp() {
                               variant={selectedGroupMemberIds.includes(u.clerkId) ? "default" : "ghost"}
                               onClick={() => toggleGroupMember(u.clerkId)}
                               title="Add to new group selection"
-                              className={`h-7 w-7 p-0 ${selectedGroupMemberIds.includes(u.clerkId) ? "bg-[#00A884] hover:bg-[#008f6f] text-white" : "text-[#54656F] dark:text-[#AEBAC1]"}`}
+                              className={`h-7 w-7 p-0 ${selectedGroupMemberIds.includes(u.clerkId) ? "bg-[#2563EB] hover:bg-[#1D4ED8] text-white" : "text-[#54656F] dark:text-[#AEBAC1]"}`}
                             >
                               <PlusCircle className="h-3.5 w-3.5" />
                             </Button>
@@ -3829,7 +3829,7 @@ export default function ExternalChatApp() {
                                 size="sm"
                                 variant="outline"
                                 onClick={() => void startDirectMessageWithUser(u)}
-                                className="h-7 px-2 text-xs border-[#00A884] text-[#00A884] hover:bg-[#00A884]/10"
+                                className="h-7 px-2 text-xs border-[#2563EB] text-[#2563EB] hover:bg-[#2563EB]/10"
                                 title="Open chat"
                               >
                                 Chat
@@ -3839,7 +3839,7 @@ export default function ExternalChatApp() {
                                 size="sm"
                                 variant="outline"
                                 onClick={() => void actRequest(rel.requestId, "accept")}
-                                className="h-7 px-2 text-xs border-[#00A884] text-[#00A884] hover:bg-[#00A884]/10"
+                                className="h-7 px-2 text-xs border-[#2563EB] text-[#2563EB] hover:bg-[#2563EB]/10"
                               >
                                 Accept
                               </Button>
@@ -3852,7 +3852,7 @@ export default function ExternalChatApp() {
                                 size="sm"
                                 variant="outline"
                                 onClick={() => void sendRequest(u.clerkId)}
-                                className="h-7 px-2 text-xs border-[#00A884] text-[#00A884] hover:bg-[#00A884]/10"
+                                className="h-7 px-2 text-xs border-[#2563EB] text-[#2563EB] hover:bg-[#2563EB]/10"
                                 title="Send message request"
                               >
                                 <UserPlus className="h-3 w-3 mr-1" /> Request
@@ -3867,7 +3867,7 @@ export default function ExternalChatApp() {
 
                 {loadingRooms ? (
                   <div className="flex items-center px-4 py-4 text-sm text-[#667781] dark:text-[#AEBAC1]">
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#00A884]" />Loading chats...
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#2563EB]" />Loading chats...
                   </div>
                 ) : null}
                 {!loadingRooms && filteredRooms.length === 0 ? (
@@ -3902,7 +3902,7 @@ export default function ExternalChatApp() {
                     >
                       <div className="flex items-center gap-3">
                         <div className="relative shrink-0">
-                          <div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-[#00A884]/15 text-sm font-semibold text-[#00A884]">
+                          <div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-[#2563EB]/15 text-sm font-semibold text-[#2563EB]">
                             {roomAvatarImage(room, selfUserId) ? (
                               <img src={roomAvatarImage(room, selfUserId) || ""} alt={room.name} className="h-full w-full object-cover" />
                             ) : (
@@ -3928,10 +3928,10 @@ export default function ExternalChatApp() {
                                   starred ? "opacity-100" : "opacity-0 group-hover:opacity-100"
                                 } transition-opacity`}
                               >
-                                <Pin className={`h-3.5 w-3.5 ${starred ? "text-[#00A884]" : ""}`} />
+                                <Pin className={`h-3.5 w-3.5 ${starred ? "text-[#2563EB]" : ""}`} />
                               </button>
                               {room.unreadCount > 0 ? (
-                                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#25D366] px-1.5 text-[11px] font-semibold text-[#111B21]">
+                                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#2563EB] px-1.5 text-[11px] font-semibold text-[#111B21]">
                                   {room.unreadCount}
                                 </span>
                               ) : null}
@@ -3949,7 +3949,7 @@ export default function ExternalChatApp() {
                   <div className="border-t border-[#E9EDEF] dark:border-[#222D34] bg-[#F0F2F5]/30 dark:bg-[#202C33]/30 p-3">
                     <button
                       type="button"
-                      className="mb-2 flex w-full items-center justify-between text-left text-xs font-semibold uppercase tracking-wide text-[#00A884]"
+                      className="mb-2 flex w-full items-center justify-between text-left text-xs font-semibold uppercase tracking-wide text-[#2563EB]"
                       onClick={() => setArchivedOpen((v) => !v)}
                     >
                       <span>Archived ({archivedRooms.length})</span>
@@ -3972,7 +3972,7 @@ export default function ExternalChatApp() {
                               </button>
                               <div className="mt-2 flex items-center gap-1">
                                 {canUnarchive ? (
-                                  <Button size="sm" variant="outline" onClick={() => void toggleArchiveRoom(false, room.code)} className="border-[#00A884] text-[#00A884] hover:bg-[#00A884]/10">
+                                  <Button size="sm" variant="outline" onClick={() => void toggleArchiveRoom(false, room.code)} className="border-[#2563EB] text-[#2563EB] hover:bg-[#2563EB]/10">
                                     Unarchive
                                   </Button>
                                 ) : null}
@@ -4026,7 +4026,7 @@ export default function ExternalChatApp() {
                   className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
                 >
                   <div className="relative shrink-0">
-                    <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-[#00A884]/15 text-xs font-semibold text-[#00A884]">
+                    <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-[#2563EB]/15 text-xs font-semibold text-[#2563EB]">
                       {activeRoom && roomAvatarImage(activeRoom, selfUserId) ? (
                         <img src={roomAvatarImage(activeRoom, selfUserId) || ""} alt={activeRoom.name} className="h-full w-full object-cover" />
                       ) : (
@@ -4041,7 +4041,7 @@ export default function ExternalChatApp() {
                         {activeRoom?.name || "AI Connect"}
                       </p>
                       {activeRoom?.e2eeEnabled ? (
-                        <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-[#00A884]/15 px-1.5 py-0.5 text-[10px] font-medium text-[#00A884]" title="End-to-End Encrypted">
+                        <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-[#2563EB]/15 px-1.5 py-0.5 text-[10px] font-medium text-[#2563EB]" title="End-to-End Encrypted">
                           <Lock className="h-2.5 w-2.5" /> E2EE
                         </span>
                       ) : null}
@@ -4063,7 +4063,7 @@ export default function ExternalChatApp() {
                     onClick={() => void toggleRoomE2ee()}
                     title={activeRoom.e2eeEnabled ? "Disable End-to-End Encryption" : "Enable End-to-End Encryption"}
                     aria-label={activeRoom.e2eeEnabled ? "Disable E2EE" : "Enable E2EE"}
-                    className={`h-8 w-8 rounded-full ${activeRoom.e2eeEnabled ? "bg-[#00A884]/15 text-[#00A884]" : "text-[#54656F] dark:text-[#AEBAC1] hover:bg-black/5 dark:hover:bg-white/10"}`}
+                    className={`h-8 w-8 rounded-full ${activeRoom.e2eeEnabled ? "bg-[#2563EB]/15 text-[#2563EB]" : "text-[#54656F] dark:text-[#AEBAC1] hover:bg-black/5 dark:hover:bg-white/10"}`}
                   >
                     {activeRoom.e2eeEnabled ? <Lock className="h-4 w-4" /> : <Unlock className="h-4 w-4" />}
                   </Button>
@@ -4075,7 +4075,7 @@ export default function ExternalChatApp() {
                   onClick={() => setCallSelectorOpen(true)}
                   title="Start Audio or Video Call"
                   aria-label="Start Call"
-                  className="h-8 w-8 rounded-full text-[#00A884] hover:bg-[#00A884]/10"
+                  className="h-8 w-8 rounded-full text-[#2563EB] hover:bg-[#2563EB]/10"
                 >
                   <Phone className="h-4 w-4" />
                 </Button>
@@ -4096,7 +4096,7 @@ export default function ExternalChatApp() {
                   }}
                   title="Search messages (Ctrl+K)"
                   aria-label="Search messages"
-                  className={`h-8 w-8 rounded-full ${messageSearchOpen || search.trim() ? "bg-[#00A884]/15 text-[#00A884]" : "text-[#54656F] dark:text-[#AEBAC1] hover:bg-black/5 dark:hover:bg-white/10"}`}
+                  className={`h-8 w-8 rounded-full ${messageSearchOpen || search.trim() ? "bg-[#2563EB]/15 text-[#2563EB]" : "text-[#54656F] dark:text-[#AEBAC1] hover:bg-black/5 dark:hover:bg-white/10"}`}
                 >
                   <Search className="h-4 w-4" />
                 </Button>
@@ -4107,7 +4107,7 @@ export default function ExternalChatApp() {
                   onClick={() => setInfoPanelCollapsed((v) => !v)}
                   title={infoPanelCollapsed ? "Contact & Room Info" : "Close Info"}
                   aria-label={infoPanelCollapsed ? "Show Info" : "Hide Info"}
-                  className={`h-8 w-8 rounded-full ${!infoPanelCollapsed ? "bg-[#00A884]/15 text-[#00A884]" : "text-[#54656F] dark:text-[#AEBAC1] hover:bg-black/5 dark:hover:bg-white/10"}`}
+                  className={`h-8 w-8 rounded-full ${!infoPanelCollapsed ? "bg-[#2563EB]/15 text-[#2563EB]" : "text-[#54656F] dark:text-[#AEBAC1] hover:bg-black/5 dark:hover:bg-white/10"}`}
                 >
                   <Info className="h-4 w-4" />
                 </Button>
@@ -4132,7 +4132,7 @@ export default function ExternalChatApp() {
                             setMenuOpenForRoomCode(null);
                           }}
                         >
-                          <Phone className="h-4 w-4 text-[#25D366]" /> Start Call
+                          <Phone className="h-4 w-4 text-[#2563EB]" /> Start Call
                         </button>
                         <button
                           className="flex w-full items-center gap-2 rounded px-2 py-1 text-sm text-[#111B21] dark:text-[#E9EDEF] hover:bg-[#F0F2F5] dark:hover:bg-[#2A3942]"
@@ -4150,7 +4150,7 @@ export default function ExternalChatApp() {
                             setMenuOpenForRoomCode(null);
                           }}
                         >
-                          <CheckCheck className="h-4 w-4 text-[#25D366]" /> Mark Read
+                          <CheckCheck className="h-4 w-4 text-[#2563EB]" /> Mark Read
                         </button>
                         <button
                           className="flex w-full items-center gap-2 rounded px-2 py-1 text-sm text-[#111B21] dark:text-[#E9EDEF] hover:bg-[#F0F2F5] dark:hover:bg-[#2A3942]"
@@ -4216,7 +4216,7 @@ export default function ExternalChatApp() {
                               void openInviteShareComposer();
                             }}
                           >
-                            <UserPlus className="h-4 w-4 text-[#25D366]" /> Share Invite
+                            <UserPlus className="h-4 w-4 text-[#2563EB]" /> Share Invite
                           </button>
                         ) : null}
                         {activeRoom?.type === "group" ? (
@@ -4287,7 +4287,7 @@ export default function ExternalChatApp() {
                       className={`rounded border px-2 py-1.5 text-xs ${item.level === "error"
                         ? "border-[#EF4444]/30 bg-[#EF4444]/10"
                         : item.level === "success"
-                          ? "border-[#25D366]/30 bg-[#25D366]/10"
+                          ? "border-[#2563EB]/30 bg-[#2563EB]/10"
                           : "border-[#E9EDEF]/70 dark:border-[#2A3942]/70 bg-[#F0F2F5]/25 dark:bg-[#2A3942]/25"
                         }`}
                     >
@@ -4350,9 +4350,9 @@ export default function ExternalChatApp() {
                     key={`pin-${m.id}`}
                     type="button"
                     onClick={() => scrollToMessageById(m.id)}
-                    className="inline-flex max-w-[220px] shrink-0 items-center gap-1 rounded-full border border-[#25D366]/35 bg-[#25D366]/10 px-2 py-1 text-xs hover:bg-[#25D366]/20"
+                    className="inline-flex max-w-[220px] shrink-0 items-center gap-1 rounded-full border border-[#2563EB]/35 bg-[#2563EB]/10 px-2 py-1 text-xs hover:bg-[#2563EB]/20"
                   >
-                    <Pin className="h-3 w-3 text-[#25D366]" />
+                    <Pin className="h-3 w-3 text-[#2563EB]" />
                     <span className="truncate text-[#111B21] dark:text-[#E9EDEF]">{m.content || "Pinned attachment"}</span>
                   </button>
                 ))}
@@ -4360,8 +4360,8 @@ export default function ExternalChatApp() {
             ) : null}
           </div>
 
-          {!networkOnline ? <div className="border-t border-[#25D366]/30 bg-[#25D366]/10 px-3 py-2 text-xs text-[#25D366]">You are offline. Messages will sync once connection returns.</div> : null}
-          {networkOnline && !realtimeConnected ? <div className="border-t border-[#25D366]/30 bg-[#25D366]/10 px-3 py-2 text-xs text-[#25D366]">Realtime disconnected. Reconnecting…</div> : null}
+          {!networkOnline ? <div className="border-t border-[#2563EB]/30 bg-[#2563EB]/10 px-3 py-2 text-xs text-[#2563EB]">You are offline. Messages will sync once connection returns.</div> : null}
+          {networkOnline && !realtimeConnected ? <div className="border-t border-[#2563EB]/30 bg-[#2563EB]/10 px-3 py-2 text-xs text-[#2563EB]">Realtime disconnected. Reconnecting…</div> : null}
           {error ? (
             <div className="flex items-center justify-between gap-2 border-t border-[#EF4444]/20 bg-[#EF4444]/10 px-3 py-2 text-xs text-[#EF4444]">
               <span>{error}</span>
@@ -4371,7 +4371,7 @@ export default function ExternalChatApp() {
 
           <div
             ref={messageListRef}
-            className={`min-h-0 flex-1 overflow-y-auto ${wallpaperPreset === "doodle" ? "chat-doodle-bg" : ""} p-3 ${dropActive ? "bg-[#25D366]/5" : ""}`}
+            className={`min-h-0 flex-1 overflow-y-auto ${wallpaperPreset === "doodle" ? "chat-doodle-bg" : ""} p-3 ${dropActive ? "bg-[#2563EB]/5" : ""}`}
             style={
               wallpaperPreset === "minimal"
                 ? undefined
@@ -4413,7 +4413,7 @@ export default function ExternalChatApp() {
             }}
           >
             {dropActive ? (
-              <div className="mb-2 rounded-lg border border-dashed border-[#25D366]/50 bg-[#25D366]/10 px-3 py-2 text-xs text-[#25D366]">
+              <div className="mb-2 rounded-lg border border-dashed border-[#2563EB]/50 bg-[#2563EB]/10 px-3 py-2 text-xs text-[#2563EB]">
                 Drop file to upload
               </div>
             ) : null}
@@ -4427,15 +4427,15 @@ export default function ExternalChatApp() {
                   disabled={loadingOlderMessages}
                   className="border-[#E9EDEF] dark:border-[#2A3942] hover:bg-[#F0F2F5] dark:hover:bg-[#2A3942]"
                 >
-                  {loadingOlderMessages ? <Loader2 className="mr-1 h-3.5 w-3.5 animate-spin text-[#25D366]" /> : null}
+                  {loadingOlderMessages ? <Loader2 className="mr-1 h-3.5 w-3.5 animate-spin text-[#2563EB]" /> : null}
                   {loadingOlderMessages ? "Loading older..." : "Load older messages"}
                 </Button>
               </div>
             ) : null}
-            {loadingMessages ? <div className="flex items-center text-sm text-[#667781] dark:text-[#AEBAC1]"><Loader2 className="mr-2 h-4 w-4 animate-spin text-[#00A884]" />Loading messages...</div> : null}
+            {loadingMessages ? <div className="flex items-center text-sm text-[#667781] dark:text-[#AEBAC1]"><Loader2 className="mr-2 h-4 w-4 animate-spin text-[#2563EB]" />Loading messages...</div> : null}
             {!loadingMessages && !activeRoom ? (
               <div className="flex h-full min-h-[280px] flex-col items-center justify-center px-6 text-center">
-                <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#00A884]/15 text-[#00A884] shadow-sm">
+                <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#2563EB]/15 text-[#2563EB] shadow-sm">
                   <MessageSquare className="h-8 w-8" />
                 </div>
                 <h2 className="text-xl font-semibold text-[#111B21] dark:text-[#E9EDEF]">AI Connect Web</h2>
@@ -4454,7 +4454,7 @@ export default function ExternalChatApp() {
                         el?.focus();
                       }
                     }}
-                    className="rounded-full bg-[#00A884] hover:bg-[#008f6f] text-white px-4"
+                    className="rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-4"
                   >
                     Start a Chat
                   </Button>
@@ -4463,13 +4463,13 @@ export default function ExternalChatApp() {
                     size="sm"
                     variant="outline"
                     onClick={() => setCreateGroupOpen(true)}
-                    className="rounded-full border-[#00A884] text-[#00A884] hover:bg-[#00A884]/10 px-4"
+                    className="rounded-full border-[#2563EB] text-[#2563EB] hover:bg-[#2563EB]/10 px-4"
                   >
                     New Group
                   </Button>
                 </div>
                 <p className="mt-6 inline-flex items-center gap-1.5 text-[11px] text-[#667781] dark:text-[#8696A0]">
-                  <Lock className="h-3 w-3 text-[#00A884]" /> End-to-end encryption supported
+                  <Lock className="h-3 w-3 text-[#2563EB]" /> End-to-end encryption supported
                 </p>
               </div>
             ) : null}
@@ -4488,9 +4488,9 @@ export default function ExternalChatApp() {
                 if (item.kind === "unread") {
                   return (
                     <div key={item.key} className="my-2 flex items-center gap-2">
-                      <div className="h-px flex-1 bg-[#25D366]/40" />
-                      <span className="text-[11px] font-medium text-[#25D366]">Unread</span>
-                      <div className="h-px flex-1 bg-[#25D366]/40" />
+                      <div className="h-px flex-1 bg-[#2563EB]/40" />
+                      <span className="text-[11px] font-medium text-[#2563EB]">Unread</span>
+                      <div className="h-px flex-1 bg-[#2563EB]/40" />
                     </div>
                   );
                 }
@@ -4512,7 +4512,7 @@ export default function ExternalChatApp() {
                         : own
                           ? "whatsapp-bubble-sent"
                           : "whatsapp-bubble-received"
-                        } ${messageMatches[messageSearchIndex] === m.id ? "ring-2 ring-[#25D366]/70" : ""}`}
+                        } ${messageMatches[messageSearchIndex] === m.id ? "ring-2 ring-[#2563EB]/70" : ""}`}
                       onTouchStart={() => startLongPress(m.id)}
                       onTouchEnd={clearLongPress}
                       onTouchMove={clearLongPress}
@@ -4520,25 +4520,25 @@ export default function ExternalChatApp() {
                     >
                       <div className="mb-1 flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <div className="h-6 w-6 overflow-hidden rounded-full border border-[#E9EDEF]/70 dark:border-[#2A3942]/70 bg-[#25D366]/15">
+                          <div className="h-6 w-6 overflow-hidden rounded-full border border-[#E9EDEF]/70 dark:border-[#2A3942]/70 bg-[#2563EB]/15">
                             <UserAvatar
                               user={m.sender}
                               className="h-full w-full object-cover"
-                              fallbackClassName="flex h-full w-full items-center justify-center text-[10px] font-semibold text-[#25D366]"
+                              fallbackClassName="flex h-full w-full items-center justify-center text-[10px] font-semibold text-[#2563EB]"
                             />
                           </div>
                           <p className="text-xs font-semibold text-[#111B21] dark:text-[#E9EDEF]">{own ? "You" : userLabel(m.sender)}</p>
                         </div>
                         <div className="flex items-center gap-2">
-                          {m.optimistic ? <span className="text-[10px] text-[#25D366]">Sending...</span> : null}
+                          {m.optimistic ? <span className="text-[10px] text-[#2563EB]">Sending...</span> : null}
                           {m.failed ? <span className="text-[10px] text-[#EF4444]">Failed</span> : null}
                           <p className="text-[11px] text-[#667781] dark:text-[#AEBAC1]">{new Date(m.createdAt).toLocaleString()}</p>
                         </div>
                       </div>
                       {m.replyToId ? (
                         <div className="mb-2 max-w-full rounded-md border border-[#E9EDEF]/60 dark:border-[#2A3942]/60 bg-[#F0F2F5]/35 dark:bg-[#2A3942]/35 px-2 py-1.5">
-                          <div className="mb-0.5 border-l-2 border-[#25D366] pl-2">
-                            <p className="text-[11px] font-semibold text-[#25D366]">
+                          <div className="mb-0.5 border-l-2 border-[#2563EB] pl-2">
+                            <p className="text-[11px] font-semibold text-[#2563EB]">
                               {messageById.get(m.replyToId)?.sender ? userLabel(messageById.get(m.replyToId)!.sender) : "Reply"}
                             </p>
                             <p className="line-clamp-1 text-[11px] text-[#667781] dark:text-[#AEBAC1]">
@@ -4567,7 +4567,7 @@ export default function ExternalChatApp() {
                                     [m.id]: { ...prev[m.id], showOriginal: !prev[m.id]?.showOriginal },
                                   }))
                                 }
-                                className="underline text-[#25D366]"
+                                className="underline text-[#2563EB]"
                               >
                                 {translatedByMsgId[m.id].showOriginal ? "Show translation" : "Show original"}
                               </button>
@@ -4592,7 +4592,7 @@ export default function ExternalChatApp() {
                             </audio>
                           </div>
                         ) : (
-                          <a href={m.attachment.downloadUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-xs underline text-[#25D366]"><FileImage className="h-3.5 w-3.5" /> {m.attachment.fileName}</a>
+                          <a href={m.attachment.downloadUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-xs underline text-[#2563EB]"><FileImage className="h-3.5 w-3.5" /> {m.attachment.fileName}</a>
                         )
                       ) : null}
                       {(() => {
@@ -4698,8 +4698,8 @@ export default function ExternalChatApp() {
                                 </div>
                                 <button className="flex w-full items-center gap-2 rounded px-2 py-1 text-sm text-[#111B21] dark:text-[#E9EDEF] hover:bg-[#F0F2F5] dark:hover:bg-[#2A3942]" onClick={() => { setReplyToId(m.id); setMessageMenuOpenId(null); }}><Reply className="h-4 w-4" /> Reply</button>
                                 <button className="flex w-full items-center gap-2 rounded px-2 py-1 text-sm text-[#111B21] dark:text-[#E9EDEF] hover:bg-[#F0F2F5] dark:hover:bg-[#2A3942]" onClick={() => { openThread(m); setMessageMenuOpenId(null); }}><ChevronRight className="h-4 w-4" /> Thread</button>
-                                <button className="flex w-full items-center gap-2 rounded px-2 py-1 text-sm text-[#111B21] dark:text-[#E9EDEF] hover:bg-[#F0F2F5] dark:hover:bg-[#2A3942]" onClick={() => { toggleBookmark(m.id); setMessageMenuOpenId(null); }}>{bookmarkedMessageIds.includes(m.id) ? <StarOff className="h-4 w-4 text-[#25D366]" /> : <Star className="h-4 w-4" />} {bookmarkedMessageIds.includes(m.id) ? "Unstar" : "Star"}</button>
-                                <button className="flex w-full items-center gap-2 rounded px-2 py-1 text-sm text-[#111B21] dark:text-[#E9EDEF] hover:bg-[#F0F2F5] dark:hover:bg-[#2A3942]" onClick={() => { void translateMessageById(m); setMessageMenuOpenId(null); }}><Languages className="h-4 w-4 text-[#25D366]" /> Translate ({preferredLanguage.toUpperCase()})</button>
+                                <button className="flex w-full items-center gap-2 rounded px-2 py-1 text-sm text-[#111B21] dark:text-[#E9EDEF] hover:bg-[#F0F2F5] dark:hover:bg-[#2A3942]" onClick={() => { toggleBookmark(m.id); setMessageMenuOpenId(null); }}>{bookmarkedMessageIds.includes(m.id) ? <StarOff className="h-4 w-4 text-[#2563EB]" /> : <Star className="h-4 w-4" />} {bookmarkedMessageIds.includes(m.id) ? "Unstar" : "Star"}</button>
+                                <button className="flex w-full items-center gap-2 rounded px-2 py-1 text-sm text-[#111B21] dark:text-[#E9EDEF] hover:bg-[#F0F2F5] dark:hover:bg-[#2A3942]" onClick={() => { void translateMessageById(m); setMessageMenuOpenId(null); }}><Languages className="h-4 w-4 text-[#2563EB]" /> Translate ({preferredLanguage.toUpperCase()})</button>
                                 <button className="flex w-full items-center gap-2 rounded px-2 py-1 text-sm text-[#111B21] dark:text-[#E9EDEF] hover:bg-[#F0F2F5] dark:hover:bg-[#2A3942]" onClick={() => { void copyMessageContent(m); setMessageMenuOpenId(null); }}>Copy Message</button>
                                 <button className="flex w-full items-center gap-2 rounded px-2 py-1 text-sm text-[#111B21] dark:text-[#E9EDEF] hover:bg-[#F0F2F5] dark:hover:bg-[#2A3942]" onClick={() => { void mutateMessage(m.id, { pinned: !Boolean(m.pinnedAt) }); setMessageMenuOpenId(null); }}>{m.pinnedAt ? "Unpin" : "Pin"}</button>
                                 <button className="flex w-full items-center gap-2 rounded px-2 py-1 text-sm text-[#111B21] dark:text-[#E9EDEF] hover:bg-[#F0F2F5] dark:hover:bg-[#2A3942]" onClick={() => { const next = window.prompt("Edit message", m.content); if (next !== null) void mutateMessage(m.id, { content: next }); setMessageMenuOpenId(null); }}>Edit</button>
@@ -4716,7 +4716,7 @@ export default function ExternalChatApp() {
                               {m.seenBy.slice(0, 3).map((s) => (
                                 <span
                                   key={`${m.id}-seen-${s.userId}`}
-                                  className="inline-flex h-5 w-5 items-center justify-center overflow-hidden rounded-full border border-background bg-[#25D366]/20 text-[10px] font-semibold text-[#111B21] dark:text-[#E9EDEF]"
+                                  className="inline-flex h-5 w-5 items-center justify-center overflow-hidden rounded-full border border-background bg-[#2563EB]/20 text-[10px] font-semibold text-[#111B21] dark:text-[#E9EDEF]"
                                   title={userLabel(s.user || { name: null, email: null })}
                                 >
                                   <UserAvatar
@@ -4737,7 +4737,7 @@ export default function ExternalChatApp() {
             </div>
             {pendingNewCount > 0 ? (
               <div className="pointer-events-none sticky bottom-3 mt-2 flex justify-center">
-                <Button type="button" size="sm" className="pointer-events-auto rounded-full shadow-lg bg-[#25D366] hover:bg-[#128C7E] text-white" onClick={scrollToLatest}>
+                <Button type="button" size="sm" className="pointer-events-auto rounded-full shadow-lg bg-[#2563EB] hover:bg-[#128C7E] text-white" onClick={scrollToLatest}>
                   {pendingNewCount} new message{pendingNewCount > 1 ? "s" : ""} · jump
                 </Button>
               </div>
@@ -4745,9 +4745,9 @@ export default function ExternalChatApp() {
             {activeRoomTypingUsers.length > 0 ? (
               <div className="mt-2 flex items-center gap-2 text-xs text-[#667781] dark:text-[#AEBAC1]">
                 <span className="inline-flex items-center gap-1">
-                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#25D366] [animation-delay:-0.2s]" />
-                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#25D366] [animation-delay:-0.1s]" />
-                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#25D366]" />
+                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#2563EB] [animation-delay:-0.2s]" />
+                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#2563EB] [animation-delay:-0.1s]" />
+                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#2563EB]" />
                 </span>
                 <span>
                   {activeRoomTypingUsers.join(", ")} {activeRoomTypingUsers.length === 1 ? "is" : "are"} typing...
@@ -4757,7 +4757,7 @@ export default function ExternalChatApp() {
           </div>
 
           {!canSendInActiveRoom && activeRoom ? (
-            <div className="border-t border-[#25D366]/30 bg-[#25D366]/10 px-3 py-2 text-xs text-[#25D366]">
+            <div className="border-t border-[#2563EB]/30 bg-[#2563EB]/10 px-3 py-2 text-xs text-[#2563EB]">
               {isFormerMemberInActiveRoom
                 ? "You can view previous messages, but cannot send or receive new messages in this group."
                 : activeRoom.archivedAt
@@ -4766,7 +4766,7 @@ export default function ExternalChatApp() {
             </div>
           ) : null}
           {multipartProgress?.active ? (
-            <div className="border-t border-[#25D366]/30 bg-[#25D366]/10 px-3 py-2 text-xs">
+            <div className="border-t border-[#2563EB]/30 bg-[#2563EB]/10 px-3 py-2 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
                 <span className="truncate font-medium text-[#111B21] dark:text-[#E9EDEF]">
                   Uploading {multipartProgress.fileName} ({multipartProgress.completedParts}/{multipartProgress.totalParts} parts · {formatBytes(multipartProgress.uploadedBytes)} / {formatBytes(multipartProgress.fileSize)})
@@ -4798,7 +4798,7 @@ export default function ExternalChatApp() {
               </div>
               <div className="h-1.5 w-full overflow-hidden rounded-full bg-black/15 dark:bg-white/15">
                 <div
-                  className="h-full bg-[#25D366] transition-all"
+                  className="h-full bg-[#2563EB] transition-all"
                   style={{ width: `${Math.min(100, Math.round((multipartProgress.completedParts / Math.max(1, multipartProgress.totalParts)) * 100))}%` }}
                 />
               </div>
@@ -4806,29 +4806,29 @@ export default function ExternalChatApp() {
           ) : null}
           <form ref={composerFormRef} onSubmit={sendMessage} className="whatsapp-composer border-t border-[#E9EDEF] dark:border-[#222D34] bg-[#F0F2F5] dark:bg-[#202C33] px-2 py-2 sm:px-3">
             {undoSend ? (
-              <div className="mb-1.5 flex items-center justify-between rounded-md border border-[#25D366]/30 bg-[#25D366]/10 px-2 py-1 text-xs">
+              <div className="mb-1.5 flex items-center justify-between rounded-md border border-[#2563EB]/30 bg-[#2563EB]/10 px-2 py-1 text-xs">
                 <span className="text-[#111B21] dark:text-[#E9EDEF]">Message sent. Undo?</span>
-                <Button type="button" size="sm" variant="outline" onClick={undoLastSend} className="h-6 border-[#25D366] text-[#25D366] hover:bg-[#25D366]/10">Undo</Button>
+                <Button type="button" size="sm" variant="outline" onClick={undoLastSend} className="h-6 border-[#2563EB] text-[#2563EB] hover:bg-[#2563EB]/10">Undo</Button>
               </div>
             ) : null}
             {replying ? (
-              <div className="mb-1.5 flex items-start justify-between gap-2 rounded-md border border-[#25D366]/25 bg-[#25D366]/8 px-2 py-1">
+              <div className="mb-1.5 flex items-start justify-between gap-2 rounded-md border border-[#2563EB]/25 bg-[#2563EB]/8 px-2 py-1">
                 <div className="flex min-w-0 flex-1 items-start gap-2">
-                  <span className="mt-0.5 h-6 w-1 rounded bg-[#25D366]" />
+                  <span className="mt-0.5 h-6 w-1 rounded bg-[#2563EB]" />
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-[#25D366]">{userLabel(replying.sender)}</p>
+                    <p className="text-xs font-semibold text-[#2563EB]">{userLabel(replying.sender)}</p>
                     <p className="truncate text-[11px] text-[#667781] dark:text-[#AEBAC1]">{replying.content.slice(0, 90)}</p>
                   </div>
                 </div>
-                <button type="button" onClick={() => setReplyToId(null)} className="text-xs underline text-[#25D366]">Cancel</button>
+                <button type="button" onClick={() => setReplyToId(null)} className="text-xs underline text-[#2563EB]">Cancel</button>
               </div>
             ) : null}
             {attachment ? (
-              <div className="mb-1.5 rounded-md border border-[#E9EDEF] dark:border-[#2A3942] px-2 py-1 text-xs text-[#111B21] dark:text-[#E9EDEF]">Attached: {attachment.fileName}<button type="button" onClick={() => setAttachment(null)} className="ml-2 underline text-[#25D366]">Remove</button></div>
+              <div className="mb-1.5 rounded-md border border-[#E9EDEF] dark:border-[#2A3942] px-2 py-1 text-xs text-[#111B21] dark:text-[#E9EDEF]">Attached: {attachment.fileName}<button type="button" onClick={() => setAttachment(null)} className="ml-2 underline text-[#2563EB]">Remove</button></div>
             ) : null}
             {messageType === "poll" ? (
               <div className="mb-1.5 space-y-1.5 rounded-md border border-[#E9EDEF] dark:border-[#2A3942] bg-[#F0F2F5]/30 dark:bg-[#2A3942]/30 p-2">
-                <div className="flex items-center gap-2 text-xs font-medium text-[#111B21] dark:text-[#E9EDEF]"><Vote className="h-4 w-4 text-[#25D366]" />Poll builder</div>
+                <div className="flex items-center gap-2 text-xs font-medium text-[#111B21] dark:text-[#E9EDEF]"><Vote className="h-4 w-4 text-[#2563EB]" />Poll builder</div>
                 <Input value={pollQuestion} onChange={(e) => setPollQuestion(e.target.value)} placeholder="Poll question" className="bg-white dark:bg-[#1F2C33] border-[#E9EDEF] dark:border-[#2A3942] text-[#111B21] dark:text-[#E9EDEF]" />
                 {pollOptions.map((opt, i) => (
                   <Input key={`opt-${i}`} value={opt} onChange={(e) => setPollOptions((p) => p.map((x, idx) => (idx === i ? e.target.value : x)))} placeholder={`Option ${i + 1}`} className="bg-white dark:bg-[#1F2C33] border-[#E9EDEF] dark:border-[#2A3942] text-[#111B21] dark:text-[#E9EDEF]" />
@@ -4845,7 +4845,7 @@ export default function ExternalChatApp() {
                       key={`note-color-${entry.id}`}
                       type="button"
                       onClick={() => setNoteColor(entry.id)}
-                      className={`rounded-full border px-2.5 py-1 text-xs ${entry.className} ${noteColor === entry.id ? "ring-2 ring-[#25D366]/60" : ""}`}
+                      className={`rounded-full border px-2.5 py-1 text-xs ${entry.className} ${noteColor === entry.id ? "ring-2 ring-[#2563EB]/60" : ""}`}
                       disabled={!canSendInActiveRoom}
                     >
                       {entry.label}
@@ -4879,7 +4879,7 @@ export default function ExternalChatApp() {
                 type="button"
                 variant="ghost"
                 size="icon"
-                className={`h-8 w-8 sm:h-9 sm:w-9 shrink-0 rounded-full ${emojiTrayOpen ? "bg-[#00A884]/15 text-[#00A884]" : "text-[#54656F] dark:text-[#8696A0] hover:bg-black/5 dark:hover:bg-white/10"}`}
+                className={`h-8 w-8 sm:h-9 sm:w-9 shrink-0 rounded-full ${emojiTrayOpen ? "bg-[#2563EB]/15 text-[#2563EB]" : "text-[#54656F] dark:text-[#8696A0] hover:bg-black/5 dark:hover:bg-white/10"}`}
                 onClick={() => setEmojiTrayOpen((v) => !v)}
                 disabled={!canSendInActiveRoom}
                 title="Emojis & commands"
@@ -4898,7 +4898,7 @@ export default function ExternalChatApp() {
                 title="Attach file (up to 10 GB)"
                 aria-label="Attach file"
               >
-                {uploading ? <Loader2 className="h-4 w-4 animate-spin text-[#00A884]" /> : <Paperclip className="h-4 w-4 sm:h-5 sm:w-5" />}
+                {uploading ? <Loader2 className="h-4 w-4 animate-spin text-[#2563EB]" /> : <Paperclip className="h-4 w-4 sm:h-5 sm:w-5" />}
               </Button>
               <select
                 value={messageType}
@@ -4916,7 +4916,7 @@ export default function ExternalChatApp() {
                   value={text}
                   onChange={(e) => onTextChange(e.target.value)}
                   onKeyDown={onTextKeyDown}
-                  className="min-h-[40px] max-h-32 resize-none rounded-xl border-0 bg-white dark:bg-[#2A3942] px-3 py-2 text-sm text-[#111B21] dark:text-[#E9EDEF] placeholder:text-[#667781] dark:placeholder:text-[#8696A0] focus-visible:ring-1 focus-visible:ring-[#00A884]"
+                  className="min-h-[40px] max-h-32 resize-none rounded-xl border-0 bg-white dark:bg-[#2A3942] px-3 py-2 text-sm text-[#111B21] dark:text-[#E9EDEF] placeholder:text-[#667781] dark:placeholder:text-[#8696A0] focus-visible:ring-1 focus-visible:ring-[#2563EB]"
                   placeholder="Type a message"
                   disabled={!canSendInActiveRoom}
                 />
@@ -4956,7 +4956,7 @@ export default function ExternalChatApp() {
                 size="icon"
                 disabled={sending || uploading || !activeRoomCode || !canSendInActiveRoom}
                 aria-label="Send message"
-                className="h-8 w-8 sm:h-9 sm:w-9 shrink-0 rounded-full transition-transform duration-150 active:scale-95 bg-[#00A884] hover:bg-[#008f6f] text-white"
+                className="h-8 w-8 sm:h-9 sm:w-9 shrink-0 rounded-full transition-transform duration-150 active:scale-95 bg-[#2563EB] hover:bg-[#1D4ED8] text-white"
               >
                 {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
               </Button>
@@ -5011,17 +5011,17 @@ export default function ExternalChatApp() {
                 return (
                   <div key={`${activeRoom?.id}-${member.userId}`} className="flex items-center justify-between rounded-md border border-[#E9EDEF]/70 dark:border-[#2A3942]/70 bg-[#F0F2F5]/25 dark:bg-[#2A3942]/25 px-2 py-1.5">
                     <div className="flex items-center gap-2">
-                      <div className="flex h-7 w-7 items-center justify-center overflow-hidden rounded-full bg-[#25D366]/15 text-[10px] font-semibold text-[#25D366]">
+                      <div className="flex h-7 w-7 items-center justify-center overflow-hidden rounded-full bg-[#2563EB]/15 text-[10px] font-semibold text-[#2563EB]">
                         <UserAvatar
                           user={user}
                           className="h-full w-full object-cover"
-                          fallbackClassName="flex h-full w-full items-center justify-center text-[10px] font-semibold text-[#25D366]"
+                          fallbackClassName="flex h-full w-full items-center justify-center text-[10px] font-semibold text-[#2563EB]"
                         />
                       </div>
                       <span className="text-xs text-[#111B21] dark:text-[#E9EDEF]">{label}</span>
                     </div>
                     <div className="flex items-center gap-1">
-                      <span className="rounded-full bg-[#25D366]/15 px-2 py-0.5 text-[10px] text-[#25D366]">{member.role}</span>
+                      <span className="rounded-full bg-[#2563EB]/15 px-2 py-0.5 text-[10px] text-[#2563EB]">{member.role}</span>
                       {canManageThisMember ? (
                         <Button
                           size="sm"
@@ -5041,7 +5041,7 @@ export default function ExternalChatApp() {
                           title={member.role === "admin" ? "Deassign admin" : "Assign admin"}
                           className="hover:bg-[#F0F2F5] dark:hover:bg-[#2A3942]"
                         >
-                          <Shield className="h-3.5 w-3.5 text-[#25D366]" />
+                          <Shield className="h-3.5 w-3.5 text-[#2563EB]" />
                         </Button>
                       ) : null}
                       {canTransferToMember ? (
@@ -5052,7 +5052,7 @@ export default function ExternalChatApp() {
                           title="Transfer ownership"
                           className="hover:bg-[#F0F2F5] dark:hover:bg-[#2A3942]"
                         >
-                          <Star className="h-3.5 w-3.5 text-[#25D366]" />
+                          <Star className="h-3.5 w-3.5 text-[#2563EB]" />
                         </Button>
                       ) : null}
                     </div>
@@ -5112,7 +5112,7 @@ export default function ExternalChatApp() {
                 <button
                   type="button"
                   onClick={() => void toggleRoomE2ee()}
-                  className="text-[11px] font-medium text-[#25D366] hover:underline"
+                  className="text-[11px] font-medium text-[#2563EB] hover:underline"
                 >
                   {activeRoom.e2eeEnabled ? "Disable" : "Enable"}
                 </button>
@@ -5140,7 +5140,7 @@ export default function ExternalChatApp() {
                     }}
                     className="w-full rounded-md border border-[#E9EDEF]/70 dark:border-[#2A3942]/70 bg-[#F0F2F5]/20 dark:bg-[#2A3942]/20 px-2 py-1.5 text-left hover:bg-[#F0F2F5]/60 dark:hover:bg-[#2A3942]/60"
                   >
-                    <p className="text-[10px] font-semibold text-[#25D366]">{item.roomName}</p>
+                    <p className="text-[10px] font-semibold text-[#2563EB]">{item.roomName}</p>
                     <p className="line-clamp-2 text-xs text-[#111B21] dark:text-[#E9EDEF]">{item.content || item.attachment?.fileName || "Attachment"}</p>
                     <p className="mt-1 text-[10px] text-[#667781] dark:text-[#AEBAC1]">{new Date(item.createdAt).toLocaleString()}</p>
                   </button>
@@ -5172,7 +5172,7 @@ export default function ExternalChatApp() {
                   rel="noreferrer"
                   className="aspect-square rounded-md border border-[#E9EDEF]/70 dark:border-[#2A3942]/70 bg-[#F0F2F5]/30 dark:bg-[#2A3942]/30 p-2 hover:bg-[#F0F2F5]/50 dark:hover:bg-[#2A3942]/50"
                 >
-                  <FileImage className="h-4 w-4 text-[#25D366]" />
+                  <FileImage className="h-4 w-4 text-[#2563EB]" />
                   <p className="mt-1 line-clamp-2 text-[10px] text-[#667781] dark:text-[#AEBAC1]">{m.attachment?.fileName}</p>
                 </a>
               ))}
@@ -5215,16 +5215,16 @@ export default function ExternalChatApp() {
               <div className="rounded-lg border border-[#E9EDEF]/70 dark:border-[#2A3942]/70 bg-[#F0F2F5]/25 dark:bg-[#2A3942]/25 p-3">
                 <p className="text-xs font-semibold text-[#111B21] dark:text-[#E9EDEF]">Profile Photo</p>
                 <div className="mt-2 flex items-center gap-3">
-                  <div className="h-16 w-16 overflow-hidden rounded-full border border-[#E9EDEF]/70 dark:border-[#2A3942]/70 bg-[#25D366]/15">
+                  <div className="h-16 w-16 overflow-hidden rounded-full border border-[#E9EDEF]/70 dark:border-[#2A3942]/70 bg-[#2563EB]/15">
                     <UserAvatar
                       user={selfUser || { id: "self", clerkId: "self", name: "You", email: null, imageUrl: profileImageUrl }}
                       className="h-full w-full object-cover"
-                      fallbackClassName="flex h-full w-full items-center justify-center text-sm font-semibold text-[#25D366]"
+                      fallbackClassName="flex h-full w-full items-center justify-center text-sm font-semibold text-[#2563EB]"
                     />
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <input ref={profileImageInputRef} type="file" accept="image/*" className="hidden" onChange={onProfileImageChange} />
-                    <Button size="sm" variant="outline" onClick={() => profileImageInputRef.current?.click()} disabled={savingProfile} className="border-[#25D366] text-[#25D366] hover:bg-[#25D366]/10">
+                    <Button size="sm" variant="outline" onClick={() => profileImageInputRef.current?.click()} disabled={savingProfile} className="border-[#2563EB] text-[#2563EB] hover:bg-[#2563EB]/10">
                       <Upload className="mr-1 h-4 w-4" /> Change
                     </Button>
                     <Button
@@ -5264,7 +5264,7 @@ export default function ExternalChatApp() {
               <div className="rounded-lg border border-[#E9EDEF]/70 dark:border-[#2A3942]/70 bg-[#F0F2F5]/25 dark:bg-[#2A3942]/25 p-3 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <p className="text-xs font-semibold text-[#111B21] dark:text-[#E9EDEF] inline-flex items-center gap-1.5">
-                    <Palette className="h-3.5 w-3.5 text-[#25D366]" /> Chat Wallpaper &amp; UI
+                    <Palette className="h-3.5 w-3.5 text-[#2563EB]" /> Chat Wallpaper &amp; UI
                   </p>
                   <button
                     type="button"
@@ -5273,7 +5273,7 @@ export default function ExternalChatApp() {
                       setCompactMode(next);
                       void persistProfilePreferences({ compactMode: next });
                     }}
-                    className="text-[11px] font-medium text-[#25D366] hover:underline"
+                    className="text-[11px] font-medium text-[#2563EB] hover:underline"
                   >
                     {compactMode ? "Compact: On" : "Compact: Off"}
                   </button>
@@ -5289,7 +5289,7 @@ export default function ExternalChatApp() {
                       }}
                       className={`rounded-md border p-1.5 text-left transition ${
                         wallpaperPreset === preset.id
-                          ? "border-[#25D366] ring-1 ring-[#25D366]/60 bg-[#25D366]/10"
+                          ? "border-[#2563EB] ring-1 ring-[#2563EB]/60 bg-[#2563EB]/10"
                           : "border-[#E9EDEF] dark:border-[#2A3942]"
                       }`}
                     >
@@ -5329,7 +5329,7 @@ export default function ExternalChatApp() {
 
               <div className="rounded-lg border border-[#E9EDEF]/70 dark:border-[#2A3942]/70 bg-[#F0F2F5]/25 dark:bg-[#2A3942]/25 p-3 space-y-2">
                 <p className="text-xs font-semibold text-[#111B21] dark:text-[#E9EDEF] inline-flex items-center gap-1.5">
-                  <Languages className="h-3.5 w-3.5 text-[#25D366]" /> Translation Language
+                  <Languages className="h-3.5 w-3.5 text-[#2563EB]" /> Translation Language
                 </p>
                 <select
                   value={preferredLanguage}
@@ -5349,7 +5349,7 @@ export default function ExternalChatApp() {
               <div className="rounded-lg border border-[#E9EDEF]/70 dark:border-[#2A3942]/70 bg-[#F0F2F5]/25 dark:bg-[#2A3942]/25 p-3 space-y-2">
                 <p className="text-xs font-semibold text-[#111B21] dark:text-[#E9EDEF]">Notifications</p>
                 <button className="flex w-full items-center justify-between rounded-md border border-[#E9EDEF]/70 dark:border-[#2A3942]/70 px-2 py-1.5 text-sm hover:bg-[#F0F2F5]/60 dark:hover:bg-[#2A3942]/60" onClick={() => setNotificationSoundOn((v) => !v)}>
-                  <span className="inline-flex items-center gap-2 text-[#111B21] dark:text-[#E9EDEF]"><Bell className="h-4 w-4 text-[#25D366]" /> Sound Alerts</span>
+                  <span className="inline-flex items-center gap-2 text-[#111B21] dark:text-[#E9EDEF]"><Bell className="h-4 w-4 text-[#2563EB]" /> Sound Alerts</span>
                   <span className="text-xs text-[#667781] dark:text-[#AEBAC1]">{notificationSoundOn ? "On" : "Off"}</span>
                 </button>
                 <button
@@ -5357,15 +5357,15 @@ export default function ExternalChatApp() {
                   onClick={() => void requestBrowserPushPermission()}
                   className="flex w-full items-center justify-between rounded-md border border-[#E9EDEF]/70 dark:border-[#2A3942]/70 px-2 py-1.5 text-sm hover:bg-[#F0F2F5]/60 dark:hover:bg-[#2A3942]/60"
                 >
-                  <span className="inline-flex items-center gap-2 text-[#111B21] dark:text-[#E9EDEF]"><Bell className="h-4 w-4 text-[#25D366]" /> Browser &amp; Mobile Alerts</span>
-                  <span className="text-xs text-[#25D366] capitalize">{pushPermission === "granted" ? "Active" : "Enable"}</span>
+                  <span className="inline-flex items-center gap-2 text-[#111B21] dark:text-[#E9EDEF]"><Bell className="h-4 w-4 text-[#2563EB]" /> Browser &amp; Mobile Alerts</span>
+                  <span className="text-xs text-[#2563EB] capitalize">{pushPermission === "granted" ? "Active" : "Enable"}</span>
                 </button>
               </div>
 
               <div className="rounded-lg border border-[#E9EDEF]/70 dark:border-[#2A3942]/70 bg-[#F0F2F5]/25 dark:bg-[#2A3942]/25 p-3 space-y-2">
                 <p className="text-xs font-semibold text-[#111B21] dark:text-[#E9EDEF]">Privacy &amp; E2EE</p>
                 <button className="flex w-full items-center justify-between rounded-md border border-[#E9EDEF]/70 dark:border-[#2A3942]/70 px-2 py-1.5 text-sm hover:bg-[#F0F2F5]/60 dark:hover:bg-[#2A3942]/60" onClick={() => setPrivacyModeOn((v) => !v)}>
-                  <span className="inline-flex items-center gap-2 text-[#111B21] dark:text-[#E9EDEF]"><Shield className="h-4 w-4 text-[#25D366]" /> Privacy Mode</span>
+                  <span className="inline-flex items-center gap-2 text-[#111B21] dark:text-[#E9EDEF]"><Shield className="h-4 w-4 text-[#2563EB]" /> Privacy Mode</span>
                   <span className="text-xs text-[#667781] dark:text-[#AEBAC1]">{privacyModeOn ? "Enabled" : "Disabled"}</span>
                 </button>
                 {e2eeFingerprint ? (
@@ -5408,7 +5408,7 @@ export default function ExternalChatApp() {
                       key={`group-tab-${tab.id}`}
                       type="button"
                       onClick={() => setGroupSettingsTab(tab.id as "general" | "members" | "activity")}
-                      className={`rounded-md px-2 py-1.5 text-xs font-medium ${groupSettingsTab === tab.id ? "bg-[#25D366] text-white" : "text-[#111B21] dark:text-[#E9EDEF] hover:bg-[#F0F2F5] dark:hover:bg-[#2A3942]"}`}
+                      className={`rounded-md px-2 py-1.5 text-xs font-medium ${groupSettingsTab === tab.id ? "bg-[#2563EB] text-white" : "text-[#111B21] dark:text-[#E9EDEF] hover:bg-[#F0F2F5] dark:hover:bg-[#2A3942]"}`}
                     >
                       {tab.label}
                     </button>
@@ -5420,18 +5420,18 @@ export default function ExternalChatApp() {
                     <div className="rounded-lg border border-[#E9EDEF]/70 dark:border-[#2A3942]/70 bg-[#F0F2F5]/25 dark:bg-[#2A3942]/25 p-3">
                       <p className="text-xs font-semibold text-[#111B21] dark:text-[#E9EDEF]">Group Profile</p>
                       <div className="mt-2 flex items-center gap-3">
-                        <div className="h-14 w-14 overflow-hidden rounded-full border border-[#E9EDEF]/70 dark:border-[#2A3942]/70 bg-[#25D366]/15">
+                        <div className="h-14 w-14 overflow-hidden rounded-full border border-[#E9EDEF]/70 dark:border-[#2A3942]/70 bg-[#2563EB]/15">
                           {groupAvatarDraft ? (
                             <img src={groupAvatarDraft} alt={activeRoom.name} className="h-full w-full object-cover" />
                           ) : (
-                            <div className="flex h-full w-full items-center justify-center text-xs font-semibold text-[#25D366]">
+                            <div className="flex h-full w-full items-center justify-center text-xs font-semibold text-[#2563EB]">
                               {(activeRoom.name || "GR").slice(0, 2).toUpperCase()}
                             </div>
                           )}
                         </div>
                         <div className="flex flex-wrap gap-2">
                           <input ref={groupAvatarInputRef} type="file" accept="image/*" className="hidden" onChange={onGroupAvatarChange} />
-                          <Button size="sm" variant="outline" onClick={() => groupAvatarInputRef.current?.click()} className="border-[#25D366] text-[#25D366] hover:bg-[#25D366]/10">
+                          <Button size="sm" variant="outline" onClick={() => groupAvatarInputRef.current?.click()} className="border-[#2563EB] text-[#2563EB] hover:bg-[#2563EB]/10">
                             <Upload className="mr-1 h-4 w-4" /> Change
                           </Button>
                           <Button size="sm" variant="ghost" onClick={() => setGroupAvatarDraft("")} className="text-[#EF4444] hover:bg-[#EF4444]/10">Remove</Button>
@@ -5440,7 +5440,7 @@ export default function ExternalChatApp() {
                       <div className="mt-3 space-y-2">
                         <Input value={groupNameDraft} onChange={(e) => setGroupNameDraft(e.target.value)} placeholder="Group name" className="bg-white dark:bg-[#1F2C33] border-[#E9EDEF] dark:border-[#2A3942] text-[#111B21] dark:text-[#E9EDEF]" />
                         <Textarea value={groupDescriptionDraft} onChange={(e) => setGroupDescriptionDraft(e.target.value)} className="min-h-20 bg-white dark:bg-[#1F2C33] border-[#E9EDEF] dark:border-[#2A3942] text-[#111B21] dark:text-[#E9EDEF]" placeholder="Group description" />
-                        <Button onClick={() => void saveGroupSettings()} disabled={!canManageMembers} className="bg-[#25D366] hover:bg-[#128C7E] text-white">Save Group Profile</Button>
+                        <Button onClick={() => void saveGroupSettings()} disabled={!canManageMembers} className="bg-[#2563EB] hover:bg-[#128C7E] text-white">Save Group Profile</Button>
                       </div>
                     </div>
 
@@ -5498,7 +5498,7 @@ export default function ExternalChatApp() {
                           type="button"
                           onClick={() => toggleGroupMember(u.clerkId)}
                           disabled={!canManageMembers}
-                          className={`flex w-full items-center justify-between rounded border px-2 py-1.5 text-left text-sm ${selectedGroupMemberIds.includes(u.clerkId) ? "border-[#25D366] bg-[#25D366]/10" : "border-[#E9EDEF]/70 dark:border-[#2A3942]/70 hover:bg-[#F0F2F5]/60 dark:hover:bg-[#2A3942]/60"
+                          className={`flex w-full items-center justify-between rounded border px-2 py-1.5 text-left text-sm ${selectedGroupMemberIds.includes(u.clerkId) ? "border-[#2563EB] bg-[#2563EB]/10" : "border-[#E9EDEF]/70 dark:border-[#2A3942]/70 hover:bg-[#F0F2F5]/60 dark:hover:bg-[#2A3942]/60"
                             }`}
                         >
                           <span className="truncate text-[#111B21] dark:text-[#E9EDEF]">{userLabel(u)}</span>
@@ -5508,7 +5508,7 @@ export default function ExternalChatApp() {
                     </div>
                     <div className="mt-2 flex items-center justify-between">
                       <p className="text-xs text-[#667781] dark:text-[#AEBAC1]">{selectedGroupMemberIds.length} selected</p>
-                      <Button size="sm" variant="outline" disabled={!canManageMembers || selectedGroupMemberIds.length === 0} onClick={() => void addSelectedMembersToActiveGroup()} className="border-[#25D366] text-[#25D366] hover:bg-[#25D366]/10">
+                      <Button size="sm" variant="outline" disabled={!canManageMembers || selectedGroupMemberIds.length === 0} onClick={() => void addSelectedMembersToActiveGroup()} className="border-[#2563EB] text-[#2563EB] hover:bg-[#2563EB]/10">
                         Add Selected
                       </Button>
                     </div>
@@ -5725,7 +5725,7 @@ export default function ExternalChatApp() {
                   className="relative flex h-8 w-8 items-center justify-center rounded-full text-[#54656F] dark:text-[#AEBAC1] hover:bg-black/5 dark:hover:bg-white/10"
                 >
                   <UserPlus className="h-4 w-4" />
-                  {incoming.length > 0 ? <span className="absolute right-0.5 top-0.5 h-2 w-2 rounded-full bg-[#25D366]" /> : null}
+                  {incoming.length > 0 ? <span className="absolute right-0.5 top-0.5 h-2 w-2 rounded-full bg-[#2563EB]" /> : null}
                 </button>
                 <button
                   type="button"
@@ -5742,7 +5742,7 @@ export default function ExternalChatApp() {
                   className="relative flex h-8 w-8 items-center justify-center rounded-full text-[#54656F] dark:text-[#AEBAC1] hover:bg-black/5 dark:hover:bg-white/10"
                 >
                   <Bell className="h-4 w-4" />
-                  {inAppNotifications.length > 0 ? <span className="absolute right-0.5 top-0.5 h-2 w-2 rounded-full bg-[#25D366]" /> : null}
+                  {inAppNotifications.length > 0 ? <span className="absolute right-0.5 top-0.5 h-2 w-2 rounded-full bg-[#2563EB]" /> : null}
                 </button>
                 <ThemeToggle />
                 <Button size="icon" variant="ghost" className="h-8 w-8 rounded-full" onClick={() => setMobileSidebarOpen(false)} aria-label="Close drawer">
@@ -5768,7 +5768,7 @@ export default function ExternalChatApp() {
                       if (tab.id === "calls") void loadCallHistory();
                     }}
                     className={`flex items-center justify-center gap-1 rounded-md px-1.5 py-1.5 text-xs font-medium ${
-                      active ? "bg-[#25D366] text-white" : "text-muted-foreground"
+                      active ? "bg-[#2563EB] text-white" : "text-muted-foreground"
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5" />
@@ -5802,7 +5802,7 @@ export default function ExternalChatApp() {
                             setActiveCall({ type: c.type, targetUser: peerMember });
                             setMobileSidebarOpen(false);
                           }}
-                          className="h-8 w-8 p-0 border-[#25D366] text-[#25D366]"
+                          className="h-8 w-8 p-0 border-[#2563EB] text-[#2563EB]"
                         >
                           {c.type === "video" ? <Video className="h-3.5 w-3.5" /> : <Phone className="h-3.5 w-3.5" />}
                         </Button>
@@ -5839,12 +5839,12 @@ export default function ExternalChatApp() {
               <Button type="button" variant="outline" size="icon" onClick={() => { setIncomingPanelOpen(true); setMobileSidebarOpen(false); }} className="shrink-0 relative border-[#E9EDEF] dark:border-[#2A3942] hover:bg-[#F0F2F5] dark:hover:bg-[#2A3942]">
                 <UserPlus className="h-4 w-4 text-[#667781] dark:text-[#AEBAC1]" />
                 {incoming.length > 0 ? (
-                  <span className="absolute -right-1 -top-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#25D366] px-1 text-[10px] text-white">
+                  <span className="absolute -right-1 -top-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#2563EB] px-1 text-[10px] text-white">
                     {incoming.length > 9 ? "9+" : incoming.length}
                   </span>
                 ) : null}
               </Button>
-              <Button type="button" variant="outline" size="icon" onClick={() => { setCreateGroupOpen(true); setMobileSidebarOpen(false); }} className="shrink-0 border-[#25D366] text-[#25D366] hover:bg-[#25D366]/10">
+              <Button type="button" variant="outline" size="icon" onClick={() => { setCreateGroupOpen(true); setMobileSidebarOpen(false); }} className="shrink-0 border-[#2563EB] text-[#2563EB] hover:bg-[#2563EB]/10">
                 <PlusCircle className="h-4 w-4" />
               </Button>
             </div>
@@ -5965,11 +5965,11 @@ export default function ExternalChatApp() {
             <div className="mt-auto rounded-lg border border-[#E9EDEF]/70 dark:border-[#2A3942]/70 bg-[#F0F2F5]/25 dark:bg-[#2A3942]/25 p-2.5">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex min-w-0 flex-1 items-center gap-2 cursor-pointer" onClick={() => { setProfileSettingsOpen(true); setMobileSidebarOpen(false); }}>
-                  <div className="h-9 w-9 overflow-hidden rounded-full border border-[#E9EDEF]/70 dark:border-[#2A3942]/70 bg-[#25D366]/15">
+                  <div className="h-9 w-9 overflow-hidden rounded-full border border-[#E9EDEF]/70 dark:border-[#2A3942]/70 bg-[#2563EB]/15">
                     <UserAvatar
                       user={selfUser || { id: "self", clerkId: "self", name: "You", email: null, imageUrl: profileImageUrl }}
                       className="h-full w-full object-cover"
-                      fallbackClassName="flex h-full w-full items-center justify-center text-xs font-semibold text-[#25D366]"
+                      fallbackClassName="flex h-full w-full items-center justify-center text-xs font-semibold text-[#2563EB]"
                     />
                   </div>
                   <div>
@@ -6024,7 +6024,7 @@ export default function ExternalChatApp() {
                     {bookmarkedMessageIds.includes(actionSheetMessage.id) ? "Unstar" : "Star"}
                   </Button>
                   <Button variant="outline" onClick={() => { void translateMessageById(actionSheetMessage); setActionSheetOpen(false); }}>
-                    <Languages className="mr-1 h-4 w-4 text-[#25D366]" /> Translate
+                    <Languages className="mr-1 h-4 w-4 text-[#2563EB]" /> Translate
                   </Button>
                   <Button variant="outline" onClick={() => { void copyMessageContent(actionSheetMessage); setActionSheetOpen(false); }}>Copy</Button>
                   <Button variant="outline" onClick={() => { void mutateMessage(actionSheetMessage.id, { pinned: !Boolean(actionSheetMessage.pinnedAt) }); setActionSheetOpen(false); }}>{actionSheetMessage.pinnedAt ? "Unpin" : "Pin"}</Button>
@@ -6146,7 +6146,7 @@ export default function ExternalChatApp() {
                       <p className="truncate text-[11px] text-[#667781] dark:text-[#AEBAC1]">{r.sender.email || "Pending contact"}</p>
                     </div>
                     <div className="flex gap-1 shrink-0">
-                      <Button size="sm" variant="outline" onClick={() => void actRequest(r.id, "accept")} className="h-7 px-2 border-[#25D366] text-[#25D366]" title="Accept"><Check className="h-3.5 w-3.5" /></Button>
+                      <Button size="sm" variant="outline" onClick={() => void actRequest(r.id, "accept")} className="h-7 px-2 border-[#2563EB] text-[#2563EB]" title="Accept"><Check className="h-3.5 w-3.5" /></Button>
                       <Button size="sm" variant="ghost" onClick={() => void actRequest(r.id, "decline")} className="h-7 px-2 text-[#EF4444]" title="Decline"><X className="h-3.5 w-3.5" /></Button>
                     </div>
                   </div>
@@ -6177,7 +6177,7 @@ export default function ExternalChatApp() {
                       }}
                       className="w-full rounded-lg border border-[#E9EDEF]/70 dark:border-[#2A3942]/70 px-3 py-2 text-left hover:bg-[#F0F2F5] dark:hover:bg-[#2A3942]/60"
                     >
-                      <p className="text-[10px] font-semibold text-[#25D366]">{item.roomName} · {userLabel(item.sender)}</p>
+                      <p className="text-[10px] font-semibold text-[#2563EB]">{item.roomName} · {userLabel(item.sender)}</p>
                       <p className="line-clamp-2 text-xs text-[#111B21] dark:text-[#E9EDEF]">{item.content || item.attachment?.fileName || "Attachment"}</p>
                     </button>
                   ))

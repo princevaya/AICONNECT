@@ -54,7 +54,7 @@ export function SidebarFilterTabs({
   onChange: (tab: FilterTab) => void;
 }) {
   return (
-    <div className="mb-2 flex items-center gap-1.5 overflow-x-auto pb-0.5">
+    <div className="mb-2.5 flex items-center gap-1.5 overflow-x-auto pb-0.5">
       {TABS.map((tab) => (
         <Button
           key={tab.id}
@@ -62,10 +62,10 @@ export function SidebarFilterTabs({
           size="sm"
           variant="ghost"
           className={cn(
-            "h-7 rounded-full px-3 text-xs font-medium transition-all",
+            "h-7 rounded-lg px-3 text-xs font-medium transition-all shadow-xs",
             active === tab.id
-              ? "bg-[#D9FDD3] text-[#008069] hover:bg-[#D9FDD3] dark:bg-[#0A332C] dark:text-[#00A884] dark:hover:bg-[#0A332C]"
-              : "bg-[#F0F2F5] text-[#54656F] hover:bg-[#E9EDEF] dark:bg-[#202C33] dark:text-[#8696A0] dark:hover:bg-[#2A3942]"
+              ? "bg-blue-600 text-white hover:bg-blue-700 hover:text-white font-semibold"
+              : "bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground border border-border/60"
           )}
           onClick={() => onChange(tab.id)}
         >
@@ -78,7 +78,7 @@ export function SidebarFilterTabs({
 
 export function OnlineDot() {
   return (
-    <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-background bg-[#25D366] dark:bg-[#25D366]" />
+    <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-card bg-emerald-500" />
   );
 }
 

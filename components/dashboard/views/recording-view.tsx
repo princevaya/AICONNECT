@@ -241,33 +241,38 @@ export default function RecordingView() {
   const hasRecordings = sortedRecordings.length > 0;
 
   return (
-    <div className="space-y-8">
-      <header className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold">Recordings</h1>
-          <p className="text-sm text-muted-foreground">
-            Monitor meeting recordings, download files, and replay past
-            sessions.
-          </p>
+    <div className="space-y-6 max-w-6xl mx-auto pb-12">
+      {/* Header */}
+      <header className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-start gap-3">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-600/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 shadow-xs">
+            <PlayCircle className="h-5 w-5" />
+          </div>
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+              Meeting Recordings
+            </h1>
+            <p className="mt-0.5 text-xs sm:text-sm text-muted-foreground">
+              Stream past video sessions, download mp4/webm archives, and review egress status.
+            </p>
+          </div>
         </div>
-        <div className="flex items-center gap-3 text-sm text-muted-foreground">
-          <div>
-            <span className="font-medium text-foreground">{stats.active}</span>{" "}
-            active
-          </div>
-          <div>
-            <span className="font-medium text-foreground">
-              {stats.completed}
-            </span>{" "}
-            ready
-          </div>
-          <div>
-            <span className="font-medium text-foreground">{stats.total}</span>{" "}
-            total
-          </div>
+        <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-3 py-1.5 font-medium text-foreground">
+            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+            {stats.active} recording
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-3 py-1.5 font-medium text-foreground">
+            <span className="h-2 w-2 rounded-full bg-blue-500" />
+            {stats.completed} ready
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-3 py-1.5 font-medium text-foreground">
+            {stats.total} total
+          </span>
         </div>
       </header>
 
+      {/* Filter and Sorting Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2">
           {FILTER_OPTIONS.map((filter) => (
@@ -276,6 +281,11 @@ export default function RecordingView() {
               variant={filter.id === activeFilter ? "default" : "outline"}
               size="sm"
               onClick={() => setActiveFilter(filter.id)}
+              className={
+                filter.id === activeFilter
+                  ? "h-9 rounded-xl bg-blue-600 text-white hover:bg-blue-700 font-semibold shadow-xs"
+                  : "h-9 rounded-xl border-border bg-card hover:bg-muted text-muted-foreground hover:text-foreground text-xs"
+              }
             >
               {filter.label}
             </Button>
@@ -283,7 +293,7 @@ export default function RecordingView() {
         </div>
         <div className="flex items-center gap-2">
           {lastUpdated && (
-            <span className="text-xs text-muted-foreground">
+            <span className="text-xs text-muted-foreground hidden sm:inline">
               Updated{" "}
               {formatDistanceToNow(new Date(lastUpdated), { addSuffix: true })}
             </span>
@@ -293,27 +303,27 @@ export default function RecordingView() {
             size="sm"
             onClick={refresh}
             disabled={isRefreshing}
-            className="gap-1"
+            className="h-9 rounded-xl border-border bg-card hover:bg-muted text-xs gap-1.5"
           >
             <RefreshCw
-              className={`h-4 w-4 ${isRefreshing ? "animate-spin" : ""}`}
+              className={`h-3.5 w-3.5 ${isRefreshing ? "animate-spin" : ""}`}
             />
             Refresh
           </Button>
           <Button
-            variant="ghost"
+            variant="outline"
             size="sm"
-            className="gap-1"
+            className="h-9 rounded-xl border-border bg-card hover:bg-muted text-xs gap-1.5"
             onClick={() => setSortDescending((prev) => !prev)}
           >
-            <ArrowUpDown className="h-4 w-4" />
-            {sortDescending ? "Newest first" : "Oldest first"}
+            <ArrowUpDown className="h-3.5 w-3.5" />
+            {sortDescending ? "Newest" : "Oldest"}
           </Button>
         </div>
       </div>
 
       {errorMessage && (
-        <div className="rounded-md border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive">
+        <div className="rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-xs sm:text-sm text-destructive font-medium">
           {errorMessage}
         </div>
       )}
@@ -344,24 +354,24 @@ export default function RecordingView() {
             return (
               <Card
                 key={recording.id}
-                className="hover:shadow-md transition hover:border-primary/40"
+                className="rounded-2xl border-border bg-card shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all overflow-hidden"
               >
                 <CardContent className="p-0">
-                  <div className="flex flex-wrap items-center gap-4 p-4">
-                    <div className="h-24 w-40 rounded-lg bg-muted flex items-center justify-center shrink-0 relative overflow-hidden">
-                      <Video className="h-8 w-8 text-muted-foreground" />
-                      <div className="absolute bottom-2 right-2 bg-black/75 text-white text-xs px-1.5 py-0.5 rounded">
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 sm:p-5">
+                    <div className="h-24 w-full sm:w-44 rounded-xl bg-muted/60 border border-border flex items-center justify-center shrink-0 relative overflow-hidden shadow-inner">
+                      <Video className="h-8 w-8 text-muted-foreground/60" />
+                      <div className="absolute bottom-2 right-2 bg-black/80 font-mono text-white text-[11px] px-2 py-0.5 rounded-md backdrop-blur-xs">
                         {durationLabel}
                       </div>
                     </div>
 
-                    <div className="flex-1 min-w-0 space-y-2">
+                    <div className="flex-1 min-w-0 space-y-1.5">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-sm font-medium text-muted-foreground uppercase tracking-wide">
-                          {recording.roomName || "Untitled room"}
+                        <span className="text-[11px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">
+                          {recording.roomName || "Untitled Meeting"}
                         </span>
                         <span
-                          className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium ${meta.badge}`}
+                          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${meta.badge}`}
                         >
                           <span
                             className={`h-1.5 w-1.5 rounded-full ${meta.dot}`}
@@ -369,27 +379,27 @@ export default function RecordingView() {
                           {meta.label}
                         </span>
                       </div>
-                      <h3 className="font-semibold text-base truncate">
+                      <h3 className="font-bold text-base text-foreground truncate">
                         {recording.filename ||
                           `Recording ${recording.egressId}`}
                       </h3>
-                      <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+                      <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground pt-0.5">
                         <span className="flex items-center gap-1">
-                          <Calendar className="h-4 w-4" />
+                          <Calendar className="h-3.5 w-3.5 text-muted-foreground" />
                           {startedDate}
                         </span>
                         <span className="flex items-center gap-1">
-                          <Clock className="h-4 w-4" />
+                          <Clock className="h-3.5 w-3.5 text-muted-foreground" />
                           {startedTime}
                         </span>
-                        <span>Started {relative}</span>
+                        <span>• {relative}</span>
                         {recording.sizeBytes && (
-                          <span>{formatBytes(recording.sizeBytes)}</span>
+                          <span>• {formatBytes(recording.sizeBytes)}</span>
                         )}
                       </div>
                     </div>
 
-                    <div className="flex gap-2 shrink-0">
+                    <div className="flex gap-2 shrink-0 w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-0 border-border">
                       {recording.streamUrl || recording.downloadUrl ? (
                         <>
                           <Button
@@ -398,8 +408,9 @@ export default function RecordingView() {
                               !(recording.streamUrl || recording.downloadUrl)
                             }
                             onClick={() => handleStreamVideo(recording)}
+                            className="h-9 rounded-xl bg-blue-600 text-white hover:bg-blue-700 font-semibold px-3.5 shadow-md shadow-blue-500/20 text-xs"
                           >
-                            <PlayCircle className="mr-2 h-4 w-4" />
+                            <PlayCircle className="mr-1.5 h-4 w-4" />
                             Stream
                           </Button>
                           <Button
@@ -407,12 +418,14 @@ export default function RecordingView() {
                             size="sm"
                             disabled={!recording.downloadUrl}
                             onClick={() => handleDownload(recording)}
+                            className="h-9 rounded-xl border-border hover:bg-muted text-xs"
+                            title="Download file"
                           >
                             <Download className="h-4 w-4" />
                           </Button>
                         </>
                       ) : (
-                        <Button size="sm" variant="outline" disabled>
+                        <Button size="sm" variant="outline" disabled className="h-9 rounded-xl text-xs">
                           {meta.description}
                         </Button>
                       )}
@@ -438,24 +451,24 @@ export default function RecordingView() {
           }
         }}
       >
-        <DialogContent className="max-w-4xl">
-          <DialogHeader>
-            <DialogTitle>
+        <DialogContent className="max-w-4xl rounded-2xl border-border bg-card p-6 shadow-2xl">
+          <DialogHeader className="border-b border-border/60 pb-3">
+            <DialogTitle className="text-base sm:text-lg font-bold text-foreground">
               {playingRecording?.filename || playingRecording?.roomName}
             </DialogTitle>
           </DialogHeader>
-          <div className="aspect-video bg-black rounded-lg overflow-hidden relative">
+          <div className="aspect-video bg-black rounded-xl overflow-hidden relative shadow-inner">
             {videoUrl ? (
               <>
                 {loadingVideo && !videoError && (
-                  <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/40 text-white">
-                    Loading video...
+                  <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/50 text-white text-sm font-medium">
+                    Loading video stream...
                   </div>
                 )}
                 {videoError && (
-                  <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-black/70 text-white px-6 text-center">
-                    <span className="text-red-400 font-medium">Playback error</span>
-                    <span className="text-sm text-white/70">{videoError}</span>
+                  <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-black/80 text-white px-6 text-center">
+                    <span className="text-rose-400 font-semibold text-sm">Playback Error</span>
+                    <span className="text-xs text-white/70">{videoError}</span>
                   </div>
                 )}
                 <video
@@ -488,7 +501,7 @@ export default function RecordingView() {
                 />
               </>
             ) : (
-              <div className="w-full h-full flex items-center justify-center text-white/70">
+              <div className="w-full h-full flex items-center justify-center text-white/70 text-xs">
                 Recording is not available yet.
               </div>
             )}
@@ -503,12 +516,12 @@ function LoadingState() {
   return (
     <div className="grid gap-4">
       {Array.from({ length: 3 }).map((_, index) => (
-        <Card key={index} className="border-dashed">
+        <Card key={index} className="rounded-2xl border-dashed border-border bg-card">
           <CardContent className="p-6">
             <div className="flex flex-col gap-3 animate-pulse">
-              <div className="h-6 w-1/3 rounded bg-muted" />
-              <div className="h-4 w-2/3 rounded bg-muted" />
-              <div className="h-4 w-1/2 rounded bg-muted" />
+              <div className="h-6 w-1/3 rounded-lg bg-muted" />
+              <div className="h-4 w-2/3 rounded-lg bg-muted" />
+              <div className="h-4 w-1/2 rounded-lg bg-muted" />
             </div>
           </CardContent>
         </Card>
@@ -519,14 +532,14 @@ function LoadingState() {
 
 function EmptyState() {
   return (
-    <Card>
-      <CardHeader className="text-center">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-muted">
-          <Video className="h-8 w-8 text-muted-foreground" />
+    <Card className="rounded-2xl border-border bg-card shadow-sm">
+      <CardHeader className="text-center py-12">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-600/10 text-blue-600 dark:text-blue-400 mb-2">
+          <Video className="h-8 w-8" />
         </div>
-        <CardTitle>No recordings yet</CardTitle>
-        <CardDescription>
-          Meetings you record will appear here as soon as the files are ready.
+        <CardTitle className="text-lg font-bold text-foreground">No Recordings Yet</CardTitle>
+        <CardDescription className="text-xs sm:text-sm text-muted-foreground max-w-sm mx-auto mt-1">
+          Meetings you record during live sessions will automatically appear here once finalized.
         </CardDescription>
       </CardHeader>
     </Card>

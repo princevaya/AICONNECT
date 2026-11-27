@@ -44,72 +44,72 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --radius: 0.75rem;
+  --background: #F8FAFC;
+  --foreground: #0F172A;
+  --card: #FFFFFF;
+  --card-foreground: #0F172A;
+  --popover: #FFFFFF;
+  --popover-foreground: #0F172A;
+  --primary: #2563EB;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F1F5F9;
+  --secondary-foreground: #0F172A;
+  --muted: #F1F5F9;
+  --muted-foreground: #64748B;
+  --accent: #EFF6FF;
+  --accent-foreground: #1D4ED8;
+  --destructive: #EF4444;
+  --border: #E2E8F0;
+  --input: #E2E8F0;
+  --ring: #2563EB;
+  --chart-1: #2563EB;
+  --chart-2: #38BDF8;
+  --chart-3: #10B981;
+  --chart-4: #F59E0B;
+  --chart-5: #8B5CF6;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #0F172A;
+  --sidebar-primary: #2563EB;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #EFF6FF;
+  --sidebar-accent-foreground: #1D4ED8;
+  --sidebar-border: #E2E8F0;
+  --sidebar-ring: #2563EB;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: #0B1220;
+  --foreground: #F8FAFC;
+  --card: #111827;
+  --card-foreground: #F8FAFC;
+  --popover: #1E293B;
+  --popover-foreground: #F8FAFC;
+  --primary: #2563EB;
+  --primary-foreground: #FFFFFF;
+  --secondary: #1E293B;
+  --secondary-foreground: #F8FAFC;
+  --muted: #1E293B;
+  --muted-foreground: #94A3B8;
+  --accent: #1E293B;
+  --accent-foreground: #60A5FA;
+  --destructive: #EF4444;
+  --border: #334155;
+  --input: #334155;
+  --ring: #2563EB;
+  --chart-1: #3B82F6;
+  --chart-2: #38BDF8;
+  --chart-3: #34D399;
+  --chart-4: #FBBF24;
+  --chart-5: #A78BFA;
+  --sidebar: #111827;
+  --sidebar-foreground: #F8FAFC;
+  --sidebar-primary: #2563EB;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #1E293B;
+  --sidebar-accent-foreground: #60A5FA;
+  --sidebar-border: #334155;
+  --sidebar-ring: #2563EB;
 }
 
 @layer base {
@@ -220,67 +220,74 @@
 
   .whatsapp-bubble-sent,
   .chat-bubble-sent {
-    border-radius: 1.5rem 1.5rem 0.25rem 1.5rem;
-    border: 1px solid rgba(37, 211, 102, 0.25);
-    background-color: #DCF8C6;
-    padding: 0.75rem 1rem;
+    border-radius: 1.25rem 1.25rem 0.25rem 1.25rem;
+    border: 1px solid transparent;
+    background-color: #2563EB;
+    color: #FFFFFF;
+    padding: 0.625rem 0.875rem;
     font-size: 0.875rem;
+    box-shadow: 0 1px 3px rgba(37, 99, 235, 0.2);
   }
 
   .dark .whatsapp-bubble-sent,
   .dark .chat-bubble-sent {
-    background-color: #005C4B;
-    color: white;
+    background-color: #2563EB;
+    color: #FFFFFF;
+    border-color: transparent;
   }
 
   .whatsapp-bubble-received,
   .chat-bubble-received {
-    border-radius: 1.5rem 1.5rem 1.5rem 0.25rem;
-    border: 1px solid rgba(233, 237, 239, 0.7);
-    background-color: white;
-    padding: 0.75rem 1rem;
+    border-radius: 1.25rem 1.25rem 1.25rem 0.25rem;
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    color: var(--foreground);
+    padding: 0.625rem 0.875rem;
     font-size: 0.875rem;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   }
 
   .dark .whatsapp-bubble-received,
   .dark .chat-bubble-received {
-    background-color: #1F2C33;
+    background-color: #1E293B;
+    border-color: #334155;
+    color: #F8FAFC;
   }
 
   .whatsapp-header,
   .chat-header {
-    background-color: #F0F2F5;
-    border-bottom: 1px solid #E9EDEF;
+    background-color: var(--card);
+    border-bottom: 1px solid var(--border);
   }
 
   .dark .whatsapp-header,
   .dark .chat-header {
-    background-color: #111B21;
-    border-bottom-color: #2A3942;
+    background-color: #111827;
+    border-bottom-color: #334155;
   }
 
   .whatsapp-composer,
   .chat-composer {
-    background-color: #F0F2F5;
-    border-top: 1px solid #E9EDEF;
+    background-color: var(--card);
+    border-top: 1px solid var(--border);
   }
 
   .dark .whatsapp-composer,
   .dark .chat-composer {
-    background-color: #111B21;
-    border-top-color: #2A3942;
+    background-color: #111827;
+    border-top-color: #334155;
   }
 
   .whatsapp-green {
-    color: #25D366;
+    color: #2563EB;
   }
 
   .whatsapp-green-bg {
-    background-color: #25D366;
+    background-color: #2563EB;
   }
 
   .whatsapp-green-bg:hover {
-    background-color: #128C7E;
+    background-color: #1D4ED8;
   }
 
   .whatsapp-scrollbar::-webkit-scrollbar {
@@ -292,12 +299,12 @@
   }
 
   .whatsapp-scrollbar::-webkit-scrollbar-thumb {
-    background: #25D366;
+    background: var(--border);
     border-radius: 3px;
   }
 
   .whatsapp-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: #128C7E;
+    background: var(--muted-foreground);
   }
 
   /* Responsive - stack/drawer below desktop */

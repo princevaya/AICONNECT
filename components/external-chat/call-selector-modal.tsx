@@ -81,8 +81,8 @@ export default function CallSelectorModal({
             onClick={() => setCallType("audio")}
             className={`flex-1 py-2 rounded-lg text-sm font-medium transition-colors ${
               callType === "audio"
-                ? "bg-[#25D366] text-white"
-                : "bg-[#F0F2F5] dark:bg-[#2A3942] text-foreground hover:bg-[#25D366]/10"
+                ? "bg-[#2563EB] text-white"
+                : "bg-[#F0F2F5] dark:bg-[#2A3942] text-foreground hover:bg-[#2563EB]/10"
             }`}
           >
             <Phone className="h-4 w-4 inline mr-2" />
@@ -93,8 +93,8 @@ export default function CallSelectorModal({
             onClick={() => setCallType("video")}
             className={`flex-1 py-2 rounded-lg text-sm font-medium transition-colors ${
               callType === "video"
-                ? "bg-[#25D366] text-white"
-                : "bg-[#F0F2F5] dark:bg-[#2A3942] text-foreground hover:bg-[#25D366]/10"
+                ? "bg-[#2563EB] text-white"
+                : "bg-[#F0F2F5] dark:bg-[#2A3942] text-foreground hover:bg-[#2563EB]/10"
             }`}
           >
             <Video className="h-4 w-4 inline mr-2" />
@@ -108,7 +108,7 @@ export default function CallSelectorModal({
 
           {currentRoomType === "direct" && currentRoomPeer && (
             <div className="flex items-center gap-3 p-3 rounded-lg border border-border/70 bg-[#F0F2F5] dark:bg-[#2A3942]">
-              <div className="h-10 w-10 rounded-full overflow-hidden bg-[#25D366]/15 flex items-center justify-center shrink-0">
+              <div className="h-10 w-10 rounded-full overflow-hidden bg-[#2563EB]/15 flex items-center justify-center shrink-0">
                 {currentRoomPeer.imageUrl ? (
                   <NextImage
                     src={currentRoomPeer.imageUrl}
@@ -119,7 +119,7 @@ export default function CallSelectorModal({
                     unoptimized
                   />
                 ) : (
-                  <User className="h-5 w-5 text-[#25D366]" />
+                  <User className="h-5 w-5 text-[#2563EB]" />
                 )}
               </div>
               <div className="min-w-0">
@@ -159,7 +159,7 @@ export default function CallSelectorModal({
                         onClick={() => setSelectedUser(user)}
                         className="w-full flex items-center gap-3 p-2 rounded-lg hover:bg-[#F0F2F5] dark:hover:bg-[#2A3942] transition-colors text-left"
                       >
-                        <div className="h-8 w-8 rounded-full overflow-hidden bg-[#25D366]/15 flex items-center justify-center shrink-0">
+                        <div className="h-8 w-8 rounded-full overflow-hidden bg-[#2563EB]/15 flex items-center justify-center shrink-0">
                           {user.imageUrl ? (
                             <NextImage
                               src={user.imageUrl}
@@ -170,7 +170,7 @@ export default function CallSelectorModal({
                               unoptimized
                             />
                           ) : (
-                            <User className="h-4 w-4 text-[#25D366]" />
+                            <User className="h-4 w-4 text-[#2563EB]" />
                           )}
                         </div>
                         <div className="min-w-0">
@@ -184,7 +184,7 @@ export default function CallSelectorModal({
               ) : (
                 <div className="flex items-center justify-between p-3 rounded-lg border border-border/70 bg-[#F0F2F5] dark:bg-[#2A3942]">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="h-10 w-10 rounded-full overflow-hidden bg-[#25D366]/15 flex items-center justify-center shrink-0">
+                    <div className="h-10 w-10 rounded-full overflow-hidden bg-[#2563EB]/15 flex items-center justify-center shrink-0">
                       {selectedUser.imageUrl ? (
                         <NextImage
                           src={selectedUser.imageUrl}
@@ -195,7 +195,7 @@ export default function CallSelectorModal({
                           unoptimized
                         />
                       ) : (
-                        <User className="h-5 w-5 text-[#25D366]" />
+                        <User className="h-5 w-5 text-[#2563EB]" />
                       )}
                     </div>
                     <div className="min-w-0">
@@ -203,7 +203,7 @@ export default function CallSelectorModal({
                       <p className="text-xs text-muted-foreground">Selected participant</p>
                     </div>
                   </div>
-                  <Button type="button" size="sm" variant="ghost" onClick={() => setSelectedUser(null)} className="text-[#25D366] hover:text-[#128C7E]">
+                  <Button type="button" size="sm" variant="ghost" onClick={() => setSelectedUser(null)} className="text-[#2563EB] hover:text-[#128C7E]">
                     Change
                   </Button>
                 </div>
@@ -227,7 +227,7 @@ export default function CallSelectorModal({
             (currentRoomType === "group" && !selectedUser) ||
             currentRoomType === "channel"
           }
-          className="w-full bg-[#25D366] hover:bg-[#128C7E] text-white disabled:opacity-50"
+          className="w-full bg-[#2563EB] hover:bg-[#128C7E] text-white disabled:opacity-50"
         >
           {callType === "audio" ? <Phone className="h-4 w-4 mr-2" /> : <Video className="h-4 w-4 mr-2" />}
           Start {callType === "audio" ? "Audio" : "Video"} Call

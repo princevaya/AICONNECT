@@ -3137,37 +3137,37 @@ export default function MeetingRoom({
         </div>
       </div>
 
-      <div className="relative border-t border-border bg-background/90 backdrop-blur-md">
-        <div className="absolute right-2 top-2 z-50 flex items-center gap-1.5 sm:right-4 sm:top-4 sm:gap-2">
+      <div className="relative border-t border-border bg-card/90 backdrop-blur-md">
+        <div className="absolute right-2 top-2 z-50 flex items-center gap-1.5 sm:right-4 sm:top-3 sm:gap-2">
           <Button
             size="sm"
             onClick={() => void copyMeetingLink()}
             disabled={!meetingInviteLink}
-            className="rounded-full h-9 px-3 bg-secondary text-secondary-foreground hover:bg-secondary/80"
+            className="rounded-xl h-9 px-3 bg-muted/60 text-foreground hover:bg-muted border border-border/80 shadow-xs text-xs font-medium"
             title="Copy meeting link"
           >
             {meetingLinkCopied ? (
-              <Check className="h-4 w-4" />
+              <Check className="h-4 w-4 text-emerald-500" />
             ) : (
               <Link2 className="h-4 w-4" />
             )}
-            <span className="ml-1 hidden sm:inline">
-              {meetingLinkCopied ? "Copied" : "Copy link"}
+            <span className="ml-1.5 hidden sm:inline">
+              {meetingLinkCopied ? "Copied" : "Copy Link"}
             </span>
           </Button>
-          <div className="rounded-full bg-secondary text-secondary-foreground shadow-sm">
+          <div className="rounded-xl overflow-hidden border border-border/80 bg-muted/40 shadow-xs">
             <ThemeToggle />
           </div>
           <Button
-            size="lg"
+            size="sm"
             onClick={() => setShowAppsHub((prev) => !prev)}
-            className="rounded-full h-10 w-10 p-0 bg-secondary text-secondary-foreground hover:bg-secondary/80 sm:h-11 sm:w-11 md:h-14 md:w-14"
+            className="rounded-xl h-9 w-9 p-0 bg-muted/60 text-foreground hover:bg-muted border border-border/80 shadow-xs"
             title="Open services hub"
           >
             <Grid3X3 className="h-4 w-4" />
           </Button>
           <Button
-            size="lg"
+            size="sm"
             onClick={() =>
               setShowParticipants((prev) => {
                 const next = !prev;
@@ -3175,12 +3175,15 @@ export default function MeetingRoom({
                 return next;
               })
             }
-            className="rounded-full h-10 w-10 p-0 bg-secondary text-secondary-foreground hover:bg-secondary/80 sm:h-11 sm:w-11 md:h-14 md:w-14"
+            className={`rounded-xl h-9 w-9 p-0 border border-border/80 shadow-xs transition-colors ${
+              showParticipants ? "bg-blue-600 text-white hover:bg-blue-700" : "bg-muted/60 text-foreground hover:bg-muted"
+            }`}
+            title="Participants"
           >
-            {showParticipants ? <X /> : <Users />}
+            {showParticipants ? <X className="h-4 w-4" /> : <Users className="h-4 w-4" />}
           </Button>
           <Button
-            size="lg"
+            size="sm"
             onClick={() => {
               setShowChat((prev) => {
                 const next = !prev;
@@ -3189,69 +3192,84 @@ export default function MeetingRoom({
                 return next;
               });
             }}
-            className="relative rounded-full h-10 w-10 p-0 bg-secondary text-secondary-foreground hover:bg-secondary/80 sm:h-11 sm:w-11 md:h-14 md:w-14"
+            className={`relative rounded-xl h-9 w-9 p-0 border border-border/80 shadow-xs transition-colors ${
+              showChat ? "bg-blue-600 text-white hover:bg-blue-700" : "bg-muted/60 text-foreground hover:bg-muted"
+            }`}
+            title="Meeting Chat"
           >
-            {showChat ? <X /> : <MessageSquare />}
+            {showChat ? <X className="h-4 w-4" /> : <MessageSquare className="h-4 w-4" />}
             {!showChat && unreadChatCount > 0 ? (
-              <span className="absolute -right-1 -top-1 min-w-5 h-5 px-1 rounded-full bg-red-500 text-white text-[10px] leading-5 text-center">
+              <span className="absolute -right-1 -top-1 min-w-4 h-4 px-1 rounded-full bg-rose-500 text-white text-[10px] leading-4 text-center font-bold">
                 {unreadChatCount > 99 ? "99+" : unreadChatCount}
               </span>
             ) : null}
           </Button>
         </div>
 
-        <div className="mx-auto flex min-h-21.5 w-full min-w-0 max-w-[96vw] flex-wrap items-center justify-center gap-2 px-2 py-3 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] md:max-w-[94vw] md:py-4 md:pb-4 md:gap-3">
+        <div className="mx-auto flex min-h-18 w-full min-w-0 max-w-[96vw] flex-wrap items-center justify-center gap-2 px-2 py-2.5 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] md:max-w-[94vw] md:py-3 md:pb-3 md:gap-2.5">
           <button
             onClick={() => void toggleMic()}
             title={localMicOn ? "Microphone On" : "Microphone Off"}
             aria-label={localMicOn ? "Microphone On" : "Microphone Off"}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary text-secondary-foreground transition-colors hover:bg-secondary/80 sm:h-11 sm:w-11 md:h-12 md:w-12"
+            className={`flex h-11 w-11 items-center justify-center rounded-2xl transition-all shadow-xs ${
+              localMicOn
+                ? "bg-muted text-foreground hover:bg-muted/80 border border-border"
+                : "bg-rose-500 text-white hover:bg-rose-600 shadow-rose-500/20"
+            }`}
           >
-            {localMicOn ? <Mic className="h-4 w-4" /> : <MicOff className="h-4 w-4" />}
+            {localMicOn ? <Mic className="h-5 w-5" /> : <MicOff className="h-5 w-5" />}
           </button>
 
           <button
             onClick={() => void toggleCamera()}
             title={localCameraOn ? "Camera On" : "Camera Off"}
             aria-label={localCameraOn ? "Camera On" : "Camera Off"}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary text-secondary-foreground transition-colors hover:bg-secondary/80 sm:h-11 sm:w-11 md:h-12 md:w-12"
+            className={`flex h-11 w-11 items-center justify-center rounded-2xl transition-all shadow-xs ${
+              localCameraOn
+                ? "bg-muted text-foreground hover:bg-muted/80 border border-border"
+                : "bg-rose-500 text-white hover:bg-rose-600 shadow-rose-500/20"
+            }`}
           >
-            {localCameraOn ? <Video className="h-4 w-4" /> : <VideoOff className="h-4 w-4" />}
+            {localCameraOn ? <Video className="h-5 w-5" /> : <VideoOff className="h-5 w-5" />}
           </button>
 
           <button
             onClick={() => void toggleScreenShare()}
             title={localScreenOn ? "Stop Share" : "Share Screen"}
             aria-label={localScreenOn ? "Stop Share" : "Share Screen"}
-            className={`flex h-10 w-10 items-center justify-center rounded-full transition sm:h-11 sm:w-11 md:h-12 md:w-12 ${
+            className={`flex h-11 w-11 items-center justify-center rounded-2xl transition-all shadow-xs ${
               localScreenOn
-                ? "bg-emerald-600 text-white hover:bg-emerald-700"
-                : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
+                ? "bg-emerald-600 text-white hover:bg-emerald-700 shadow-emerald-600/20"
+                : "bg-muted text-foreground hover:bg-muted/80 border border-border"
             }`}
           >
-            <Monitor className="h-4 w-4" />
+            <Monitor className="h-5 w-5" />
           </button>
 
           <button
             onClick={() => setShowLiveCode((v) => !v)}
             title={showLiveCode ? "Hide Live Code" : "Show Live Code"}
             aria-label={showLiveCode ? "Hide Live Code" : "Show Live Code"}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary text-secondary-foreground hover:bg-secondary/80 sm:h-11 sm:w-11 md:h-12 md:w-12"
+            className={`flex h-11 w-11 items-center justify-center rounded-2xl transition-all shadow-xs ${
+              showLiveCode
+                ? "bg-blue-600 text-white hover:bg-blue-700"
+                : "bg-muted text-foreground hover:bg-muted/80 border border-border"
+            }`}
           >
-            <Code2 className="h-4 w-4" />
+            <Code2 className="h-5 w-5" />
           </button>
 
           <button
             onClick={toggleRaiseHand}
             title={handRaised ? "Hand Raised" : "Raise Hand"}
             aria-label={handRaised ? "Hand Raised" : "Raise Hand"}
-            className={`flex h-10 w-10 items-center justify-center rounded-full transition sm:h-11 sm:w-11 md:h-12 md:w-12 ${
+            className={`flex h-11 w-11 items-center justify-center rounded-2xl transition-all shadow-xs ${
               handRaised
-                ? "bg-yellow-500 text-black"
-                : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
+                ? "bg-amber-400 text-amber-950 font-bold hover:bg-amber-500"
+                : "bg-muted text-foreground hover:bg-muted/80 border border-border"
             }`}
           >
-            <Hand className="h-4 w-4" />
+            <Hand className="h-5 w-5" />
           </button>
 
           <div className="relative">
@@ -3259,17 +3277,21 @@ export default function MeetingRoom({
               onClick={() => setShowReactions((v) => !v)}
               title={showReactions ? "Hide Reactions" : "Reactions"}
               aria-label={showReactions ? "Hide Reactions" : "Reactions"}
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary text-secondary-foreground hover:bg-secondary/80 sm:h-11 sm:w-11 md:h-12 md:w-12"
+              className={`flex h-11 w-11 items-center justify-center rounded-2xl transition-all shadow-xs ${
+                showReactions
+                  ? "bg-blue-600 text-white"
+                  : "bg-muted text-foreground hover:bg-muted/80 border border-border"
+              }`}
             >
-              <Smile className="h-4 w-4" />
+              <Smile className="h-5 w-5" />
             </button>
             {showReactions ? (
-              <div className="absolute bottom-12 left-1/2 z-9999 flex -translate-x-1/2 gap-2 rounded-full border border-border bg-card/90 px-3 py-2 shadow-lg">
+              <div className="absolute bottom-14 left-1/2 z-9999 flex -translate-x-1/2 gap-2 rounded-2xl border border-border bg-card/95 px-3 py-2 shadow-2xl backdrop-blur-md">
                 {["\u2764\uFE0F", "\u{1F600}", "\u{1F602}", "\u{1F622}", "\u{1F44D}"].map((e) => (
                   <button
                     key={e}
                     onClick={() => sendReaction(e)}
-                    className="text-2xl hover:scale-125 transition"
+                    className="text-2xl hover:scale-125 transition-transform"
                   >
                     {e}
                   </button>
@@ -3282,9 +3304,13 @@ export default function MeetingRoom({
             onClick={() => setShowCaption((v) => !v)}
             title={showCaption ? "Hide Live Caption" : "Live Caption"}
             aria-label={showCaption ? "Hide Live Caption" : "Live Caption"}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary text-secondary-foreground hover:bg-secondary/80 sm:h-11 sm:w-11 md:h-12 md:w-12"
+            className={`flex h-11 w-11 items-center justify-center rounded-2xl transition-all shadow-xs ${
+              showCaption
+                ? "bg-blue-600 text-white"
+                : "bg-muted text-foreground hover:bg-muted/80 border border-border"
+            }`}
           >
-            <Captions className="h-4 w-4" />
+            <Captions className="h-5 w-5" />
           </button>
 
           <button
@@ -3316,17 +3342,21 @@ export default function MeetingRoom({
                 ? "Stopping Recording"
                 : "Start Recording"
             }
-            className="relative flex h-10 w-10 items-center justify-center rounded-full bg-secondary text-secondary-foreground transition-colors hover:bg-secondary/80 disabled:cursor-not-allowed disabled:opacity-70 sm:h-11 sm:w-11 md:h-12 md:w-12"
+            className={`relative flex h-11 w-11 items-center justify-center rounded-2xl transition-all shadow-xs border border-border ${
+              recordingState === "recording"
+                ? "bg-rose-500/20 text-rose-500 border-rose-500/40"
+                : "bg-muted text-foreground hover:bg-muted/80"
+            }`}
           >
             {recordingState === "starting" || recordingState === "stopping" ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <Loader2 className="h-4 w-4 animate-spin text-foreground" />
             ) : (
               <span className="text-sm leading-none" aria-hidden>
                 🔴
               </span>
             )}
             {recordingState === "recording" ? (
-              <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-background animate-pulse" />
+              <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-rose-500 ring-2 ring-background animate-pulse" />
             ) : null}
           </button>
 
@@ -3341,9 +3371,10 @@ export default function MeetingRoom({
             }}
             title="Leave Meeting"
             aria-label="Leave Meeting"
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-red-600 text-white transition hover:bg-red-700 sm:h-11 sm:w-11 md:h-12 md:w-12"
+            className="flex h-11 px-4 items-center justify-center gap-1.5 rounded-2xl bg-rose-600 text-white transition-all hover:bg-rose-700 shadow-md shadow-rose-600/20 font-semibold text-xs"
           >
             <PhoneOff className="h-4 w-4" />
+            <span className="hidden sm:inline">End</span>
           </button>
         </div>
       </div>

@@ -161,7 +161,7 @@ export default function IncomingCallModal({ call, onClose, onAccept, onReject }:
     <div className="fixed inset-0 z-[130] flex items-center justify-center bg-black/80 p-4 animate-in fade-in duration-200">
       <div className="w-full max-w-sm rounded-2xl border border-border/70 bg-[#FFFFFF] dark:bg-[#1F2C33] p-6 backdrop-blur-xl shadow-2xl animate-in zoom-in-95 duration-200">
         <div className="mb-4 text-center">
-          <div className="mx-auto mb-4 h-20 w-20 rounded-full overflow-hidden bg-[#25D366]/20 flex items-center justify-center animate-pulse">
+          <div className="mx-auto mb-4 h-20 w-20 rounded-full overflow-hidden bg-[#2563EB]/20 flex items-center justify-center animate-pulse">
             {call.starter.imageUrl ? (
               <NextImage
                 src={call.starter.imageUrl}
@@ -172,7 +172,7 @@ export default function IncomingCallModal({ call, onClose, onAccept, onReject }:
                 unoptimized
               />
             ) : (
-              <div className="h-full w-full flex items-center justify-center text-3xl font-semibold text-[#25D366]">
+              <div className="h-full w-full flex items-center justify-center text-3xl font-semibold text-[#2563EB]">
                 {(call.starter.name?.[0] || call.starter.email?.[0] || "U").toUpperCase()}
               </div>
             )}
@@ -203,7 +203,7 @@ export default function IncomingCallModal({ call, onClose, onAccept, onReject }:
             type="button"
             variant="default"
             size="lg"
-            className="rounded-full h-14 w-14 p-0 bg-[#25D366] hover:bg-[#128C7E] text-white"
+            className="rounded-full h-14 w-14 p-0 bg-[#2563EB] hover:bg-[#128C7E] text-white"
             onClick={() => void handleAccept()}
             disabled={isAccepting || isRejecting}
             aria-label="Accept call"

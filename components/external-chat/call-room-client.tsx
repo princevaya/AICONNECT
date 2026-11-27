@@ -46,7 +46,7 @@ export default function CallRoomClient({
             : "Declined";
   const statusTone =
     call.status === "active"
-      ? "bg-[#25D366]"
+      ? "bg-[#2563EB]"
       : call.status === "ringing"
         ? "bg-amber-500"
         : "bg-slate-500";
@@ -117,7 +117,7 @@ export default function CallRoomClient({
         <div className="rounded-2xl border border-border/60 bg-background/60 dark:bg-white/5 p-3">
           <p className="text-[11px] uppercase tracking-wide text-muted-foreground">Host</p>
           <p className="mt-1 flex items-center gap-2 font-medium">
-            <ShieldCheck className="h-4 w-4 text-[#25D366]" />
+            <ShieldCheck className="h-4 w-4 text-[#2563EB]" />
             {call.starter.name || call.starter.email || "Host"}
           </p>
         </div>

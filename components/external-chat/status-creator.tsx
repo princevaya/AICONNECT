@@ -234,7 +234,7 @@ export default function StatusCreator({ onClose, onPost }: StatusCreatorProps) {
             size="sm"
             onClick={() => fileInputRef.current?.click()}
             disabled={isRecording}
-            className="border-[#25D366] text-[#25D366] hover:bg-[#25D366]/10"
+            className="border-[#2563EB] text-[#2563EB] hover:bg-[#2563EB]/10"
           >
             <ImageIcon className="h-4 w-4 mr-1" /> Upload
           </Button>
@@ -243,7 +243,7 @@ export default function StatusCreator({ onClose, onPost }: StatusCreatorProps) {
             variant={isRecording ? "destructive" : "outline"}
             size="sm"
             onClick={isRecording ? stopRecording : startRecording}
-            className={isRecording ? "" : "border-[#25D366] text-[#25D366] hover:bg-[#25D366]/10"}
+            className={isRecording ? "" : "border-[#2563EB] text-[#2563EB] hover:bg-[#2563EB]/10"}
           >
             <Camera className="h-4 w-4 mr-1" />
             {isRecording ? `Recording ${recordingTime}s` : "Record"}
@@ -280,8 +280,8 @@ export default function StatusCreator({ onClose, onPost }: StatusCreatorProps) {
                 onClick={() => setVisibility(option.value as typeof visibility)}
                 className={`flex-1 px-3 py-2 rounded-lg text-sm transition-colors ${
                   visibility === option.value
-                    ? "bg-[#25D366] text-white"
-                    : "bg-[#F0F2F5] dark:bg-[#2A3942] text-foreground hover:bg-[#25D366]/10"
+                    ? "bg-[#2563EB] text-white"
+                    : "bg-[#F0F2F5] dark:bg-[#2A3942] text-foreground hover:bg-[#2563EB]/10"
                 }`}
               >
                 {option.label}
@@ -294,7 +294,7 @@ export default function StatusCreator({ onClose, onPost }: StatusCreatorProps) {
         <Button
           onClick={handleSubmit}
           disabled={(!text.trim() && !file) || isSubmitting || isRecording}
-          className="w-full bg-[#25D366] hover:bg-[#128C7E] text-white"
+          className="w-full bg-[#2563EB] hover:bg-[#128C7E] text-white"
         >
           {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Send className="h-4 w-4 mr-2" />}
           Post Status

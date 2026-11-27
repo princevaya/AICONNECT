@@ -56,24 +56,29 @@ export default function ParticipantsPanel({
   const speaking = participants.filter((participant) => participant.isSpeaking);
 
   return (
-    <aside className="flex w-80 flex-col border-l border-border bg-card/95 text-card-foreground">
-      <div className="border-b border-border p-4">
-        <p className="text-sm font-semibold">Participants</p>
-        <p className="text-xs text-muted-foreground">{participants.length} in meeting</p>
+    <aside className="flex w-80 flex-col border-l border-border bg-card text-card-foreground shadow-lg">
+      <div className="border-b border-border p-4 flex items-center justify-between">
+        <div>
+          <p className="text-sm font-bold text-foreground">Participants</p>
+          <p className="text-xs text-muted-foreground">{participants.length} in room</p>
+        </div>
+        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+          Active
+        </span>
       </div>
 
-      <div className="border-b border-border px-4 py-3">
-        <p className="mb-2 text-[11px] uppercase tracking-wide text-muted-foreground">
-          Speaking now
+      <div className="border-b border-border px-4 py-3 bg-muted/20">
+        <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+          Speaking Now
         </p>
         {speaking.length === 0 ? (
-          <p className="text-xs text-muted-foreground">No one is speaking</p>
+          <p className="text-xs text-muted-foreground">No one is currently speaking</p>
         ) : (
           <div className="space-y-1">
             {speaking.map((participant) => (
               <div
                 key={`speaker-${participant.id}`}
-                className="flex items-center gap-2 text-xs text-emerald-300"
+                className="flex items-center gap-2 text-xs font-medium text-emerald-500"
               >
                 <Radio className="h-3.5 w-3.5 animate-pulse" />
                 <span className="truncate">{participant.name}</span>
@@ -91,60 +96,66 @@ export default function ParticipantsPanel({
           return (
             <div
               key={participant.id}
-              className="rounded-lg border border-border bg-background/60 p-3"
+              className="rounded-xl border border-border/80 bg-background/80 p-3 hover:bg-muted/40 transition-colors"
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex min-w-0 items-center gap-3">
                   <div className="relative">
                     <div
-                      className={`h-9 w-9 rounded-full ${avatarColor} flex items-center justify-center text-xs font-semibold text-white`}
+                      className={`h-9 w-9 rounded-xl ${avatarColor} flex items-center justify-center text-xs font-bold text-white shadow-sm`}
                     >
                       {initials}
                     </div>
                     {raisedHands[participant.id] ? (
                       <span
-                        className="absolute -top-1 -right-1 h-5 w-5 rounded-full border border-yellow-100/40 bg-yellow-200/45 text-yellow-900 text-xs flex items-center justify-center shadow backdrop-blur-md"
+                        className="absolute -top-1.5 -right-1.5 h-5 w-5 rounded-full border border-amber-300 bg-amber-100 text-amber-900 text-xs flex items-center justify-center shadow-md animate-bounce"
                         title="Hand raised"
                       >
-                        {"\u270B"}
+                        ✋
                       </span>
                     ) : null}
                   </div>
-                  <p className="text-sm font-medium truncate">
-                    {participant.name}
-                    {participant.isLocal ? " (You)" : ""}
-                  </p>
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-foreground truncate">
+                      {participant.name}
+                      {participant.isLocal ? (
+                        <span className="ml-1 text-[11px] font-normal text-muted-foreground">(You)</span>
+                      ) : null}
+                    </p>
+                  </div>
                 </div>
                 <div className="flex items-center gap-1.5">
                   {participant.isRecording ? (
                     <span
-                      className="h-2.5 w-2.5 rounded-full bg-red-500 animate-pulse"
+                      className="h-2 w-2 rounded-full bg-rose-500 animate-pulse"
                       title="Recording in progress"
                     />
                   ) : null}
                   <span
-                    className={`h-2.5 w-2.5 rounded-full ${
-                      participant.isSpeaking ? "bg-emerald-400 animate-pulse" : "bg-muted-foreground/60"
+                    className={`h-2.5 w-2.5 rounded-full transition-colors ${
+                      participant.isSpeaking
+                        ? "bg-emerald-500 ring-2 ring-emerald-500/30 animate-pulse"
+                        : "bg-muted-foreground/30"
                     }`}
                     title={participant.isSpeaking ? "Speaking" : "Not speaking"}
                   />
                 </div>
               </div>
 
-              <div className="mt-2 flex items-center gap-2 text-muted-foreground">
+              <div className="mt-2.5 flex items-center gap-2 border-t border-border/40 pt-2 text-muted-foreground">
                 {participant.micEnabled ? (
-                  <Mic className="h-4 w-4" />
+                  <Mic className="h-3.5 w-3.5 text-foreground" />
                 ) : (
-                  <MicOff className="h-4 w-4 text-red-400" />
+                  <MicOff className="h-3.5 w-3.5 text-rose-500" />
                 )}
                 {participant.cameraEnabled ? (
-                  <Video className="h-4 w-4" />
+                  <Video className="h-3.5 w-3.5 text-foreground" />
                 ) : (
-                  <VideoOff className="h-4 w-4 text-red-400" />
+                  <VideoOff className="h-3.5 w-3.5 text-rose-500" />
                 )}
                 {participant.screenShareEnabled ? (
-                  <span className="rounded bg-emerald-500/20 px-2 py-0.5 text-[10px] font-medium text-emerald-300">
-                    Sharing
+                  <span className="rounded-md bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-500">
+                    Sharing Screen
                   </span>
                 ) : null}
               </div>
