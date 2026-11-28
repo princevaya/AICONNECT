@@ -243,30 +243,25 @@ export default function RecordingView() {
   const hasRecordings = sortedRecordings.length > 0;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 sm:space-y-8 p-4 sm:p-6 lg:p-8">
-      <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+    <div className="w-full max-w-[1680px] mx-auto space-y-6 sm:space-y-8 px-4 sm:px-6 lg:px-10 xl:px-12 py-4 sm:py-6 lg:py-8">
+      <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 border-b border-border/60 pb-5">
         <div>
-          <h1 className="text-2xl font-semibold">Recordings</h1>
-          <p className="text-sm text-muted-foreground">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Recordings</h1>
+          <p className="text-sm text-muted-foreground mt-0.5">
             Monitor meeting recordings, download files, and replay past
             sessions.
           </p>
         </div>
-        <div className="flex items-center gap-3 text-sm text-muted-foreground">
-          <div>
-            <span className="font-medium text-foreground">{stats.active}</span>{" "}
-            active
-          </div>
-          <div>
-            <span className="font-medium text-foreground">
-              {stats.completed}
-            </span>{" "}
-            ready
-          </div>
-          <div>
-            <span className="font-medium text-foreground">{stats.total}</span>{" "}
-            total
-          </div>
+        <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+          <span className="inline-flex items-center gap-1 rounded-full border border-border/70 bg-muted/50 px-3 py-1.5 font-medium">
+            <span className="text-foreground">{stats.active}</span> active
+          </span>
+          <span className="inline-flex items-center gap-1 rounded-full border border-border/70 bg-muted/50 px-3 py-1.5 font-medium">
+            <span className="text-foreground">{stats.completed}</span> ready
+          </span>
+          <span className="inline-flex items-center gap-1 rounded-full border border-border/70 bg-muted/50 px-3 py-1.5 font-medium">
+            <span className="text-foreground">{stats.total}</span> total
+          </span>
         </div>
       </header>
 
@@ -283,7 +278,7 @@ export default function RecordingView() {
             </Button>
           ))}
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {lastUpdated && (
             <span className="text-xs text-muted-foreground">
               Updated{" "}
@@ -323,7 +318,7 @@ export default function RecordingView() {
       {isLoading ? (
         <LoadingState />
       ) : hasRecordings ? (
-        <section className="grid gap-4">
+        <section className="grid grid-cols-1 2xl:grid-cols-2 gap-4">
           {sortedRecordings.map((recording) => {
             const meta = getStatusMeta(recording);
             const durationLabel = formatDuration(recording.durationSeconds);
@@ -505,8 +500,8 @@ export default function RecordingView() {
 
 function LoadingState() {
   return (
-    <div className="grid gap-4">
-      {Array.from({ length: 3 }).map((_, index) => (
+    <div className="grid grid-cols-1 2xl:grid-cols-2 gap-4">
+      {Array.from({ length: 4 }).map((_, index) => (
         <Card key={index} className="border-dashed">
           <CardContent className="p-6">
             <div className="flex flex-col gap-3 animate-pulse">
@@ -523,13 +518,13 @@ function LoadingState() {
 
 function EmptyState() {
   return (
-    <Card>
-      <CardHeader className="text-center">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-muted">
+    <Card className="border-dashed">
+      <CardHeader className="py-12 sm:py-16 text-center">
+        <div className="mx-auto mb-2 flex h-16 w-16 items-center justify-center rounded-full bg-muted">
           <Video className="h-8 w-8 text-muted-foreground" />
         </div>
         <CardTitle>No recordings yet</CardTitle>
-        <CardDescription>
+        <CardDescription className="max-w-md mx-auto">
           Meetings you record will appear here as soon as the files are ready.
         </CardDescription>
       </CardHeader>

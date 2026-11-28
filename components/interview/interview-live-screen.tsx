@@ -401,7 +401,8 @@ export default function InterviewLiveScreen() {
   }
 
   return (
-    <div className="relative flex flex-col min-h-[calc(100dvh-6.5rem)] overflow-hidden rounded-2xl sm:rounded-[1.4rem] border border-border bg-background text-foreground shadow-xl">
+    <div className="w-full max-w-[1680px] mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-5">
+    <div className="relative flex flex-col min-h-[calc(100dvh-7rem)] overflow-hidden rounded-2xl sm:rounded-[1.4rem] border border-border bg-background text-foreground shadow-xl">
       <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 border-b border-border bg-card/95 px-3 py-2.5 sm:px-6 sm:py-3.5 backdrop-blur-md">
         <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3 text-xs sm:text-sm text-muted-foreground">
           <span className="shrink-0 rounded-full border border-border bg-muted px-2.5 py-1 font-medium text-foreground">AIConnect</span>
@@ -514,8 +515,8 @@ export default function InterviewLiveScreen() {
       </div>
 
       <div className="border-t border-border bg-muted/20 p-3 sm:p-5">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-3">
-          <div className="w-full max-w-xl rounded-xl border border-border bg-card/95 p-3 shadow-md backdrop-blur-md">
+        <div className="mx-auto flex max-w-4xl flex-col items-center gap-3">
+          <div className="w-full max-w-3xl rounded-xl border border-border bg-card/95 p-3 shadow-md backdrop-blur-md">
             <div className="mb-2 flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">Question</p>
@@ -536,7 +537,7 @@ export default function InterviewLiveScreen() {
           </div>
 
           {showStats || latestFeedback ? (
-            <div className="w-full max-w-xl rounded-xl border border-border bg-card/95 p-3 text-sm shadow-md backdrop-blur-md">
+            <div className="w-full max-w-3xl rounded-xl border border-border bg-card/95 p-3 text-sm shadow-md backdrop-blur-md">
               {showStats ? (
                 <div className="grid grid-cols-2 gap-3">
                   <div className="rounded-lg border border-border bg-muted/40 p-3">
@@ -608,6 +609,7 @@ export default function InterviewLiveScreen() {
           </div>
         </div>
       </div>
+    </div>
   );
 }
 

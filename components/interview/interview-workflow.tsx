@@ -437,7 +437,7 @@ export default function InterviewWorkflow() {
   }
 
   return (
-    <div className="space-y-4 sm:space-y-6 text-foreground">
+    <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 py-4 sm:py-6 pb-10 space-y-4 sm:space-y-6 text-foreground">
       <div className="rounded-2xl sm:rounded-3xl border border-border bg-gradient-to-br from-card via-card to-muted/50 p-4 sm:p-6 lg:p-8 text-card-foreground shadow-lg">
         <div className="flex flex-col gap-4 sm:gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="space-y-2 sm:space-y-3">

@@ -213,10 +213,10 @@ export default function OverviewView() {
   const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
 
   return (
-    <div className="flex flex-col lg:flex-row items-center justify-between gap-8 sm:gap-12 lg:gap-16 max-w-6xl mx-auto py-6 sm:py-8 lg:py-16 px-4 sm:px-6 min-h-[calc(100vh-8rem)]">
+    <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16 py-6 sm:py-10 lg:py-12 min-h-[calc(100dvh-5rem)] grid grid-cols-1 lg:grid-cols-[minmax(0,1.35fr)_minmax(22rem,0.9fr)] xl:grid-cols-[minmax(0,1.45fr)_minmax(24rem,0.95fr)] items-center gap-8 sm:gap-10 lg:gap-14 xl:gap-20">
       {/* LEFT COLUMN: Controls */}
-      <div className="w-full flex-1 space-y-5 sm:space-y-6 max-w-xl min-w-0">
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-normal leading-tight tracking-tight text-foreground/90 font-sans">
+      <div className="w-full space-y-5 sm:space-y-6 min-w-0">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl 2xl:text-[3.35rem] font-normal leading-tight tracking-tight text-foreground/90 font-sans">
           Video calls and meetings for everyone
         </h1>
         <p className="text-base sm:text-lg md:text-xl text-muted-foreground/80 font-light leading-relaxed">
@@ -272,12 +272,12 @@ export default function OverviewView() {
           </div>
 
           {/* Join Code Input and Action Button */}
-          <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto">
-            <div className="relative flex-1 sm:flex-initial min-w-0">
+          <div className="flex items-center gap-2 sm:gap-3 w-full sm:flex-1 sm:min-w-[260px] sm:max-w-md">
+            <div className="relative flex-1 min-w-0">
               <Keyboard className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground/60 h-5 w-5" />
               <Input
                 placeholder="Enter a code or link"
-                className="h-12 pl-11 pr-3 bg-background border border-input rounded-md text-sm sm:text-base w-full sm:w-64 outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition-all font-sans"
+                className="h-12 pl-11 pr-3 bg-background border border-input rounded-md text-sm sm:text-base w-full outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition-all font-sans"
                 value={meetingCode}
                 onChange={(e) => setMeetingCode(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleJoinMeeting()}
@@ -287,10 +287,10 @@ export default function OverviewView() {
               onClick={handleJoinMeeting}
               disabled={!meetingCode.trim()}
               className={cn(
-                "h-12 px-4 sm:px-5 shrink-0 font-medium rounded-md text-sm sm:text-base transition-colors",
+                "h-12 px-4 sm:px-5 shrink-0 font-medium rounded-md text-sm sm:text-base transition-colors border",
                 meetingCode.trim()
-                  ? "text-blue-600 hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-blue-950/20 font-semibold"
-                  : "text-muted-foreground/40 cursor-default"
+                  ? "border-blue-600/30 bg-blue-600/10 text-blue-600 hover:bg-blue-600/20 dark:text-blue-400 font-semibold"
+                  : "border-transparent text-muted-foreground/60 cursor-default"
               )}
             >
               Join
@@ -384,13 +384,13 @@ export default function OverviewView() {
       </div>
 
       {/* RIGHT COLUMN: Illustration Carousel */}
-      <div className="w-full lg:w-96 flex flex-col items-center justify-center p-2 sm:p-6 text-center select-none shrink-0">
+      <div className="w-full rounded-2xl border border-border/50 bg-card/40 p-5 sm:p-8 lg:p-10 flex flex-col items-center justify-center text-center select-none shadow-sm">
         <div className="h-48 sm:h-64 flex items-center justify-center">
           {slides[currentSlide].illustration}
         </div>
         <div className="mt-6 space-y-2 min-h-24">
           <h3 className="text-xl font-normal text-foreground">{slides[currentSlide].title}</h3>
-          <p className="text-sm text-muted-foreground/80 max-w-xs mx-auto leading-relaxed">
+          <p className="text-sm text-muted-foreground/80 max-w-sm mx-auto leading-relaxed">
             {slides[currentSlide].description}
           </p>
         </div>

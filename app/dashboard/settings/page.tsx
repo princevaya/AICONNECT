@@ -202,7 +202,7 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="p-4 sm:p-8 max-w-5xl mx-auto min-h-[calc(100vh-4rem)]">
+    <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-4 sm:py-8 min-h-[calc(100vh-4rem)]">
       <div className="flex items-center gap-3 sm:gap-4 mb-6 sm:mb-8">
         <Link href="/dashboard">
           <Button variant="outline" size="icon" className="rounded-full">

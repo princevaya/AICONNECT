@@ -104,7 +104,7 @@ export default function LiveInterviewPage() {
 
   /* ================= UI ================= */
   return (
-    <div className="min-h-[calc(100dvh-5rem)] flex flex-col lg:flex-row gap-4 sm:gap-6 p-3 sm:p-6 bg-background text-foreground">
+    <div className="min-h-[calc(100dvh-5rem)] w-full max-w-[1680px] mx-auto flex flex-col lg:flex-row gap-4 sm:gap-6 px-3 sm:px-6 lg:px-10 py-4 sm:py-6 bg-background text-foreground">
       {/* 👤 USER VIDEO */}
       <div className="flex-1 min-w-0 rounded-xl border border-border bg-slate-950 p-3 sm:p-4 text-white">
         <h2 className="mb-2 text-base sm:text-lg font-semibold">You</h2>

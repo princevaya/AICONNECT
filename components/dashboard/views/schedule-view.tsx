@@ -385,7 +385,7 @@ export default function ScheduleView() {
       : meetingsForDate;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 px-3 sm:px-6 py-4 sm:py-6 pb-12">
+    <div className="w-full max-w-[1680px] mx-auto space-y-6 px-4 sm:px-6 lg:px-10 xl:px-12 py-4 sm:py-6 pb-12">
       {/* Header */}
       <header className="flex flex-col gap-4 border-b border-border/60 pb-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
@@ -430,7 +430,7 @@ export default function ScheduleView() {
         </div>
       )}
 
-      <section className="grid items-start gap-6 lg:grid-cols-[340px_minmax(0,1fr)] xl:grid-cols-[380px_minmax(0,1fr)]">
+      <section className="grid items-start gap-6 xl:gap-8 lg:grid-cols-[350px_minmax(0,1fr)] xl:grid-cols-[400px_minmax(0,1fr)] 2xl:grid-cols-[440px_minmax(0,1fr)]">
         {/* Left Side: Compact Calendar & Schedule Feed */}
         <Card className="border-border/80 bg-card/90 shadow-sm min-w-0">
           <CardHeader className="pb-3">
@@ -445,7 +445,11 @@ export default function ScheduleView() {
                 mode="single"
                 selected={selectedDate}
                 onSelect={(d) => d && setSelectedDate(d)}
-                className="rounded-xl border border-border/70 bg-background/60 p-2"
+                className="w-full rounded-xl border border-border/70 bg-background/60 p-2 sm:p-3 sm:[--cell-size:--spacing(9)] xl:[--cell-size:--spacing(10)]"
+                classNames={{
+                  root: "w-full",
+                  months: "flex gap-4 flex-col relative w-full",
+                }}
               />
             </div>
 
