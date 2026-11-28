@@ -31,14 +31,21 @@
 }
 
 /* Chat Panels */
+.external-chat-panel,
+.whatsapp-panel {
+  min-width: 0;
+}
+
 .external-chat-panel {
-  background-color: rgba(255, 255, 255, 0.8);
+  background-color: rgba(255, 255, 255, 0.85);
   border-color: var(--whatsapp-light-border);
+  box-shadow: 0 1px 2px rgba(17, 27, 33, 0.05);
 }
 
 .dark .external-chat-panel {
-  background-color: rgba(31, 44, 51, 0.8);
+  background-color: rgba(31, 44, 51, 0.85);
   border-color: var(--whatsapp-dark-border);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 /* Chat rows */
@@ -78,6 +85,11 @@
 }
 
 /* Headers and Composers */
+.external-chat-header,
+.whatsapp-header {
+  box-shadow: 0 1px 2px rgba(17, 27, 33, 0.04);
+}
+
 .external-chat-header {
   background-color: var(--whatsapp-light-header);
   border-bottom-color: var(--whatsapp-light-border);
@@ -88,9 +100,14 @@
   border-bottom-color: var(--whatsapp-dark-border);
 }
 
+.dark .whatsapp-header {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+
 .external-chat-composer {
   background-color: var(--whatsapp-light-header);
   border-top-color: var(--whatsapp-light-border);
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 }
 
 .dark .external-chat-composer {

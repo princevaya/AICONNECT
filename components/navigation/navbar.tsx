@@ -42,8 +42,8 @@ const Navbar = () => {
   return (
     <header
       className={cn(
-        "sticky top-0 inset-x-0 h-14 w-full border-b border-transparent z-99999 select-none",
-        scroll && "border-background/80 bg-background/40 backdrop-blur-md"
+        "sticky top-0 inset-x-0 h-14 sm:h-16 w-full border-b border-transparent z-40 select-none transition-colors duration-200",
+        scroll && "border-border/60 bg-background/80 backdrop-blur-md"
       )}
     >
       <AnimationContainer reverse delay={0.1} className="size-full">

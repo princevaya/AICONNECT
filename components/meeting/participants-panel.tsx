@@ -56,7 +56,7 @@ export default function ParticipantsPanel({
   const speaking = participants.filter((participant) => participant.isSpeaking);
 
   return (
-    <aside className="flex w-80 flex-col border-l border-border bg-card/95 text-card-foreground">
+    <aside className="flex h-full w-full flex-col border-l border-border bg-card/95 text-card-foreground lg:w-80">
       <div className="border-b border-border p-4">
         <p className="text-sm font-semibold">Participants</p>
         <p className="text-xs text-muted-foreground">{participants.length} in meeting</p>

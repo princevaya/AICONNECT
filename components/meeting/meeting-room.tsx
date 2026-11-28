@@ -2285,7 +2285,7 @@ export default function MeetingRoom({
         </div>
       ) : null}
       {showCaption ? (
-        <div className="fixed bottom-28 left-1/2 -translate-x-1/2 rounded-lg border border-border bg-card/90 px-3 py-2 text-xs text-foreground shadow-sm sm:bottom-36 sm:px-4 sm:text-sm z-9999">
+        <div className="fixed bottom-32 left-1/2 max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-lg border border-border bg-card/90 px-3 py-2 text-center text-xs text-foreground shadow-sm sm:bottom-36 sm:px-4 sm:text-sm z-9999">
           {captionText || "Listening..."}
         </div>
       ) : null}
@@ -2293,7 +2293,7 @@ export default function MeetingRoom({
       {reactions.map((reaction, i) => (
         <div
           key={`${reaction.id}-${i}`}
-          className="fixed bottom-32 left-1/2 -translate-x-1/2 text-3xl animate-bounce sm:bottom-40 sm:text-4xl z-9999"
+          className="fixed bottom-36 left-1/2 -translate-x-1/2 text-3xl animate-bounce sm:bottom-40 sm:text-4xl z-9999"
           title={`${reaction.participantName} reacted`}
         >
           {reaction.emoji}
@@ -2302,8 +2302,8 @@ export default function MeetingRoom({
 
       {showAppsHub ? (
         <div
-          className={`fixed right-3 top-16 z-[10020] rounded-2xl border border-border bg-card/95 shadow-2xl backdrop-blur-md ${
-            minimizedAppsHub ? "w-56 p-2" : "w-[min(92vw,28rem)] p-3"
+          className={`fixed right-3 top-14 z-[10020] max-h-[calc(100dvh-11rem)] overflow-y-auto rounded-2xl border border-border bg-card/95 shadow-2xl backdrop-blur-md sm:top-16 ${
+            minimizedAppsHub ? "w-56 p-2" : "w-[calc(100vw-1.5rem)] max-w-md p-3"
           }`}
         >
           <div className="mb-3 flex items-center justify-between">
@@ -2727,24 +2727,24 @@ export default function MeetingRoom({
       ) : null}
 
       <div className="fixed top-3 left-3 z-9999">
-        <div className="flex items-center gap-2 rounded-full border border-border bg-card/80 px-3 py-1.5 text-xs text-foreground backdrop-blur-md">
+        <div className="flex items-center gap-1.5 rounded-full border border-border bg-card/80 px-2.5 py-1 text-[11px] text-foreground backdrop-blur-md sm:gap-2 sm:px-3 sm:py-1.5 sm:text-xs">
           {connectionStatus === "connected" ? (
             <>
               <span className="relative inline-flex h-2.5 w-2.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
               </span>
-              <Wifi className="h-3.5 w-3.5 text-emerald-300" />
+              <Wifi className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-300" />
               Connected
             </>
           ) : connectionStatus === "connecting" ? (
             <>
-              <Loader2 className="h-3.5 w-3.5 animate-spin text-amber-300" />
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-amber-600 dark:text-amber-300" />
               Connecting
             </>
           ) : (
             <>
-              <WifiOff className="h-3.5 w-3.5 text-red-300" />
+              <WifiOff className="h-3.5 w-3.5 text-red-600 dark:text-red-300" />
               Disconnected
             </>
           )}
@@ -2788,8 +2788,8 @@ export default function MeetingRoom({
                     }
                   />
                 )}
-                <div className="pointer-events-none absolute top-3 left-3 right-3 z-20">
-                  <div className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-xl border border-border bg-card/85 p-2 shadow-lg backdrop-blur-sm">
+                <div className="pointer-events-none absolute top-12 left-2 right-2 z-20 sm:top-3 sm:left-3 sm:right-3">
+                  <div className="pointer-events-auto flex flex-wrap items-center gap-1.5 rounded-xl border border-border bg-card/85 p-1.5 shadow-lg backdrop-blur-sm sm:gap-2 sm:p-2">
                     <button type="button" disabled={!canEditWhiteboard} onClick={() => setWhiteboardTool("pen")} className={`rounded p-1 ${whiteboardTool === "pen" ? "bg-accent" : ""}`} title="Pen">
                       <PencilLine className="h-4 w-4" />
                     </button>
@@ -2811,7 +2811,7 @@ export default function MeetingRoom({
                     <input disabled={!canEditWhiteboard} type="color" value={whiteboardColor} onChange={(e) => setWhiteboardColor(e.target.value)} className="h-8 w-8 rounded border border-border" />
                     <label className="flex items-center gap-1 text-xs">
                       Size
-                      <input disabled={!canEditWhiteboard} type="range" min={1} max={24} value={whiteboardSize} onChange={(e) => setWhiteboardSize(Number(e.target.value))} />
+                      <input disabled={!canEditWhiteboard} type="range" min={1} max={24} value={whiteboardSize} onChange={(e) => setWhiteboardSize(Number(e.target.value))} className="w-16 sm:w-24" />
                     </label>
                     <label className="flex items-center gap-1 text-xs">
                       BG
@@ -3086,8 +3086,8 @@ export default function MeetingRoom({
 
         <div
           className={`${
-            showParticipants ? "" : "hidden"
-          } fixed inset-y-0 right-0 z-40 w-full max-w-[100vw] border-l border-border bg-background/95 sm:w-[92vw] sm:max-w-80 lg:static lg:w-80 lg:bg-transparent`}
+            showParticipants ? "flex" : "hidden"
+          } fixed inset-y-0 right-0 z-50 w-full max-w-[100vw] border-l border-border bg-background/95 backdrop-blur-md sm:w-[92vw] sm:max-w-80 lg:static lg:z-auto lg:w-80 lg:bg-transparent`}
         >
           <button
             type="button"
@@ -3116,8 +3116,8 @@ export default function MeetingRoom({
 
         <div
           className={`${
-            showChat ? "" : "hidden"
-          } fixed inset-y-0 right-0 z-40 w-full max-w-[100vw] border-l border-border bg-background/95 sm:w-[96vw] sm:max-w-[32rem] lg:static lg:w-[28rem] lg:max-w-none lg:bg-transparent`}
+            showChat ? "flex" : "hidden"
+          } fixed inset-y-0 right-0 z-50 w-full max-w-[100vw] border-l border-border bg-background/95 backdrop-blur-md sm:w-[96vw] sm:max-w-[32rem] lg:static lg:z-auto lg:w-[28rem] lg:max-w-none lg:bg-transparent`}
         >
           <button
             type="button"
@@ -3138,69 +3138,72 @@ export default function MeetingRoom({
       </div>
 
       <div className="relative border-t border-border bg-background/90 backdrop-blur-md">
-        <div className="absolute right-2 top-2 z-50 flex items-center gap-1.5 sm:right-4 sm:top-4 sm:gap-2">
-          <Button
-            size="sm"
-            onClick={() => void copyMeetingLink()}
-            disabled={!meetingInviteLink}
-            className="rounded-full h-9 px-3 bg-secondary text-secondary-foreground hover:bg-secondary/80"
-            title="Copy meeting link"
-          >
-            {meetingLinkCopied ? (
-              <Check className="h-4 w-4" />
-            ) : (
-              <Link2 className="h-4 w-4" />
-            )}
-            <span className="ml-1 hidden sm:inline">
-              {meetingLinkCopied ? "Copied" : "Copy link"}
-            </span>
-          </Button>
-          <div className="rounded-full bg-secondary text-secondary-foreground shadow-sm">
-            <ThemeToggle />
-          </div>
-          <Button
-            size="lg"
-            onClick={() => setShowAppsHub((prev) => !prev)}
-            className="rounded-full h-10 w-10 p-0 bg-secondary text-secondary-foreground hover:bg-secondary/80 sm:h-11 sm:w-11 md:h-14 md:w-14"
-            title="Open services hub"
-          >
-            <Grid3X3 className="h-4 w-4" />
-          </Button>
-          <Button
-            size="lg"
-            onClick={() =>
-              setShowParticipants((prev) => {
-                const next = !prev;
-                if (next) setShowChat(false);
-                return next;
-              })
-            }
-            className="rounded-full h-10 w-10 p-0 bg-secondary text-secondary-foreground hover:bg-secondary/80 sm:h-11 sm:w-11 md:h-14 md:w-14"
-          >
-            {showParticipants ? <X /> : <Users />}
-          </Button>
-          <Button
-            size="lg"
-            onClick={() => {
-              setShowChat((prev) => {
-                const next = !prev;
-                if (next) setUnreadChatCount(0);
-                if (next) setShowParticipants(false);
-                return next;
-              });
-            }}
-            className="relative rounded-full h-10 w-10 p-0 bg-secondary text-secondary-foreground hover:bg-secondary/80 sm:h-11 sm:w-11 md:h-14 md:w-14"
-          >
-            {showChat ? <X /> : <MessageSquare />}
-            {!showChat && unreadChatCount > 0 ? (
-              <span className="absolute -right-1 -top-1 min-w-5 h-5 px-1 rounded-full bg-red-500 text-white text-[10px] leading-5 text-center">
-                {unreadChatCount > 99 ? "99+" : unreadChatCount}
+        <div className="mx-auto flex w-full max-w-[1600px] flex-col items-center gap-2 px-2 py-2.5 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] sm:px-4 sm:py-3 lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:py-3.5">
+          <div className="order-2 flex w-full flex-wrap items-center justify-center gap-1.5 border-t border-border/60 pt-2 sm:gap-2 lg:order-2 lg:w-auto lg:shrink-0 lg:border-t-0 lg:pt-0">
+            <Button
+              size="sm"
+              onClick={() => void copyMeetingLink()}
+              disabled={!meetingInviteLink}
+              className="rounded-full h-9 px-3 bg-secondary text-secondary-foreground hover:bg-secondary/80"
+              title="Copy meeting link"
+            >
+              {meetingLinkCopied ? (
+                <Check className="h-4 w-4" />
+              ) : (
+                <Link2 className="h-4 w-4" />
+              )}
+              <span className="ml-1 hidden sm:inline">
+                {meetingLinkCopied ? "Copied" : "Copy link"}
               </span>
-            ) : null}
-          </Button>
-        </div>
+            </Button>
+            <div className="rounded-full bg-secondary text-secondary-foreground shadow-sm">
+              <ThemeToggle />
+            </div>
+            <Button
+              size="lg"
+              onClick={() => setShowAppsHub((prev) => !prev)}
+              className="rounded-full h-9 w-9 p-0 bg-secondary text-secondary-foreground hover:bg-secondary/80 sm:h-10 sm:w-10 md:h-11 md:w-11"
+              title="Open services hub"
+            >
+              <Grid3X3 className="h-4 w-4" />
+            </Button>
+            <Button
+              size="lg"
+              onClick={() =>
+                setShowParticipants((prev) => {
+                  const next = !prev;
+                  if (next) setShowChat(false);
+                  return next;
+                })
+              }
+              className="rounded-full h-9 w-9 p-0 bg-secondary text-secondary-foreground hover:bg-secondary/80 sm:h-10 sm:w-10 md:h-11 md:w-11"
+              title="Toggle participants"
+            >
+              {showParticipants ? <X className="h-4 w-4" /> : <Users className="h-4 w-4" />}
+            </Button>
+            <Button
+              size="lg"
+              onClick={() => {
+                setShowChat((prev) => {
+                  const next = !prev;
+                  if (next) setUnreadChatCount(0);
+                  if (next) setShowParticipants(false);
+                  return next;
+                });
+              }}
+              className="relative rounded-full h-9 w-9 p-0 bg-secondary text-secondary-foreground hover:bg-secondary/80 sm:h-10 sm:w-10 md:h-11 md:w-11"
+              title="Toggle chat"
+            >
+              {showChat ? <X className="h-4 w-4" /> : <MessageSquare className="h-4 w-4" />}
+              {!showChat && unreadChatCount > 0 ? (
+                <span className="absolute -right-1 -top-1 min-w-5 h-5 px-1 rounded-full bg-red-500 text-white text-[10px] leading-5 text-center">
+                  {unreadChatCount > 99 ? "99+" : unreadChatCount}
+                </span>
+              ) : null}
+            </Button>
+          </div>
 
-        <div className="mx-auto flex min-h-21.5 w-full min-w-0 max-w-[96vw] flex-wrap items-center justify-center gap-2 px-2 py-3 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] md:max-w-[94vw] md:py-4 md:pb-4 md:gap-3">
+          <div className="order-1 flex w-full min-w-0 flex-wrap items-center justify-center gap-1.5 sm:gap-2.5 lg:order-1 lg:w-auto lg:flex-1">
           <button
             onClick={() => void toggleMic()}
             title={localMicOn ? "Microphone On" : "Microphone Off"}
@@ -3345,6 +3348,7 @@ export default function MeetingRoom({
           >
             <PhoneOff className="h-4 w-4" />
           </button>
+          </div>
         </div>
       </div>
       {activeRecordingNames.length > 0 ? (
@@ -3353,7 +3357,7 @@ export default function MeetingRoom({
         </div>
       ) : null}
       {recordingMessage ? (
-        <div className="pointer-events-none absolute bottom-[5.8rem] left-1/2 z-40 -translate-x-1/2 max-w-[90vw] overflow-hidden text-ellipsis whitespace-nowrap rounded-md bg-black/65 px-3 py-1 text-xs text-white">
+        <div className="pointer-events-none fixed bottom-32 left-1/2 z-40 -translate-x-1/2 max-w-[90vw] overflow-hidden text-ellipsis whitespace-nowrap rounded-md bg-black/65 px-3 py-1 text-xs text-white sm:bottom-[5.8rem]">
           {recordingMessage}
         </div>
       ) : null}

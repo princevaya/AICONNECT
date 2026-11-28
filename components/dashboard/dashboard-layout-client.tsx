@@ -15,8 +15,10 @@ import {
   MessageSquare,
   Settings,
   LayoutGrid,
+  X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import ThemeToggle from "@/components/navigation/theme-toggle";
 
 interface Props {
   children: React.ReactNode;
@@ -29,13 +31,12 @@ export default function DashboardLayoutClient({ children }: Props) {
   const activeTab = searchParams.get("tab") || "overview";
 
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
   const [timeString, setTimeString] = useState("");
 
-  // Dynamically update the clock header
   useEffect(() => {
     const updateTime = () => {
       const now = new Date();
-      // Format: 2:10 PM • Sun, Jul 5
       const time = now.toLocaleTimeString("en-US", {
         hour: "numeric",
         minute: "2-digit",
@@ -103,44 +104,90 @@ export default function DashboardLayoutClient({ children }: Props) {
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col font-sans select-none">
       {/* HEADER */}
-      <header className="h-16 px-2 sm:px-4 shrink-0 flex items-center justify-between gap-2 border-b bg-background/95 text-foreground backdrop-blur sticky top-0 z-40">
+      <header className="h-14 sm:h-16 px-2.5 sm:px-4 shrink-0 flex items-center justify-between gap-2 border-b bg-background/95 text-foreground backdrop-blur sticky top-0 z-40">
         <div className="flex items-center gap-1 sm:gap-2 min-w-0">
           <Button
             variant="ghost"
             size="icon"
-            className="rounded-full h-9 w-9 sm:h-11 sm:w-11 shrink-0 hover:bg-muted md:ml-0"
+            className="rounded-full h-9 w-9 sm:h-10 sm:w-10 shrink-0 hover:bg-muted md:hidden"
+            onClick={() => setIsMobileDrawerOpen((prev) => !prev)}
+            aria-label="Open navigation menu"
+          >
+            <Menu className="h-5 w-5" />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="hidden md:inline-flex rounded-full h-10 w-10 shrink-0 hover:bg-muted"
             onClick={() => setIsSidebarCollapsed((prev) => !prev)}
-            aria-label="Toggle menu"
+            aria-label="Toggle sidebar"
           >
             <Menu className="h-5 w-5" />
           </Button>
 
-          {/* Styled Google Meet Logo */}
-          <div className="flex items-center gap-1.5 sm:gap-2 ml-0.5 sm:ml-1 cursor-pointer min-w-0" onClick={() => router.push("/dashboard")}>
+          <div
+            className="flex items-center gap-1.5 sm:gap-2 ml-0.5 sm:ml-1 cursor-pointer min-w-0"
+            onClick={() => router.push("/dashboard")}
+          >
             <div className="h-8 w-8 sm:h-9 sm:w-9 shrink-0 rounded-lg bg-yellow-500 flex items-center justify-center shadow-sm">
               <Video className="h-4 w-4 sm:h-5 sm:w-5 text-white fill-white" />
             </div>
             <span className="text-base sm:text-xl font-semibold tracking-tight text-foreground/90 font-sans truncate">
-              AIConnect <span className="hidden sm:inline text-muted-foreground/60 font-light text-base">Meet</span>
+              AIConnect{" "}
+              <span className="hidden sm:inline text-muted-foreground/60 font-light text-base">
+                Meet
+              </span>
             </span>
           </div>
         </div>
 
-        <div className="flex items-center gap-0.5 sm:gap-2 shrink-0">
-          {/* Real-time Time & Date */}
-          <Button variant="ghost" size="icon" className="rounded-full h-8 w-8 sm:h-10 sm:w-10 text-muted-foreground hover:text-foreground" onClick={() => router.push("/dashboard/help")} title="Help" aria-label="Help">
+        <div className="flex items-center gap-0.5 sm:gap-1.5 shrink-0">
+          {timeString ? (
+            <span className="hidden lg:inline-flex items-center text-xs sm:text-sm text-muted-foreground mr-2 tabular-nums">
+              {timeString}
+            </span>
+          ) : null}
+          <ThemeToggle />
+          <Button
+            variant="ghost"
+            size="icon"
+            className="rounded-full h-9 w-9 sm:h-10 sm:w-10 text-muted-foreground hover:text-foreground"
+            onClick={() => router.push("/dashboard/help")}
+            title="Help"
+            aria-label="Help"
+          >
             <HelpCircle className="h-4 w-4 sm:h-5 sm:w-5" />
           </Button>
-          <Button variant="ghost" size="icon" className="rounded-full h-8 w-8 sm:h-10 sm:w-10 text-muted-foreground hover:text-foreground" onClick={() => router.push("/dashboard/external-chat")} title="Chat" aria-label="Chat">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="rounded-full h-9 w-9 sm:h-10 sm:w-10 text-muted-foreground hover:text-foreground"
+            onClick={() => router.push("/dashboard/external-chat")}
+            title="Chat"
+            aria-label="Chat"
+          >
             <MessageSquare className="h-4 w-4 sm:h-5 sm:w-5" />
           </Button>
-          <Button variant="ghost" size="icon" className="rounded-full h-8 w-8 sm:h-10 sm:w-10 text-muted-foreground hover:text-foreground" onClick={() => router.push("/dashboard/settings")} title="Settings" aria-label="Settings">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="rounded-full h-9 w-9 sm:h-10 sm:w-10 text-muted-foreground hover:text-foreground"
+            onClick={() => router.push("/dashboard/settings")}
+            title="Settings"
+            aria-label="Settings"
+          >
             <Settings className="h-4 w-4 sm:h-5 sm:w-5" />
           </Button>
-          <Button variant="ghost" size="icon" className="rounded-full h-8 w-8 sm:h-10 sm:w-10 text-muted-foreground hover:text-foreground sm:mr-2" onClick={() => router.push("/dashboard")} title="Dashboard" aria-label="Dashboard">
-            <LayoutGrid className="h-4 w-4 sm:h-5 sm:w-5" />
+          <Button
+            variant="ghost"
+            size="icon"
+            className="hidden sm:inline-flex rounded-full h-10 w-10 text-muted-foreground hover:text-foreground mr-1"
+            onClick={() => router.push("/dashboard")}
+            title="Dashboard"
+            aria-label="Dashboard"
+          >
+            <LayoutGrid className="h-5 w-5" />
           </Button>
-
         </div>
       </header>
 
@@ -182,14 +229,39 @@ export default function DashboardLayoutClient({ children }: Props) {
         </aside>
 
         {/* MOBILE SIDEBAR (drawer) */}
-          {/* Mobile sidebar drawer: slide in from the left */}
-        <div className="md:hidden">
-          {/* Drawer should be open when isSidebarCollapsed === true */}
-          <div className={cn(
-            "fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] flex flex-col bg-background border-r shadow-lg transform transition-transform duration-300 ease-in-out",
-            isSidebarCollapsed ? "translate-x-0" : "-translate-x-full"
-          )}
+        <div className={cn("md:hidden fixed inset-0 z-50 transition", isMobileDrawerOpen ? "pointer-events-auto" : "pointer-events-none")}>
+          <button
+            type="button"
+            aria-label="Close sidebar"
+            className={cn(
+              "fixed inset-0 bg-black/40 transition-opacity duration-300",
+              isMobileDrawerOpen ? "opacity-100" : "opacity-0"
+            )}
+            onClick={() => setIsMobileDrawerOpen(false)}
+          />
+          <div
+            className={cn(
+              "fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] flex flex-col bg-background border-r shadow-xl transform transition-transform duration-300 ease-in-out",
+              isMobileDrawerOpen ? "translate-x-0" : "-translate-x-full"
+            )}
           >
+            <div className="flex items-center justify-between px-4 h-14 border-b">
+              <div className="flex items-center gap-2">
+                <div className="h-7 w-7 rounded-lg bg-yellow-500 flex items-center justify-center">
+                  <Video className="h-4 w-4 text-white fill-white" />
+                </div>
+                <span className="text-base font-semibold tracking-tight">AIConnect</span>
+              </div>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-8 w-8 rounded-full"
+                onClick={() => setIsMobileDrawerOpen(false)}
+                aria-label="Close navigation menu"
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
             <nav className="flex-1 px-3 py-3 overflow-y-auto space-y-1">
               {menuItems.map((item) => {
                 const Icon = item.icon;
@@ -198,7 +270,7 @@ export default function DashboardLayoutClient({ children }: Props) {
                     key={item.id}
                     onClick={() => {
                       router.push(item.href);
-                      setIsSidebarCollapsed(false);
+                      setIsMobileDrawerOpen(false);
                     }}
                     className={cn(
                       "w-full flex items-center transition-all duration-200 rounded-full h-12 px-4 gap-4",
@@ -215,31 +287,22 @@ export default function DashboardLayoutClient({ children }: Props) {
               })}
             </nav>
             <div className="mt-auto border-t px-4 py-3 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 min-w-0">
                 <UserButton afterSignOutUrl="/" />
-                <span className="text-sm font-medium text-foreground">Account</span>
+                <span className="text-sm font-medium text-foreground truncate">Account</span>
               </div>
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => {
                   router.push("/dashboard/settings");
-                  setIsSidebarCollapsed(false);
+                  setIsMobileDrawerOpen(false);
                 }}
               >
                 Settings
               </Button>
             </div>
           </div>
-          {/* Backdrop */}
-          {isSidebarCollapsed && (
-            <button
-              type="button"
-              aria-label="Close sidebar"
-              className="fixed inset-0 z-40 bg-black/30"
-              onClick={() => setIsSidebarCollapsed(false)}
-            />
-          )}
         </div>
 
         {/* MAIN PANEL */}

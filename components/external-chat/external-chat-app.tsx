@@ -3993,9 +3993,9 @@ export default function ExternalChatApp() {
         </ChatPanel>
 
         <ChatPanel className="flex min-h-0 flex-col whatsapp-panel bg-[#EFEAE2] dark:bg-[#0B141A]">
-          <div className="sticky top-0 z-10 border-b border-[#E9EDEF] dark:border-[#222D34] bg-[#F0F2F5] dark:bg-[#202C33] px-3 py-2 whatsapp-header">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2">
+          <div className="sticky top-0 z-10 border-b border-[#E9EDEF] dark:border-[#222D34] bg-[#F0F2F5] dark:bg-[#202C33] px-2 py-2 sm:px-3 whatsapp-header">
+            <div className="flex items-center justify-between gap-1.5 sm:gap-2">
+              <div className="flex min-w-0 flex-1 items-center gap-1 sm:gap-2">
                 <Button
                   type="button"
                   size="icon"
@@ -4023,10 +4023,10 @@ export default function ExternalChatApp() {
                   onClick={() => {
                     if (activeRoom) setInfoPanelCollapsed((v) => !v);
                   }}
-                  className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
+                  className="flex min-w-0 flex-1 items-center gap-2 sm:gap-2.5 text-left"
                 >
                   <div className="relative shrink-0">
-                    <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-[#00A884]/15 text-xs font-semibold text-[#00A884]">
+                    <div className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center overflow-hidden rounded-full bg-[#00A884]/15 text-xs font-semibold text-[#00A884]">
                       {activeRoom && roomAvatarImage(activeRoom, selfUserId) ? (
                         <img src={roomAvatarImage(activeRoom, selfUserId) || ""} alt={activeRoom.name} className="h-full w-full object-cover" />
                       ) : (
@@ -4036,17 +4036,18 @@ export default function ExternalChatApp() {
                     {activeRoom ? <OnlineDot /> : null}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5 min-w-0">
-                      <p className="truncate text-[15px] font-semibold text-[#111B21] dark:text-[#E9EDEF]">
+                    <div className="flex items-center gap-1 sm:gap-1.5 min-w-0">
+                      <p className="truncate text-sm sm:text-[15px] font-semibold text-[#111B21] dark:text-[#E9EDEF]">
                         {activeRoom?.name || "AI Connect"}
                       </p>
                       {activeRoom?.e2eeEnabled ? (
                         <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-[#00A884]/15 px-1.5 py-0.5 text-[10px] font-medium text-[#00A884]" title="End-to-End Encrypted">
-                          <Lock className="h-2.5 w-2.5" /> E2EE
+                          <Lock className="h-2.5 w-2.5" />
+                          <span className="hidden sm:inline">E2EE</span>
                         </span>
                       ) : null}
                     </div>
-                    <p className="truncate text-xs text-[#667781] dark:text-[#8696A0]">
+                    <p className="truncate text-[11px] sm:text-xs text-[#667781] dark:text-[#8696A0]">
                       {activeRoomTypingUsers.length > 0
                         ? `${activeRoomTypingUsers.join(", ")} typing...`
                         : activeRoomSubtitle}
@@ -4063,7 +4064,7 @@ export default function ExternalChatApp() {
                     onClick={() => void toggleRoomE2ee()}
                     title={activeRoom.e2eeEnabled ? "Disable End-to-End Encryption" : "Enable End-to-End Encryption"}
                     aria-label={activeRoom.e2eeEnabled ? "Disable E2EE" : "Enable E2EE"}
-                    className={`h-8 w-8 rounded-full ${activeRoom.e2eeEnabled ? "bg-[#00A884]/15 text-[#00A884]" : "text-[#54656F] dark:text-[#AEBAC1] hover:bg-black/5 dark:hover:bg-white/10"}`}
+                    className={`hidden sm:inline-flex h-8 w-8 rounded-full ${activeRoom.e2eeEnabled ? "bg-[#00A884]/15 text-[#00A884]" : "text-[#54656F] dark:text-[#AEBAC1] hover:bg-black/5 dark:hover:bg-white/10"}`}
                   >
                     {activeRoom.e2eeEnabled ? <Lock className="h-4 w-4" /> : <Unlock className="h-4 w-4" />}
                   </Button>
@@ -4096,7 +4097,7 @@ export default function ExternalChatApp() {
                   }}
                   title="Search messages (Ctrl+K)"
                   aria-label="Search messages"
-                  className={`h-8 w-8 rounded-full ${messageSearchOpen || search.trim() ? "bg-[#00A884]/15 text-[#00A884]" : "text-[#54656F] dark:text-[#AEBAC1] hover:bg-black/5 dark:hover:bg-white/10"}`}
+                  className={`hidden sm:inline-flex h-8 w-8 rounded-full ${messageSearchOpen || search.trim() ? "bg-[#00A884]/15 text-[#00A884]" : "text-[#54656F] dark:text-[#AEBAC1] hover:bg-black/5 dark:hover:bg-white/10"}`}
                 >
                   <Search className="h-4 w-4" />
                 </Button>
@@ -4107,7 +4108,7 @@ export default function ExternalChatApp() {
                   onClick={() => setInfoPanelCollapsed((v) => !v)}
                   title={infoPanelCollapsed ? "Contact & Room Info" : "Close Info"}
                   aria-label={infoPanelCollapsed ? "Show Info" : "Hide Info"}
-                  className={`h-8 w-8 rounded-full ${!infoPanelCollapsed ? "bg-[#00A884]/15 text-[#00A884]" : "text-[#54656F] dark:text-[#AEBAC1] hover:bg-black/5 dark:hover:bg-white/10"}`}
+                  className={`hidden sm:inline-flex h-8 w-8 rounded-full ${!infoPanelCollapsed ? "bg-[#00A884]/15 text-[#00A884]" : "text-[#54656F] dark:text-[#AEBAC1] hover:bg-black/5 dark:hover:bg-white/10"}`}
                 >
                   <Info className="h-4 w-4" />
                 </Button>
@@ -4125,6 +4126,45 @@ export default function ExternalChatApp() {
                     </Button>
                     {menuOpenForRoomCode === activeRoom.code ? (
                       <div className="absolute right-0 z-20 mt-1 w-56 rounded-md border border-[#E9EDEF] dark:border-[#2A3942] bg-white dark:bg-[#1F2C33] p-1 shadow-lg">
+                        <button
+                          type="button"
+                          className="sm:hidden flex w-full items-center gap-2 rounded px-2 py-1 text-sm text-[#111B21] dark:text-[#E9EDEF] hover:bg-[#F0F2F5] dark:hover:bg-[#2A3942]"
+                          onClick={() => {
+                            setMessageSearchOpen((prev) => {
+                              const next = !prev;
+                              if (next) {
+                                requestAnimationFrame(() => searchInputRef.current?.focus());
+                              } else {
+                                setSearch("");
+                              }
+                              return next;
+                            });
+                            setMenuOpenForRoomCode(null);
+                          }}
+                        >
+                          <Search className="h-4 w-4" /> {messageSearchOpen ? "Close Search" : "Search Messages"}
+                        </button>
+                        <button
+                          type="button"
+                          className="sm:hidden flex w-full items-center gap-2 rounded px-2 py-1 text-sm text-[#111B21] dark:text-[#E9EDEF] hover:bg-[#F0F2F5] dark:hover:bg-[#2A3942]"
+                          onClick={() => {
+                            setInfoPanelCollapsed((v) => !v);
+                            setMenuOpenForRoomCode(null);
+                          }}
+                        >
+                          <Info className="h-4 w-4" /> {infoPanelCollapsed ? "Contact & Room Info" : "Close Info"}
+                        </button>
+                        <button
+                          type="button"
+                          className="sm:hidden flex w-full items-center gap-2 rounded px-2 py-1 text-sm text-[#111B21] dark:text-[#E9EDEF] hover:bg-[#F0F2F5] dark:hover:bg-[#2A3942]"
+                          onClick={() => {
+                            void toggleRoomE2ee();
+                            setMenuOpenForRoomCode(null);
+                          }}
+                        >
+                          {activeRoom.e2eeEnabled ? <Lock className="h-4 w-4 text-[#00A884]" /> : <Unlock className="h-4 w-4" />}
+                          {activeRoom.e2eeEnabled ? "Disable E2EE" : "Enable E2EE"}
+                        </button>
                         <button
                           className="flex w-full items-center gap-2 rounded px-2 py-1 text-sm text-[#111B21] dark:text-[#E9EDEF] hover:bg-[#F0F2F5] dark:hover:bg-[#2A3942]"
                           onClick={() => {
@@ -4874,92 +4914,96 @@ export default function ExternalChatApp() {
                 </span>
               </div>
             ) : null}
-            <div className="flex items-end gap-1 sm:gap-1.5">
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                className={`h-8 w-8 sm:h-9 sm:w-9 shrink-0 rounded-full ${emojiTrayOpen ? "bg-[#00A884]/15 text-[#00A884]" : "text-[#54656F] dark:text-[#8696A0] hover:bg-black/5 dark:hover:bg-white/10"}`}
-                onClick={() => setEmojiTrayOpen((v) => !v)}
-                disabled={!canSendInActiveRoom}
-                title="Emojis & commands"
-                aria-label="Toggle emoji picker"
-              >
-                <Smile className="h-4 w-4 sm:h-5 sm:w-5" />
-              </Button>
-              <input ref={fileInputRef} type="file" className="hidden" onChange={onFile} />
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                className="h-8 w-8 sm:h-9 sm:w-9 shrink-0 rounded-full text-[#54656F] dark:text-[#8696A0] hover:bg-black/5 dark:hover:bg-white/10"
-                onClick={() => fileInputRef.current?.click()}
-                disabled={uploading || !canSendInActiveRoom}
-                title="Attach file (up to 10 GB)"
-                aria-label="Attach file"
-              >
-                {uploading ? <Loader2 className="h-4 w-4 animate-spin text-[#00A884]" /> : <Paperclip className="h-4 w-4 sm:h-5 sm:w-5" />}
-              </Button>
-              <select
-                value={messageType}
-                onChange={(e) => setMessageType(e.target.value as "text" | "note" | "poll")}
-                aria-label="Message type"
-                className="h-8 sm:h-9 w-[54px] sm:w-[66px] shrink-0 rounded-full border-0 bg-white dark:bg-[#2A3942] px-1.5 sm:px-2 text-[11px] sm:text-xs font-medium text-[#111B21] dark:text-[#E9EDEF]"
-              >
-                <option value="text">Text</option>
-                <option value="note">Note</option>
-                <option value="poll">Poll</option>
-              </select>
-              <div className="relative min-w-0 flex-1">
-                <Textarea
-                  ref={textareaRef}
-                  value={text}
-                  onChange={(e) => onTextChange(e.target.value)}
-                  onKeyDown={onTextKeyDown}
-                  className="min-h-[40px] max-h-32 resize-none rounded-xl border-0 bg-white dark:bg-[#2A3942] px-3 py-2 text-sm text-[#111B21] dark:text-[#E9EDEF] placeholder:text-[#667781] dark:placeholder:text-[#8696A0] focus-visible:ring-1 focus-visible:ring-[#00A884]"
-                  placeholder="Type a message"
+            <div className="flex flex-wrap items-end gap-1.5 sm:flex-nowrap">
+              <div className="order-2 flex w-full items-center gap-1 pt-0.5 sm:order-1 sm:w-auto sm:pt-0">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className={`h-8 w-8 sm:h-9 sm:w-9 shrink-0 rounded-full ${emojiTrayOpen ? "bg-[#00A884]/15 text-[#00A884]" : "text-[#54656F] dark:text-[#8696A0] hover:bg-black/5 dark:hover:bg-white/10"}`}
+                  onClick={() => setEmojiTrayOpen((v) => !v)}
                   disabled={!canSendInActiveRoom}
-                />
-                {mentionOpen ? (
-                  <div className="absolute bottom-[calc(100%+6px)] left-0 right-0 z-20 max-h-44 overflow-y-auto rounded-md border border-[#E9EDEF] dark:border-[#2A3942] bg-white dark:bg-[#1F2C33] p-1 shadow-lg">
-                    {mentionLoading ? <p className="px-2 py-1 text-xs text-[#667781] dark:text-[#AEBAC1]">Searching...</p> : null}
-                    {!mentionLoading && mentionResults.length === 0 ? <p className="px-2 py-1 text-xs text-[#667781] dark:text-[#AEBAC1]">No matches</p> : null}
-                    {mentionResults.map((u, i) => (
-                      <button
-                        key={`mention-${u.id}`}
-                        type="button"
-                        onClick={() => pickMention(u)}
-                        onMouseEnter={() => setMentionIndex(i)}
-                        className={`flex w-full items-center justify-between rounded px-2 py-1 text-left ${mentionIndex === i ? "bg-[#F0F2F5] dark:bg-[#2A3942]" : "hover:bg-[#F0F2F5] dark:hover:bg-[#2A3942]"}`}
-                      >
-                        <span className="text-xs font-medium text-[#111B21] dark:text-[#E9EDEF]">{userLabel(u)}</span>
-                        <span className="text-[11px] text-[#667781] dark:text-[#AEBAC1]">@{mentionToken(u)}</span>
-                      </button>
-                    ))}
-                  </div>
-                ) : null}
+                  title="Emojis & commands"
+                  aria-label="Toggle emoji picker"
+                >
+                  <Smile className="h-4 w-4 sm:h-5 sm:w-5" />
+                </Button>
+                <input ref={fileInputRef} type="file" className="hidden" onChange={onFile} />
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className="h-8 w-8 sm:h-9 sm:w-9 shrink-0 rounded-full text-[#54656F] dark:text-[#8696A0] hover:bg-black/5 dark:hover:bg-white/10"
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={uploading || !canSendInActiveRoom}
+                  title="Attach file (up to 10 GB)"
+                  aria-label="Attach file"
+                >
+                  {uploading ? <Loader2 className="h-4 w-4 animate-spin text-[#00A884]" /> : <Paperclip className="h-4 w-4 sm:h-5 sm:w-5" />}
+                </Button>
+                <select
+                  value={messageType}
+                  onChange={(e) => setMessageType(e.target.value as "text" | "note" | "poll")}
+                  aria-label="Message type"
+                  className="h-8 sm:h-9 w-[66px] shrink-0 rounded-full border-0 bg-white dark:bg-[#2A3942] px-2 text-xs font-medium text-[#111B21] dark:text-[#E9EDEF]"
+                >
+                  <option value="text">Text</option>
+                  <option value="note">Note</option>
+                  <option value="poll">Poll</option>
+                </select>
               </div>
-              <Button
-                type="button"
-                variant={recording ? "destructive" : "ghost"}
-                size="icon"
-                className={`h-8 w-8 sm:h-9 sm:w-9 shrink-0 rounded-full transition ${recording ? "animate-pulse" : "text-[#54656F] dark:text-[#8696A0] hover:bg-black/5 dark:hover:bg-white/10"}`}
-                onClick={() => void toggleRecording()}
-                disabled={!canSendInActiveRoom}
-                title="Voice note"
-                aria-label="Voice note"
-              >
-                <Mic className="h-4 w-4 sm:h-5 sm:w-5" />
-              </Button>
-              <Button
-                type="submit"
-                size="icon"
-                disabled={sending || uploading || !activeRoomCode || !canSendInActiveRoom}
-                aria-label="Send message"
-                className="h-8 w-8 sm:h-9 sm:w-9 shrink-0 rounded-full transition-transform duration-150 active:scale-95 bg-[#00A884] hover:bg-[#008f6f] text-white"
-              >
-                {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-              </Button>
+              <div className="order-1 flex w-full min-w-0 items-end gap-1.5 sm:order-2 sm:w-auto sm:flex-1">
+                <div className="relative min-w-0 flex-1">
+                  <Textarea
+                    ref={textareaRef}
+                    value={text}
+                    onChange={(e) => onTextChange(e.target.value)}
+                    onKeyDown={onTextKeyDown}
+                    className="min-h-[40px] max-h-32 resize-none rounded-xl border-0 bg-white dark:bg-[#2A3942] px-3 py-2 text-sm text-[#111B21] dark:text-[#E9EDEF] placeholder:text-[#667781] dark:placeholder:text-[#8696A0] focus-visible:ring-1 focus-visible:ring-[#00A884]"
+                    placeholder="Type a message"
+                    disabled={!canSendInActiveRoom}
+                  />
+                  {mentionOpen ? (
+                    <div className="absolute bottom-[calc(100%+6px)] left-0 right-0 z-20 max-h-44 overflow-y-auto rounded-md border border-[#E9EDEF] dark:border-[#2A3942] bg-white dark:bg-[#1F2C33] p-1 shadow-lg">
+                      {mentionLoading ? <p className="px-2 py-1 text-xs text-[#667781] dark:text-[#AEBAC1]">Searching...</p> : null}
+                      {!mentionLoading && mentionResults.length === 0 ? <p className="px-2 py-1 text-xs text-[#667781] dark:text-[#AEBAC1]">No matches</p> : null}
+                      {mentionResults.map((u, i) => (
+                        <button
+                          key={`mention-${u.id}`}
+                          type="button"
+                          onClick={() => pickMention(u)}
+                          onMouseEnter={() => setMentionIndex(i)}
+                          className={`flex w-full items-center justify-between rounded px-2 py-1 text-left ${mentionIndex === i ? "bg-[#F0F2F5] dark:bg-[#2A3942]" : "hover:bg-[#F0F2F5] dark:hover:bg-[#2A3942]"}`}
+                        >
+                          <span className="text-xs font-medium text-[#111B21] dark:text-[#E9EDEF]">{userLabel(u)}</span>
+                          <span className="text-[11px] text-[#667781] dark:text-[#AEBAC1]">@{mentionToken(u)}</span>
+                        </button>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+                <Button
+                  type="button"
+                  variant={recording ? "destructive" : "ghost"}
+                  size="icon"
+                  className={`h-8 w-8 sm:h-9 sm:w-9 shrink-0 rounded-full transition ${recording ? "animate-pulse" : "text-[#54656F] dark:text-[#8696A0] hover:bg-black/5 dark:hover:bg-white/10"}`}
+                  onClick={() => void toggleRecording()}
+                  disabled={!canSendInActiveRoom}
+                  title="Voice note"
+                  aria-label="Voice note"
+                >
+                  <Mic className="h-4 w-4 sm:h-5 sm:w-5" />
+                </Button>
+                <Button
+                  type="submit"
+                  size="icon"
+                  disabled={sending || uploading || !activeRoomCode || !canSendInActiveRoom}
+                  aria-label="Send message"
+                  className="h-8 w-8 sm:h-9 sm:w-9 shrink-0 rounded-full transition-transform duration-150 active:scale-95 bg-[#00A884] hover:bg-[#008f6f] text-white"
+                >
+                  {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                </Button>
+              </div>
             </div>
             {recording ? (
               <div className="mt-1.5 flex items-center justify-between rounded-md border border-[#EF4444]/35 bg-[#EF4444]/10 px-2 py-1">

@@ -170,12 +170,12 @@ export default function CustomSignUp() {
     };
 
     return (
-        <div className="min-h-screen w-full flex items-center justify-center p-4 relative overflow-hidden">
+        <div className="w-full flex items-center justify-center py-4 relative">
             {/* Background gradients */}
-            <div className="absolute inset-0 -z-10">
-                <div className="absolute top-0 -left-4 w-72 h-72 bg-blue-300 dark:bg-blue-900/20 rounded-full mix-blend-multiply dark:mix-blend-normal filter blur-xl opacity-70 animate-blob" />
-                <div className="absolute top-0 -right-4 w-72 h-72 bg-green-300 dark:bg-green-900/20 rounded-full mix-blend-multiply dark:mix-blend-normal filter blur-xl opacity-70 animate-blob animation-delay-2000" />
-                <div className="absolute -bottom-8 left-20 w-72 h-72 bg-indigo-300 dark:bg-indigo-900/20 rounded-full mix-blend-multiply dark:mix-blend-normal filter blur-xl opacity-70 animate-blob animation-delay-4000" />
+            <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+                <div className="absolute top-0 -left-4 w-56 h-56 sm:w-72 sm:h-72 bg-blue-300 dark:bg-blue-900/20 rounded-full mix-blend-multiply dark:mix-blend-normal filter blur-xl opacity-70 animate-blob" />
+                <div className="absolute top-0 -right-4 w-56 h-56 sm:w-72 sm:h-72 bg-green-300 dark:bg-green-900/20 rounded-full mix-blend-multiply dark:mix-blend-normal filter blur-xl opacity-70 animate-blob animation-delay-2000" />
+                <div className="absolute -bottom-8 left-20 w-56 h-56 sm:w-72 sm:h-72 bg-indigo-300 dark:bg-indigo-900/20 rounded-full mix-blend-multiply dark:mix-blend-normal filter blur-xl opacity-70 animate-blob animation-delay-4000" />
             </div>
 
             <Card className="w-full max-w-md shadow-2xl border-border/50 backdrop-blur-sm bg-background/95">
@@ -212,7 +212,7 @@ export default function CustomSignUp() {
                     {isContinueOAuthSignUp ? (
                         <form onSubmit={handleContinueSignUp} className="space-y-4">
                             {(missingFields.has("first_name") || missingFields.has("last_name")) && (
-                                <div className="grid grid-cols-2 gap-3">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     {missingFields.has("first_name") && (
                                         <div className="space-y-2">
                                             <Label htmlFor="continueFirstName">First name</Label>
@@ -318,7 +318,7 @@ export default function CustomSignUp() {
                     ) : !pendingVerification ? (
                         <>
                             <form onSubmit={handleSubmit} className="space-y-4">
-                                <div className="grid grid-cols-2 gap-3">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <div className="space-y-2">
                                         <Label htmlFor="firstName">First name</Label>
                                         <div className="relative">

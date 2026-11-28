@@ -678,13 +678,13 @@ export default function ChatWindow({
       </div>
 
       {mentionAlerts.length > 0 ? (
-        <div className="border-b border-amber-200 bg-amber-50 px-2 py-2 sm:px-4">
+        <div className="border-b border-amber-200 bg-amber-50 px-2 py-2 dark:border-amber-500/30 dark:bg-amber-950/50 sm:px-4">
           <div className="flex items-center justify-between">
-            <p className="text-xs font-semibold text-amber-700 flex items-center gap-1"><Bell className="h-3.5 w-3.5" /> Mentions</p>
+            <p className="flex items-center gap-1 text-xs font-semibold text-amber-700 dark:text-amber-200"><Bell className="h-3.5 w-3.5" /> Mentions</p>
             <Button size="sm" variant="ghost" className="h-6 px-2 text-xs" onClick={() => setMentionAlerts([])}>Clear</Button>
           </div>
           <div className="mt-1 space-y-1">
-            {mentionAlerts.map((alert, index) => <p key={`${alert}-${index}`} className="text-xs text-amber-700 truncate">{alert}</p>)}
+            {mentionAlerts.map((alert, index) => <p key={`${alert}-${index}`} className="truncate text-xs text-amber-700 dark:text-amber-200">{alert}</p>)}
           </div>
         </div>
       ) : null}
@@ -692,7 +692,7 @@ export default function ChatWindow({
       {error ? <p className="bg-red-500/10 px-4 py-2 text-xs text-red-600 dark:text-red-300">{error}</p> : null}
       {pinnedMessages.length > 0 ? (
         <div className="border-b border-border bg-muted/40 px-2 py-2 sm:px-4">
-          <div className="mb-2 flex items-center gap-2">
+          <div className="mb-2 flex flex-wrap items-center gap-2">
             <p className="text-xs font-semibold text-muted-foreground">Pinned Resources</p>
             <div className="ml-auto flex items-center gap-1 rounded-md border border-border bg-card p-1">
               <button type="button" onClick={() => setPinnedResourcesTab("messages")} className={`rounded px-2 py-0.5 text-[11px] ${pinnedResourcesTab === "messages" ? "bg-accent text-accent-foreground" : "text-muted-foreground"}`}>Messages</button>
@@ -702,9 +702,9 @@ export default function ChatWindow({
           </div>
           <div className="max-h-28 space-y-1 overflow-y-auto">
             {pinnedResourcesTab === "messages" ? pinnedMessages.map((entry) => (
-              <button key={`pin-msg-${entry.id}`} type="button" onClick={() => document.getElementById(`msg-${entry.id}`)?.scrollIntoView({ behavior: "smooth", block: "center" })} className="w-full rounded border border-border bg-card px-2 py-1 text-left text-xs hover:bg-accent">
-                <span className="mr-1 font-semibold">{entry.senderName}:</span>
-                <span className="inline-block max-w-[16rem] truncate align-bottom">{entry.content || entry.file?.name || "(poll)"}</span>
+              <button key={`pin-msg-${entry.id}`} type="button" onClick={() => document.getElementById(`msg-${entry.id}`)?.scrollIntoView({ behavior: "smooth", block: "center" })} className="flex w-full items-center gap-1 rounded border border-border bg-card px-2 py-1 text-left text-xs hover:bg-accent">
+                <span className="shrink-0 font-semibold">{entry.senderName}:</span>
+                <span className="min-w-0 flex-1 truncate">{entry.content || entry.file?.name || "(poll)"}</span>
               </button>
             )) : null}
             {pinnedResourcesTab === "files" ? pinnedFiles.map((entry) => (
@@ -732,8 +732,8 @@ export default function ChatWindow({
           const hasDeleted = Boolean(entry.deletedAt);
 
           return (
-            <div id={`msg-${entry.id}`} key={entry.id} className={`flex min-w-0 ${isMine ? "justify-end" : "justify-start"}`} style={{ marginLeft: `${depth * 16}px` }}>
-              <div className={`min-w-0 max-w-[98%] rounded-2xl px-2.5 py-2 shadow-sm sm:max-w-[92%] sm:px-3 md:max-w-[82%] ${isMine ? "bg-blue-600 text-white" : "bg-card text-card-foreground border border-border"}`}>
+            <div id={`msg-${entry.id}`} key={entry.id} className={`flex min-w-0 ${isMine ? "justify-end" : "justify-start"}`} style={{ marginLeft: `${Math.min(depth, 2) * 12}px` }}>
+              <div className={`min-w-0 max-w-[92%] rounded-2xl px-2.5 py-2 shadow-sm sm:max-w-[88%] sm:px-3 md:max-w-[82%] ${isMine ? "bg-blue-600 text-white" : "bg-card text-card-foreground border border-border"}`}>
                 <div className="flex items-center justify-between gap-3 mb-1">
                   <p className={`text-[11px] ${isMine ? "text-blue-100" : "text-muted-foreground"}`}>{entry.senderName}</p>
                   <p className={`text-[11px] ${isMine ? "text-blue-100" : "text-muted-foreground"}`}>{formatTime(entry.createdAt)}</p>
@@ -946,8 +946,8 @@ export default function ChatWindow({
         ) : null}
 
         {replyToId ? (
-          <div className="mb-2 rounded-md border border-blue-200 bg-blue-50 px-2 py-1 text-xs text-blue-700 flex items-center justify-between">
-            <span>Replying to {messageMap.get(replyToId)?.senderName ?? "message"}</span>
+          <div className="mb-2 flex items-center justify-between gap-2 rounded-md border border-blue-200 bg-blue-50 px-2 py-1 text-xs text-blue-700 dark:border-blue-500/30 dark:bg-blue-950/50 dark:text-blue-200">
+            <span className="truncate">Replying to {messageMap.get(replyToId)?.senderName ?? "message"}</span>
             <Button size="sm" variant="ghost" className="h-6 px-2" onClick={() => setReplyToId(null)}><X className="h-3 w-3" /></Button>
           </div>
         ) : null}

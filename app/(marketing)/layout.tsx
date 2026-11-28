@@ -9,11 +9,11 @@ interface Props {
 
 const MarketingLayout = ({ children }: Props) => {
   return (
-    <>
+    <div className="relative flex min-h-screen flex-col overflow-x-clip bg-background">
       <Navbar />
       <div
         id="home"
-        className="absolute inset-0 w-full h-full items-center justify-center"
+        className="pointer-events-none absolute inset-0 w-full h-full items-center justify-center"
       >
         <div
           className={cn(
@@ -32,9 +32,11 @@ const MarketingLayout = ({ children }: Props) => {
         />
       </div>
 
-      <main className="mt-20 mx-auto w-full z-10 relative">{children}</main>
+      <main className="pt-8 sm:pt-12 md:pt-16 mx-auto w-full flex-1 z-10 relative">
+        {children}
+      </main>
       <Footer />
-    </>
+    </div>
   );
 };
 

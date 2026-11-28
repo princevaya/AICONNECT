@@ -71,12 +71,13 @@ export default function MeetingPage() {
         setSelectedMicrophone(microphones[0].deviceId);
 
       setIsReady(true);
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error("Error accessing media devices:", error);
 
+      const errName = error instanceof Error ? error.name : "";
       if (
-        error.name === "NotAllowedError" ||
-        error.name === "PermissionDeniedError"
+        errName === "NotAllowedError" ||
+        errName === "PermissionDeniedError"
       ) {
         setMediaDevices({
           camera: "denied",
@@ -202,20 +203,20 @@ export default function MeetingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background p-6">
-      <div className="max-w-6xl mx-auto space-y-6">
+    <div className="min-h-screen bg-background px-3 py-4 sm:p-6">
+      <div className="max-w-6xl mx-auto space-y-5 sm:space-y-6">
         <header>
-          <h1 className="text-3xl font-bold">Ready to join?</h1>
-          <p className="text-muted-foreground">
+          <h1 className="text-2xl font-bold sm:text-3xl">Ready to join?</h1>
+          <p className="text-sm text-muted-foreground sm:text-base">
             Check your camera and microphone before joining
           </p>
         </header>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-6">
           {/* Video Preview */}
           <div className="lg:col-span-2">
             <Card>
-              <CardContent className="p-6">
+              <CardContent className="p-3 sm:p-6">
                 <div className="relative aspect-video bg-muted rounded-lg overflow-hidden">
                   {isVideoEnabled ? (
                     <video
@@ -236,7 +237,7 @@ export default function MeetingPage() {
                 </div>
 
                 {/* Controls */}
-                <div className="flex items-center justify-center gap-4 mt-6">
+                <div className="flex items-center justify-center gap-3 sm:gap-4 mt-4 sm:mt-6">
                   <Button
                     size="lg"
                     variant={isVideoEnabled ? "default" : "destructive"}

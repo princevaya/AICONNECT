@@ -5,12 +5,16 @@ import {
 
 export const NAV_LINKS = [
   {
+    title: "Features",
+    href: "/#features",
+  },
+  {
     title: "Pricing",
-    href: "/pricing",
+    href: "/#pricing",
   },
   {
     title: "Resources",
-    href: "/resources",
+    href: "/blog",
     menu: [
       {
         title: "Blog",

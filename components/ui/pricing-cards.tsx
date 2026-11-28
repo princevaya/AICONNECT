@@ -60,19 +60,17 @@ const PricingCards = () => {
                 </MotionTabTrigger>
             </TabsList>
 
-            <TabsContent value="monthly" className="grid grid-cols-1 lg:grid-cols-3 gap-5 w-full md:gap-8 flex-wrap max-w-5xl mx-auto pt-6">
+            <TabsContent value="monthly" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 w-full md:gap-8 max-w-5xl mx-auto pt-6">
                 {PLANS.map((plan) => (
                     <Card
                         key={plan.name}
                         className={cn(
                             "flex flex-col w-full border-border rounded-xl pt-0",
-                            // Replaced border-purple-500 with border-primary
                             plan.name === "Pro" && "border-2 border-primary"
                         )}
                     >
                         <CardHeader className={cn(
                             "border-b border-border pt-6",
-                            // Replaced bg-purple-500/[0.07] with bg-primary/10
                             plan.name === "Pro" ? "bg-primary/10" : "bg-foreground/3"
                         )}>
                             <CardTitle className={cn(plan.name !== "Pro" && "text-muted-foreground", "text-lg font-medium")}>
@@ -90,15 +88,20 @@ const PricingCards = () => {
                         </CardHeader>
                         <CardContent className="pt-6 space-y-4">
                             {plan.features.map((feature, index) => (
-                                <div key={index} className="flex items-center gap-2">
-                                    {/* Replaced text-purple-500 with text-primary */}
-                                    <CheckCircleIcon className="text-primary w-4 h-4" />
+                                <div key={index} className="flex items-start gap-2">
+                                    <CheckCircleIcon className="text-primary w-4 h-4 shrink-0 mt-1" />
                                     <TooltipProvider>
                                         <Tooltip delayDuration={0}>
                                             <TooltipTrigger asChild>
-                                                <p className={cn(feature.tooltip && "border-b border-dashed! border-border cursor-pointer")}>
+                                                <button
+                                                    type="button"
+                                                    className={cn(
+                                                        "text-left text-sm sm:text-base",
+                                                        feature.tooltip && "border-b border-dashed border-border cursor-pointer"
+                                                    )}
+                                                >
                                                     {feature.text}
-                                                </p>
+                                                </button>
                                             </TooltipTrigger>
                                             {feature.tooltip && (
                                                 <TooltipContent>
@@ -110,13 +113,11 @@ const PricingCards = () => {
                                 </div>
                             ))}
                         </CardContent>
-                        <CardFooter className="w-full mt-auto">
+                        <CardFooter className="w-full pt-0 mt-auto">
                             <Link
                                 href={plan.btn.href}
-                                style={{ width: "100%" }}
                                 className={buttonVariants({
-                                    // Replaced bg-purple-500 hover:bg-purple-500/80 text-white with theme variables
-                                    className: plan.name === "Pro" && "bg-primary hover:bg-primary/80 text-primary-foreground"
+                                    className: cn("w-full", plan.name === "Pro" && "bg-primary hover:bg-primary/80 text-primary-foreground")
                                 })}
                             >
                                 {plan.btn.text}
@@ -125,19 +126,17 @@ const PricingCards = () => {
                     </Card>
                 ))}
             </TabsContent>
-            <TabsContent value="yearly" className="grid grid-cols-1 lg:grid-cols-3 gap-5 w-full md:gap-8 flex-wrap max-w-5xl mx-auto pt-6">
+            <TabsContent value="yearly" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 w-full md:gap-8 max-w-5xl mx-auto pt-6">
                 {PLANS.map((plan) => (
                     <Card
                         key={plan.name}
                         className={cn(
                             "flex flex-col w-full border-border rounded-2xl pt-0",
-                            // Replaced border-purple-500 with border-primary
                             plan.name === "Pro" && "border-2 border-primary"
                         )}
                     >
                         <CardHeader className={cn(
                             "border-b border-border pt-6",
-                            // Replaced bg-purple-500/[0.07] with bg-primary/10
                             plan.name === "Pro" ? "bg-primary/10" : "bg-foreground/3"
                         )}>
                             <CardTitle className={cn(plan.name !== "Pro" && "text-muted-foreground", "text-lg font-medium")}>
@@ -146,7 +145,7 @@ const PricingCards = () => {
                             <CardDescription>
                                 {plan.info}
                             </CardDescription>
-                            <h5 className="text-3xl font-semibold flex items-end">
+                            <h5 className="text-3xl font-semibold flex items-end flex-wrap">
                                 ${plan.price.yearly}
                                 <div className="text-base text-muted-foreground font-normal">
                                     {plan.name !== "Free" ? "/year" : ""}
@@ -157,7 +156,6 @@ const PricingCards = () => {
                                         animate={{ opacity: 1, y: 0 }}
                                         exit={{ opacity: 0, y: 10 }}
                                         transition={{ duration: 0.3, type: "spring", bounce: 0.25 }}
-                                        // Replaced bg-purple-500 text-foreground with theme variables
                                         className="px-2 py-0.5 ml-2 rounded-md bg-primary text-primary-foreground text-sm font-medium"
                                     >
                                         -12%
@@ -167,15 +165,20 @@ const PricingCards = () => {
                         </CardHeader>
                         <CardContent className="pt-6 space-y-4">
                             {plan.features.map((feature, index) => (
-                                <div key={index} className="flex items-center gap-2">
-                                    {/* Replaced text-purple-500 with text-primary */}
-                                    <CheckCircleIcon className="text-primary w-4 h-4" />
+                                <div key={index} className="flex items-start gap-2">
+                                    <CheckCircleIcon className="text-primary w-4 h-4 shrink-0 mt-1" />
                                     <TooltipProvider>
                                         <Tooltip delayDuration={0}>
                                             <TooltipTrigger asChild>
-                                                <p className={cn(feature.tooltip && "border-b border-dashed! border-border cursor-pointer")}>
+                                                <button
+                                                    type="button"
+                                                    className={cn(
+                                                        "text-left text-sm sm:text-base",
+                                                        feature.tooltip && "border-b border-dashed border-border cursor-pointer"
+                                                    )}
+                                                >
                                                     {feature.text}
-                                                </p>
+                                                </button>
                                             </TooltipTrigger>
                                             {feature.tooltip && (
                                                 <TooltipContent>
@@ -187,13 +190,11 @@ const PricingCards = () => {
                                 </div>
                             ))}
                         </CardContent>
-                        <CardFooter className="w-full pt- mt-auto">
+                        <CardFooter className="w-full pt-0 mt-auto">
                             <Link
                                 href={plan.btn.href}
-                                style={{ width: "100%" }}
                                 className={buttonVariants({
-                                    // Replaced bg-purple-500 hover:bg-purple-500/80 text-white with theme variables
-                                    className: plan.name === "Pro" && "bg-primary hover:bg-primary/80 text-primary-foreground"
+                                    className: cn("w-full", plan.name === "Pro" && "bg-primary hover:bg-primary/80 text-primary-foreground")
                                 })}
                             >
                                 {plan.btn.text}

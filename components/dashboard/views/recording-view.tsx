@@ -166,9 +166,10 @@ export default function RecordingView() {
   const handleStreamVideo = useCallback((recording: Recording) => {
     const playableUrl = recording.streamUrl ?? recording.downloadUrl;
     if (!playableUrl) {
-      alert("Recording is not ready yet. Please try again later.");
+      setErrorMessage("Recording is not ready yet. Please try again later.");
       return;
     }
+    setErrorMessage(null);
     setVideoError(null);
     setPlayingRecording(recording);
     setVideoUrl(playableUrl);
@@ -178,9 +179,10 @@ export default function RecordingView() {
   const handleDownload = useCallback((recording: Recording) => {
     const targetUrl = recording.downloadUrl || recording.streamUrl;
     if (!targetUrl) {
-      alert("Download is not available yet.");
+      setErrorMessage("Download is not available yet.");
       return;
     }
+    setErrorMessage(null);
     const anchor = document.createElement("a");
     anchor.href = targetUrl;
     anchor.download = recording.filename || `recording-${recording.roomName}.webm`;
@@ -241,8 +243,8 @@ export default function RecordingView() {
   const hasRecordings = sortedRecordings.length > 0;
 
   return (
-    <div className="space-y-8">
-      <header className="flex flex-wrap items-center justify-between gap-4">
+    <div className="mx-auto max-w-6xl space-y-6 sm:space-y-8 p-4 sm:p-6 lg:p-8">
+      <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
         <div>
           <h1 className="text-2xl font-semibold">Recordings</h1>
           <p className="text-sm text-muted-foreground">
@@ -347,8 +349,8 @@ export default function RecordingView() {
                 className="hover:shadow-md transition hover:border-primary/40"
               >
                 <CardContent className="p-0">
-                  <div className="flex flex-wrap items-center gap-4 p-4">
-                    <div className="h-24 w-40 rounded-lg bg-muted flex items-center justify-center shrink-0 relative overflow-hidden">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-4">
+                    <div className="w-full aspect-video sm:aspect-auto sm:h-24 sm:w-40 rounded-lg bg-muted flex items-center justify-center shrink-0 relative overflow-hidden">
                       <Video className="h-8 w-8 text-muted-foreground" />
                       <div className="absolute bottom-2 right-2 bg-black/75 text-white text-xs px-1.5 py-0.5 rounded">
                         {durationLabel}
@@ -357,7 +359,7 @@ export default function RecordingView() {
 
                     <div className="flex-1 min-w-0 space-y-2">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-sm font-medium text-muted-foreground uppercase tracking-wide">
+                        <span className="text-xs sm:text-sm font-medium text-muted-foreground uppercase tracking-wide truncate max-w-full">
                           {recording.roomName || "Untitled room"}
                         </span>
                         <span
@@ -373,13 +375,13 @@ export default function RecordingView() {
                         {recording.filename ||
                           `Recording ${recording.egressId}`}
                       </h3>
-                      <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-muted-foreground">
                         <span className="flex items-center gap-1">
-                          <Calendar className="h-4 w-4" />
+                          <Calendar className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                           {startedDate}
                         </span>
                         <span className="flex items-center gap-1">
-                          <Clock className="h-4 w-4" />
+                          <Clock className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                           {startedTime}
                         </span>
                         <span>Started {relative}</span>
@@ -389,11 +391,12 @@ export default function RecordingView() {
                       </div>
                     </div>
 
-                    <div className="flex gap-2 shrink-0">
+                    <div className="flex gap-2 w-full sm:w-auto justify-end shrink-0">
                       {recording.streamUrl || recording.downloadUrl ? (
                         <>
                           <Button
                             size="sm"
+                            className="flex-1 sm:flex-initial"
                             disabled={
                               !(recording.streamUrl || recording.downloadUrl)
                             }
@@ -407,12 +410,13 @@ export default function RecordingView() {
                             size="sm"
                             disabled={!recording.downloadUrl}
                             onClick={() => handleDownload(recording)}
+                            aria-label="Download recording"
                           >
                             <Download className="h-4 w-4" />
                           </Button>
                         </>
                       ) : (
-                        <Button size="sm" variant="outline" disabled>
+                        <Button size="sm" variant="outline" disabled className="w-full sm:w-auto">
                           {meta.description}
                         </Button>
                       )}
@@ -438,9 +442,9 @@ export default function RecordingView() {
           }
         }}
       >
-        <DialogContent className="max-w-4xl">
+        <DialogContent className="w-[calc(100vw-1.5rem)] max-w-4xl p-3 sm:p-6">
           <DialogHeader>
-            <DialogTitle>
+            <DialogTitle className="truncate pr-6">
               {playingRecording?.filename || playingRecording?.roomName}
             </DialogTitle>
           </DialogHeader>

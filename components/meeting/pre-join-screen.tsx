@@ -526,7 +526,7 @@ export default function PreJoinScreen({
   return (
     <div className="min-h-screen bg-background px-3 py-4 sm:px-6 sm:py-6">
       <div className="mx-auto max-w-6xl space-y-5 sm:space-y-6">
-        <header className="flex justify-between items-center border-b pb-4">
+        <header className="flex flex-wrap items-center justify-between gap-2 border-b pb-4">
           <div>
             <h1 className="text-2xl font-bold sm:text-3xl bg-gradient-to-r from-indigo-500 to-purple-600 bg-clip-text text-transparent">
               Ready to join?
@@ -675,7 +675,7 @@ export default function PreJoinScreen({
                 )}
 
                 {joinError ? (
-                  <div className="flex items-center gap-2 border border-red-200 bg-red-50 p-3 rounded-lg text-xs text-red-700 font-medium">
+                  <div className="flex items-center gap-2 border border-red-200 bg-red-50 p-3 rounded-lg text-xs text-red-700 font-medium dark:border-red-500/30 dark:bg-red-950/50 dark:text-red-300">
                     <AlertCircle className="h-4 w-4 shrink-0" />
                     <span>{joinError}</span>
                   </div>

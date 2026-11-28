@@ -385,7 +385,7 @@ export default function ScheduleView() {
       : meetingsForDate;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 pb-12">
+    <div className="mx-auto max-w-6xl space-y-6 px-3 sm:px-6 py-4 sm:py-6 pb-12">
       {/* Header */}
       <header className="flex flex-col gap-4 border-b border-border/60 pb-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
@@ -430,9 +430,9 @@ export default function ScheduleView() {
         </div>
       )}
 
-      <section className="grid items-start gap-6 lg:grid-cols-[360px_minmax(0,1fr)]">
+      <section className="grid items-start gap-6 lg:grid-cols-[340px_minmax(0,1fr)] xl:grid-cols-[380px_minmax(0,1fr)]">
         {/* Left Side: Compact Calendar & Schedule Feed */}
-        <Card className="border-border/80 bg-card/90 shadow-sm">
+        <Card className="border-border/80 bg-card/90 shadow-sm min-w-0">
           <CardHeader className="pb-3">
             <CardTitle className="text-base font-semibold">Select Date</CardTitle>
             <CardDescription className="text-xs">
@@ -440,7 +440,7 @@ export default function ScheduleView() {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="flex justify-center">
+            <div className="flex justify-center overflow-x-auto">
               <Calendar
                 mode="single"
                 selected={selectedDate}
@@ -614,7 +614,7 @@ export default function ScheduleView() {
                 <label className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                   Start Time <span className="text-destructive">*</span>
                 </label>
-                <div className="grid grid-cols-[1fr_auto_1fr_84px] items-center gap-1.5">
+                <div className="grid grid-cols-[1fr_auto_1fr_76px] sm:grid-cols-[1fr_auto_1fr_84px] items-center gap-1 sm:gap-1.5">
                   <div className="relative">
                     <select
                       aria-label="Hour"
@@ -762,7 +762,7 @@ export default function ScheduleView() {
               <label className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 Invite Participants
               </label>
-              <div className="flex gap-2">
+              <div className="flex flex-col sm:flex-row gap-2">
                 <Input
                   placeholder="Enter email address and press Enter"
                   value={attendeeInput}
@@ -770,7 +770,7 @@ export default function ScheduleView() {
                   onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), handleAddAttendee())}
                   className="h-10 rounded-lg border-border/80 bg-background/70"
                 />
-                <Button variant="outline" type="button" onClick={handleAddAttendee} className="h-10 shrink-0 rounded-lg px-4">
+                <Button variant="outline" type="button" onClick={handleAddAttendee} className="h-10 w-full sm:w-auto shrink-0 rounded-lg px-4">
                   Add
                 </Button>
               </div>

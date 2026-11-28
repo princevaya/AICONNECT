@@ -2,7 +2,7 @@
 "use client";
 
 import { useEffect, useState, useRef, useCallback } from "react";
-import { X, ChevronLeft, ChevronRight, MessageCircle, Send, Camera, User, Eye, Heart } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, MessageCircle, Send, Camera } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import NextImage from "next/image";
@@ -70,7 +70,6 @@ export default function StatusViewer({
   const [comments, setComments] = useState<StatusComment[]>([]);
   const [reactions, setReactions] = useState<StatusReaction[]>([]);
   const [loadingComments, setLoadingComments] = useState(false);
-  const [loadingReactions, setLoadingReactions] = useState(false);
   const progressIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const status = statuses[currentIndex];
@@ -79,23 +78,34 @@ export default function StatusViewer({
   // Load comments when comments panel opens
   useEffect(() => {
     if (!status || !showComments) return;
-    setLoadingComments(true);
+    let cancelled = false;
     fetch(`/api/external-chat/statuses/${status.id}/comments`)
       .then(res => res.json())
-      .then(data => setComments(data.comments || []))
+      .then(data => {
+        if (!cancelled) setComments(data.comments || []);
+      })
       .catch(console.error)
-      .finally(() => setLoadingComments(false));
+      .finally(() => {
+        if (!cancelled) setLoadingComments(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [status, showComments]);
 
   // Load reactions
   useEffect(() => {
     if (!status) return;
-    setLoadingReactions(true);
+    let cancelled = false;
     fetch(`/api/external-chat/statuses/${status.id}/reactions`)
       .then(res => res.json())
-      .then(data => setReactions(data.reactions || []))
-      .catch(console.error)
-      .finally(() => setLoadingReactions(false));
+      .then(data => {
+        if (!cancelled) setReactions(data.reactions || []);
+      })
+      .catch(console.error);
+    return () => {
+      cancelled = true;
+    };
   }, [status]);
 
   // Mark as viewed
@@ -104,18 +114,30 @@ export default function StatusViewer({
     onStatusViewed(status.id);
   }, [status, onStatusViewed, isOwnStatus]);
 
-  // Pause video when comments are open
-  useEffect(() => {
-    if (showComments) {
-      setIsPaused(true);
+  const nextStatus = useCallback(() => {
+    if (currentIndex < statuses.length - 1) {
+      setCurrentIndex(currentIndex + 1);
+      setProgress(0);
+      setShowComments(false);
+      setCommentText("");
+    } else {
+      onClose();
     }
-  }, [showComments]);
+  }, [currentIndex, statuses.length, onClose]);
+
+  const prevStatus = useCallback(() => {
+    if (currentIndex > 0) {
+      setCurrentIndex(currentIndex - 1);
+      setProgress(0);
+      setShowComments(false);
+      setCommentText("");
+    }
+  }, [currentIndex]);
 
   // Progress bar animation
   useEffect(() => {
     if (!status || isPaused || showComments) return;
 
-    setProgress(0);
     if (progressIntervalRef.current) clearInterval(progressIntervalRef.current);
 
     const duration = status.attachment?.mimeType?.startsWith("video/") ? 30000 : 5000;
@@ -135,7 +157,7 @@ export default function StatusViewer({
     return () => {
       if (progressIntervalRef.current) clearInterval(progressIntervalRef.current);
     };
-  }, [currentIndex, isPaused, showComments, status]);
+  }, [currentIndex, isPaused, showComments, status, nextStatus]);
 
   // Video playback control
   useEffect(() => {
@@ -146,24 +168,6 @@ export default function StatusViewer({
       videoRef.current.play().catch(console.error);
     }
   }, [isPaused, showComments, status]);
-
-  const nextStatus = () => {
-    if (currentIndex < statuses.length - 1) {
-      setCurrentIndex(currentIndex + 1);
-      setShowComments(false);
-      setCommentText("");
-    } else {
-      onClose();
-    }
-  };
-
-  const prevStatus = () => {
-    if (currentIndex > 0) {
-      setCurrentIndex(currentIndex - 1);
-      setShowComments(false);
-      setCommentText("");
-    }
-  };
 
   const handleReact = async (emoji: string) => {
     if (!status) return;
@@ -235,31 +239,34 @@ export default function StatusViewer({
       {/* Close button */}
       <button
         onClick={onClose}
-        className="absolute top-4 right-4 z-10 p-2 rounded-full bg-black/50 text-white hover:bg-black/70"
+        className="absolute top-[calc(1rem+env(safe-area-inset-top))] right-3 sm:right-4 z-10 p-2 rounded-full bg-black/50 text-white hover:bg-black/70"
+        aria-label="Close status viewer"
       >
-        <X className="h-6 w-6" />
+        <X className="h-5 w-5 sm:h-6 sm:w-6" />
       </button>
 
       {/* Navigation buttons */}
       {currentIndex > 0 && (
         <button
           onClick={prevStatus}
-          className="absolute left-4 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-black/50 text-white hover:bg-black/70"
+          className="absolute left-1.5 sm:left-4 top-1/2 -translate-y-1/2 z-10 p-1.5 sm:p-2 rounded-full bg-black/35 sm:bg-black/50 text-white hover:bg-black/70"
+          aria-label="Previous status"
         >
-          <ChevronLeft className="h-8 w-8" />
+          <ChevronLeft className="h-6 w-6 sm:h-8 sm:w-8" />
         </button>
       )}
       {currentIndex < statuses.length - 1 && (
         <button
           onClick={nextStatus}
-          className="absolute right-4 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-black/50 text-white hover:bg-black/70"
+          className="absolute right-1.5 sm:right-4 top-1/2 -translate-y-1/2 z-10 p-1.5 sm:p-2 rounded-full bg-black/35 sm:bg-black/50 text-white hover:bg-black/70"
+          aria-label="Next status"
         >
-          <ChevronRight className="h-8 w-8" />
+          <ChevronRight className="h-6 w-6 sm:h-8 sm:w-8" />
         </button>
       )}
 
       {/* Progress bars */}
-      <div className="absolute top-0 left-0 right-0 z-10 flex gap-1 p-2">
+      <div className="absolute top-0 left-0 right-0 z-10 flex gap-1 p-2 pt-[calc(0.5rem+env(safe-area-inset-top))]">
         {statuses.map((_, idx) => (
           <div
             key={idx}
@@ -277,7 +284,7 @@ export default function StatusViewer({
 
       {/* Status content */}
       <div
-        className="absolute inset-0 flex items-center justify-center cursor-pointer"
+        className="absolute inset-0 flex items-center justify-center cursor-pointer px-10 py-20 sm:px-16 sm:py-24"
         onClick={() => !showComments && setIsPaused(!isPaused)}
       >
         {isVideo && status.attachment && (
@@ -301,15 +308,15 @@ export default function StatusViewer({
           />
         )}
         {status.text && !isVideo && !isImage && (
-          <div className="max-w-[80%] text-center">
-            <p className="text-white text-2xl">{status.text}</p>
+          <div className="max-w-[calc(100%-2rem)] sm:max-w-[75%] text-center">
+            <p className="text-white text-lg sm:text-2xl leading-relaxed break-words">{status.text}</p>
           </div>
         )}
       </div>
 
       {/* Header info */}
-      <div className="absolute top-4 left-4 right-20 z-10 flex items-center gap-3">
-        <div className="h-12 w-12 rounded-full overflow-hidden bg-white/20">
+      <div className="absolute top-[calc(1rem+env(safe-area-inset-top))] left-3 right-14 sm:left-4 sm:right-20 z-10 flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <div className="h-10 w-10 sm:h-12 sm:w-12 shrink-0 rounded-full overflow-hidden bg-white/20">
           {status.author.imageUrl ? (
             <NextImage
               src={status.author.imageUrl}
@@ -319,14 +326,14 @@ export default function StatusViewer({
               className="h-full w-full object-cover"
             />
           ) : (
-            <div className="h-full w-full flex items-center justify-center text-white text-lg font-semibold">
+            <div className="h-full w-full flex items-center justify-center text-white text-base sm:text-lg font-semibold">
               {(status.author.name?.[0] || status.author.email?.[0] || "U").toUpperCase()}
             </div>
           )}
         </div>
-        <div>
-          <p className="text-white font-semibold">{status.author.name || status.author.email || "User"}</p>
-          <p className="text-white/70 text-xs">
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm sm:text-base text-white font-semibold">{status.author.name || status.author.email || "User"}</p>
+          <p className="truncate text-white/70 text-xs">
             {new Date(status.publishedAt).toLocaleTimeString()} • {status.viewerCount} views
           </p>
         </div>
@@ -334,11 +341,11 @@ export default function StatusViewer({
 
       {/* Reactions display */}
       {groupedReactions.length > 0 && (
-        <div className="absolute bottom-32 left-0 right-0 z-10 flex justify-center">
-          <div className="flex flex-wrap gap-2 bg-black/50 rounded-full px-4 py-2">
+        <div className="absolute bottom-[4.75rem] sm:bottom-24 left-0 right-0 z-10 flex justify-center px-3">
+          <div className="flex flex-wrap justify-center gap-2 bg-black/50 rounded-full px-3 sm:px-4 py-1.5 sm:py-2 max-w-full">
             {groupedReactions.map((reaction, idx) => (
               <div key={idx} className="flex items-center gap-1">
-                <span className="text-xl">{reaction.emoji}</span>
+                <span className="text-lg sm:text-xl">{reaction.emoji}</span>
                 <span className="text-white text-xs">{reaction.count}</span>
               </div>
             ))}
@@ -347,22 +354,30 @@ export default function StatusViewer({
       )}
 
       {/* Action buttons */}
-      <div className="absolute bottom-20 left-0 right-0 z-10 flex justify-center gap-4">
-        <div className="flex gap-2 bg-black/50 rounded-full p-2">
+      <div className="absolute bottom-4 pb-[env(safe-area-inset-bottom)] sm:bottom-8 left-0 right-0 z-10 flex justify-center px-3">
+        <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2 bg-black/55 rounded-full p-1.5 sm:p-2 max-w-[calc(100vw-1.5rem)] backdrop-blur-sm">
           {["👍", "❤️", "😂", "😮", "😢"].map(emoji => (
             <button
               key={emoji}
               onClick={() => handleReact(emoji)}
-              className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-2xl transition-colors"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 hover:bg-white/20 text-lg sm:text-2xl transition-colors"
             >
               {emoji}
             </button>
           ))}
           <button
-            onClick={() => setShowComments(!showComments)}
-            className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center"
+            onClick={() => {
+              const next = !showComments;
+              setShowComments(next);
+              if (next) {
+                setIsPaused(true);
+                setLoadingComments(true);
+              }
+            }}
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center"
+            aria-label="Toggle comments"
           >
-            <MessageCircle className="h-5 w-5" />
+            <MessageCircle className="h-4 w-4 sm:h-5 sm:w-5" />
           </button>
         </div>
       </div>

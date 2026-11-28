@@ -369,9 +369,9 @@ export default function InterviewLiveScreen() {
 
   if (sessionLoading) {
     return (
-      <div className="flex min-h-[70vh] items-center justify-center">
-        <Card className="w-full max-w-xl border-white/10 bg-slate-950/85 text-white">
-          <CardContent className="flex items-center justify-center gap-3 p-8 text-sm text-slate-300">
+      <div className="flex min-h-[70vh] items-center justify-center px-3">
+        <Card className="w-full max-w-xl border-border bg-card text-card-foreground">
+          <CardContent className="flex items-center justify-center gap-3 p-6 sm:p-8 text-sm text-muted-foreground">
             <Loader2 className="h-5 w-5 animate-spin" />
             Loading your live interview room...
           </CardContent>
@@ -382,15 +382,15 @@ export default function InterviewLiveScreen() {
 
   if (!payload) {
     return (
-      <div className="flex min-h-[70vh] items-center justify-center">
-        <Card className="w-full max-w-xl border-white/10 bg-slate-950/85 text-white">
-          <CardContent className="space-y-4 p-8 text-center">
-            <p className="text-2xl font-semibold">Interview session not ready</p>
-            <p className="text-sm text-slate-400">
+      <div className="flex min-h-[70vh] items-center justify-center px-3">
+        <Card className="w-full max-w-xl border-border bg-card text-card-foreground">
+          <CardContent className="space-y-4 p-6 sm:p-8 text-center">
+            <p className="text-xl sm:text-2xl font-semibold">Interview session not ready</p>
+            <p className="text-sm text-muted-foreground">
               Start the interview from the setup flow so we can prepare the resume-based questions and live session data first.
             </p>
             <div className="flex justify-center">
-              <Button onClick={() => router.push("/dashboard/interview")} className="bg-cyan-400 text-slate-950 hover:bg-cyan-300">
+              <Button onClick={() => router.push("/dashboard/interview")} className="bg-cyan-500 text-slate-950 hover:bg-cyan-400 dark:bg-cyan-400 dark:hover:bg-cyan-300">
                 Back to Interview Setup
               </Button>
             </div>
@@ -401,33 +401,34 @@ export default function InterviewLiveScreen() {
   }
 
   return (
-    <div className="relative min-h-[calc(100vh-7rem)] overflow-hidden rounded-[1.4rem] border border-blue-950/40 bg-[#071b3d] text-white shadow-2xl">
-      <div className="flex min-h-16 items-center justify-between bg-gradient-to-b from-[#12478d] to-[#0b3472] px-4 py-3 shadow-[0_8px_26px_rgba(0,0,0,0.22)] sm:min-h-20 sm:px-6">
-        <div className="flex min-w-0 items-center gap-3 text-sm text-blue-100">
-          <span className="shrink-0 rounded-full border border-white/15 bg-white/10 px-3 py-1.5">AIConnect</span>
-          <span className="truncate">{payload.candidateName}</span>
-          <span className="hidden text-blue-200/70 sm:inline">|</span>
-          <span className="hidden truncate sm:inline">{payload.jobRole}</span>
+    <div className="relative flex flex-col min-h-[calc(100dvh-6.5rem)] overflow-hidden rounded-2xl sm:rounded-[1.4rem] border border-border bg-background text-foreground shadow-xl">
+      <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 border-b border-border bg-card/95 px-3 py-2.5 sm:px-6 sm:py-3.5 backdrop-blur-md">
+        <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3 text-xs sm:text-sm text-muted-foreground">
+          <span className="shrink-0 rounded-full border border-border bg-muted px-2.5 py-1 font-medium text-foreground">AIConnect</span>
+          <span className="truncate font-medium text-foreground">{payload.candidateName}</span>
+          <span className="hidden text-muted-foreground/60 md:inline">|</span>
+          <span className="hidden truncate md:inline">{payload.jobRole}</span>
         </div>
-        <div className="pointer-events-none absolute left-1/2 flex -translate-x-1/2 items-center gap-2 text-xl font-semibold tracking-tight text-white sm:text-3xl">
-          <span className="flex h-9 w-9 items-center justify-center rounded-2xl border border-white/20 bg-white/15 text-lg shadow-inner sm:h-11 sm:w-11 sm:text-2xl">
+        <div className="flex items-center gap-2 text-sm font-semibold tracking-tight text-foreground sm:text-lg lg:text-2xl">
+          <span className="flex h-7 w-7 sm:h-9 sm:w-9 items-center justify-center rounded-xl border border-cyan-500/30 bg-cyan-500/10 text-xs sm:text-base text-cyan-700 dark:text-cyan-300">
             AI
           </span>
           <span className="hidden sm:inline">AI Interview</span>
         </div>
         <Button
+          size="sm"
           variant="outline"
           onClick={() => router.push("/dashboard/interview")}
-          className="shrink-0 border-white/15 bg-white/10 text-white hover:bg-white/15"
+          className="shrink-0"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back
+          <span className="hidden xs:inline sm:inline">Back</span>
         </Button>
       </div>
 
-      <div className="relative">
-        <div className="grid min-h-[calc(100vh-12rem)] grid-cols-1 divide-y-4 divide-[#0b3472] bg-[#0b3472] lg:h-[calc(100vh-12rem)] lg:min-h-[520px] lg:grid-cols-2 lg:divide-x-4 lg:divide-y-0">
-            <div className="relative min-h-[42vh] overflow-hidden bg-slate-950 lg:min-h-0">
+      <div className="relative flex-1">
+        <div className="grid grid-cols-1 divide-y-2 lg:grid-cols-2 lg:divide-x-2 lg:divide-y-0 divide-border bg-muted/20">
+            <div className="relative h-48 sm:h-64 overflow-hidden bg-slate-950 lg:h-[calc(100dvh-20rem)] lg:min-h-[380px]">
               <Image
                 src={recruiterAvatar}
                 alt="AI HR interviewer"
@@ -438,19 +439,19 @@ export default function InterviewLiveScreen() {
               />
               <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,10,10,0),rgba(10,10,10,0.08),rgba(10,10,10,0.26))]" />
 
-              <div className="absolute left-3 top-3 flex flex-wrap items-center gap-2 sm:left-5 sm:top-5">
-                <span className="rounded-md border border-white/10 bg-slate-950/55 px-3 py-2 text-xs font-semibold tracking-[0.18em] text-white/95 backdrop-blur-md sm:text-sm">
+              <div className="absolute left-2.5 top-2.5 flex flex-wrap items-center gap-1.5 sm:left-4 sm:top-4 sm:gap-2">
+                <span className="rounded-md border border-white/15 bg-slate-950/65 px-2 py-1 text-[10px] font-semibold tracking-[0.14em] text-white/95 backdrop-blur-md sm:px-3 sm:py-1.5 sm:text-xs">
                   AI INTERVIEWER
                 </span>
                 <span
                   className={cn(
-                    "inline-flex items-center gap-2 rounded-md border px-3 py-2 text-xs backdrop-blur-md",
+                    "inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-[10px] backdrop-blur-md sm:px-3 sm:py-1.5 sm:text-xs",
                     hrSpeaking
-                      ? "border-cyan-300/30 bg-cyan-300/15 text-cyan-100"
-                      : "border-white/10 bg-black/45 text-slate-200"
+                      ? "border-cyan-300/30 bg-cyan-400/20 text-cyan-100"
+                      : "border-white/15 bg-black/55 text-slate-200"
                   )}
                 >
-                  <Radio className={cn("h-3.5 w-3.5", hrSpeaking ? "animate-pulse" : "")} />
+                  <Radio className={cn("h-3 w-3 sm:h-3.5 sm:w-3.5", hrSpeaking ? "animate-pulse" : "")} />
                   {hrSpeaking ? "Speaking" : "Ready"}
                 </span>
               </div>
@@ -458,13 +459,13 @@ export default function InterviewLiveScreen() {
               {/* Question overlay removed from video to avoid covering the interviewer screen. */}
             </div>
 
-            <div className="relative min-h-[42vh] overflow-hidden bg-black lg:min-h-0">
-              <div className="absolute right-3 top-3 z-10 flex items-center gap-2 sm:right-5 sm:top-5">
-                <span className="rounded-md border border-white/10 bg-slate-950/55 px-3 py-2 text-xs font-semibold tracking-[0.18em] text-white/95 backdrop-blur-md sm:text-sm">
+            <div className="relative h-48 sm:h-64 overflow-hidden bg-black lg:h-[calc(100dvh-20rem)] lg:min-h-[380px]">
+              <div className="absolute right-2.5 top-2.5 z-10 flex items-center gap-1.5 sm:right-4 sm:top-4 sm:gap-2">
+                <span className="rounded-md border border-white/15 bg-slate-950/65 px-2 py-1 text-[10px] font-semibold tracking-[0.14em] text-white/95 backdrop-blur-md sm:px-3 sm:py-1.5 sm:text-xs">
                   CANDIDATE
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-300/20 bg-emerald-400/15 px-3 py-2 text-xs text-emerald-100 backdrop-blur-md">
-                  <Video className="h-3.5 w-3.5" />
+                <span className="inline-flex items-center gap-1 rounded-md border border-emerald-300/25 bg-emerald-500/20 px-2 py-1 text-[10px] text-emerald-100 backdrop-blur-md sm:px-3 sm:py-1.5 sm:text-xs">
+                  <Video className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                   {candidateVideoReady ? "Live" : "Connecting"}
                 </span>
               </div>
@@ -491,16 +492,16 @@ export default function InterviewLiveScreen() {
                     setCameraError(error instanceof Error ? error.message : "Unable to access webcam.");
                   }}
                   className={cn(
-                    "h-full min-h-[42vh] w-full bg-black object-cover object-center transition-opacity lg:min-h-[520px]",
+                    "h-full w-full bg-black object-cover object-center transition-opacity",
                     candidateVideoReady ? "opacity-100" : "opacity-0"
                   )}
                 />
                 {!candidateVideoReady ? (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-slate-900 text-slate-300">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-full border border-white/10 bg-white/5 text-lg font-semibold text-white">
-                      {getInitials(payload.candidateName) || <User className="h-7 w-7" />}
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-slate-900 px-3 text-slate-300">
+                    <div className="flex h-12 w-12 sm:h-16 sm:w-16 items-center justify-center rounded-full border border-white/15 bg-white/5 text-base sm:text-lg font-semibold text-white">
+                      {getInitials(payload.candidateName) || <User className="h-6 w-6 sm:h-7 sm:w-7" />}
                     </div>
-                    <p className="text-sm">{cameraReady ? "Connecting preview..." : "Starting camera..."}</p>
+                    <p className="text-xs sm:text-sm">{cameraReady ? "Connecting preview..." : "Starting camera..."}</p>
                     {cameraError ? <p className="max-w-[260px] text-center text-xs text-rose-300">{cameraError}</p> : null}
                   </div>
                 ) : null}
@@ -512,47 +513,47 @@ export default function InterviewLiveScreen() {
 
       </div>
 
-      <div className="px-3 pb-3 sm:px-5 sm:pb-5">
+      <div className="border-t border-border bg-muted/20 p-3 sm:p-5">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-3">
-          <div className="w-full max-w-xl rounded-lg border border-white/10 bg-black/46 p-2 shadow-[0_12px_42px_rgba(0,0,0,0.34)] backdrop-blur-xl">
-            <div className="mb-2 flex items-start justify-between gap-3 px-1">
+          <div className="w-full max-w-xl rounded-xl border border-border bg-card/95 p-3 shadow-md backdrop-blur-md">
+            <div className="mb-2 flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-[10px] uppercase tracking-[0.24em] text-blue-100/75">Question</p>
-                <p className="mt-1 text-sm leading-5 text-white/95 line-clamp-2">{currentQuestion || "No question loaded"}</p>
+                <p className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">Question</p>
+                <p className="mt-1 text-sm leading-5 text-foreground line-clamp-2">{currentQuestion || "No question loaded"}</p>
               </div>
               <div className="flex shrink-0 flex-col items-end">
-                <p className="text-[10px] uppercase tracking-[0.24em] text-blue-100/75">Answer Draft</p>
-                <span className="text-xs text-slate-300">{currentQuestionIndex + 1}/{questions.length}</span>
+                <p className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">Answer Draft</p>
+                <span className="text-xs font-medium text-foreground">{currentQuestionIndex + 1}/{questions.length}</span>
               </div>
             </div>
             <Textarea
               value={currentAnswer}
               onChange={(event) => setCurrentAnswer(event.target.value)}
               placeholder="Speak or type your answer..."
-              className="min-h-11 resize-none border-white/10 bg-slate-950/55 text-sm leading-5 text-white"
+              className="min-h-12 resize-none border-input bg-background text-sm leading-5 text-foreground"
             />
-            {interviewError ? <p className="mt-1 px-1 text-xs text-rose-300">{interviewError}</p> : null}
+            {interviewError ? <p className="mt-1.5 text-xs text-rose-600 dark:text-rose-300">{interviewError}</p> : null}
           </div>
 
           {showStats || latestFeedback ? (
-            <div className="w-full max-w-xl rounded-lg border border-white/10 bg-black/58 p-3 text-sm shadow-[0_12px_42px_rgba(0,0,0,0.34)] backdrop-blur-xl">
+            <div className="w-full max-w-xl rounded-xl border border-border bg-card/95 p-3 text-sm shadow-md backdrop-blur-md">
               {showStats ? (
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-lg border border-white/10 bg-white/8 p-3">
-                    <p className="text-[10px] uppercase tracking-[0.24em] text-slate-400">Answered</p>
-                    <p className="mt-1 text-xl font-semibold text-white">{answers.filter(Boolean).length}</p>
+                  <div className="rounded-lg border border-border bg-muted/40 p-3">
+                    <p className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">Answered</p>
+                    <p className="mt-1 text-xl font-semibold text-foreground">{answers.filter(Boolean).length}</p>
                   </div>
-                  <div className="rounded-lg border border-white/10 bg-white/8 p-3">
-                    <p className="text-[10px] uppercase tracking-[0.24em] text-slate-400">Avg Score</p>
-                    <p className="mt-1 text-xl font-semibold text-white">{averageScore}/10</p>
+                  <div className="rounded-lg border border-border bg-muted/40 p-3">
+                    <p className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">Avg Score</p>
+                    <p className="mt-1 text-xl font-semibold text-foreground">{averageScore}/10</p>
                   </div>
                 </div>
               ) : null}
 
               {latestFeedback ? (
-                <div className={cn("rounded-lg border border-emerald-400/20 bg-emerald-400/10 p-3", showStats ? "mt-3" : "")}>
-                  <p className="text-[10px] uppercase tracking-[0.24em] text-emerald-200">Latest Evaluation</p>
-                  <p className="mt-1 text-sm leading-5 text-slate-100">
+                <div className={cn("rounded-lg border border-emerald-500/25 bg-emerald-500/10 p-3", showStats ? "mt-3" : "")}>
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-emerald-700 dark:text-emerald-200">Latest Evaluation</p>
+                  <p className="mt-1 text-sm leading-5 text-foreground">
                     <span className="mr-2 text-lg font-semibold">{latestFeedback.score}/10</span>
                     {latestFeedback.feedback}
                   </p>
@@ -561,45 +562,47 @@ export default function InterviewLiveScreen() {
             </div>
           ) : null}
 
-          <div className="flex flex-wrap items-end justify-center gap-3 rounded-full border border-white/10 bg-black/42 px-4 py-3 shadow-[0_12px_42px_rgba(0,0,0,0.34)] backdrop-blur-xl">
+          <div className="grid w-full max-w-xl grid-cols-4 items-center gap-2 rounded-2xl border border-border bg-card/95 p-2 shadow-lg backdrop-blur-md sm:flex sm:w-auto sm:flex-wrap sm:justify-center sm:rounded-full sm:px-4 sm:py-2.5 sm:gap-3">
               {!interviewRecording ? (
                 <Button
                   onClick={startAnswerRecording}
                   disabled={hrSpeaking}
-                  className="flex h-14 min-w-16 flex-col gap-1 rounded-full bg-white text-slate-950 hover:bg-blue-50 sm:h-16 sm:min-w-20"
+                  className="flex h-12 min-w-0 flex-col gap-0.5 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 px-2 sm:h-14 sm:min-w-20 sm:gap-1 sm:rounded-full"
                 >
                   <Mic className="h-4 w-4" />
-                  <span className="text-xs">Record</span>
+                  <span className="text-[11px] sm:text-xs">Record</span>
                 </Button>
               ) : (
                 <Button
                   onClick={stopAnswerRecording}
-                  className="flex h-14 min-w-16 flex-col gap-1 rounded-full bg-rose-500 text-white hover:bg-rose-400 sm:h-16 sm:min-w-20"
+                  className="flex h-12 min-w-0 flex-col gap-0.5 rounded-xl bg-rose-500 text-white hover:bg-rose-400 px-2 sm:h-14 sm:min-w-20 sm:gap-1 sm:rounded-full"
                 >
                   <MicOff className="h-4 w-4" />
-                  <span className="text-xs">Stop</span>
+                  <span className="text-[11px] sm:text-xs">Stop</span>
                 </Button>
               )}
               <Button
+                variant="secondary"
                 onClick={() => void replayQuestion()}
-                className="flex h-14 min-w-16 flex-col gap-1 rounded-full bg-white text-slate-950 hover:bg-blue-50 sm:h-16 sm:min-w-20"
+                className="flex h-12 min-w-0 flex-col gap-0.5 rounded-xl px-2 sm:h-14 sm:min-w-20 sm:gap-1 sm:rounded-full"
               >
                 <Phone className="h-4 w-4" />
-                <span className="text-xs">Replay</span>
+                <span className="text-[11px] sm:text-xs">Replay</span>
               </Button>
               <Button
+                variant="secondary"
                 onClick={() => setShowStats((value) => !value)}
-                className="flex h-14 min-w-16 flex-col gap-1 rounded-full bg-white text-slate-950 hover:bg-blue-50 sm:h-16 sm:min-w-20"
+                className="flex h-12 min-w-0 flex-col gap-0.5 rounded-xl px-2 sm:h-14 sm:min-w-20 sm:gap-1 sm:rounded-full"
               >
-                <span className="text-xs">{showStats ? "Hide Status" : "Show Status"}</span>
+                <span className="truncate text-[11px] sm:text-xs">{showStats ? "Hide" : "Status"}</span>
               </Button>
                 <Button
                   onClick={() => void submitAnswer()}
                   disabled={evaluationLoading}
-                  className="flex h-14 min-w-16 flex-col gap-1 rounded-full bg-red-500 text-white hover:bg-red-400 sm:h-16 sm:min-w-20"
+                  className="flex h-12 min-w-0 flex-col gap-0.5 rounded-xl bg-red-600 text-white hover:bg-red-700 px-2 sm:h-14 sm:min-w-20 sm:gap-1 sm:rounded-full"
                 >
                   {evaluationLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-                  <span className="text-xs">{currentQuestionIndex === questions.length - 1 ? "Finish" : "Submit"}</span>
+                  <span className="text-[11px] sm:text-xs">{currentQuestionIndex === questions.length - 1 ? "Finish" : "Submit"}</span>
                 </Button>
             </div>
           </div>

@@ -3,22 +3,11 @@
 import React, { useCallback, useMemo, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { format, isToday } from "date-fns";
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
   Video,
   Plus,
-  Calendar,
-  Users,
-  PlayCircle,
-  Loader2,
   RefreshCw,
   Keyboard,
   ChevronLeft,
@@ -224,25 +213,25 @@ export default function OverviewView() {
   const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
 
   return (
-    <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16 max-w-6xl mx-auto py-8 lg:py-16 px-4 min-h-[calc(100vh-8rem)]">
+    <div className="flex flex-col lg:flex-row items-center justify-between gap-8 sm:gap-12 lg:gap-16 max-w-6xl mx-auto py-6 sm:py-8 lg:py-16 px-4 sm:px-6 min-h-[calc(100vh-8rem)]">
       {/* LEFT COLUMN: Controls */}
-      <div className="flex-1 space-y-6 max-w-xl">
-        <h1 className="text-4xl md:text-5xl font-normal leading-tight tracking-tight text-foreground/90 font-sans">
+      <div className="w-full flex-1 space-y-5 sm:space-y-6 max-w-xl min-w-0">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-normal leading-tight tracking-tight text-foreground/90 font-sans">
           Video calls and meetings for everyone
         </h1>
-        <p className="text-lg md:text-xl text-muted-foreground/80 font-light leading-relaxed">
+        <p className="text-base sm:text-lg md:text-xl text-muted-foreground/80 font-light leading-relaxed">
           Connect, collaborate, and celebrate from anywhere with AIConnect.
         </p>
 
         {/* Action Row */}
-        <div className="flex flex-wrap items-center gap-4 pt-4">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-2 sm:pt-4">
           {/* New Meeting Dropdown Wrapper */}
-          <div className="relative">
+          <div className="relative w-full sm:w-auto">
             <Button
-              className="bg-blue-600 hover:bg-blue-700 text-white rounded-full px-6 py-6 font-medium flex items-center gap-2 text-base shadow-sm"
+              className="w-full sm:w-auto justify-center bg-blue-600 hover:bg-blue-700 text-white rounded-full px-6 h-12 font-medium flex items-center gap-2 text-base shadow-sm"
               onClick={() => setIsNewMeetingDropdownOpen(!isNewMeetingDropdownOpen)}
             >
-              <Video className="h-5 w-5 fill-white" />
+              <Video className="h-5 w-5 fill-white shrink-0" />
               New meeting
             </Button>
 
@@ -252,7 +241,7 @@ export default function OverviewView() {
                   className="fixed inset-0 z-40 bg-transparent"
                   onClick={() => setIsNewMeetingDropdownOpen(false)}
                 />
-                <div className="absolute top-full left-0 mt-2 bg-popover text-popover-foreground border shadow-lg rounded-xl py-2 w-64 z-50 text-sm font-normal">
+                <div className="absolute top-full left-0 mt-2 bg-popover text-popover-foreground border shadow-lg rounded-xl py-2 w-full sm:w-64 z-50 text-sm font-normal">
                   <button
                     onClick={handleCreateMeetingForLater}
                     className="w-full text-left px-4 py-3 hover:bg-muted transition-colors flex items-center gap-3"
@@ -283,12 +272,12 @@ export default function OverviewView() {
           </div>
 
           {/* Join Code Input and Action Button */}
-          <div className="flex items-center gap-3">
-            <div className="relative">
-              <Keyboard className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground/60 h-5 w-5" />
+          <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto">
+            <div className="relative flex-1 sm:flex-initial min-w-0">
+              <Keyboard className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground/60 h-5 w-5" />
               <Input
                 placeholder="Enter a code or link"
-                className="h-12 pl-12 pr-4 bg-background border border-input rounded-md text-base w-64 outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition-all font-sans"
+                className="h-12 pl-11 pr-3 bg-background border border-input rounded-md text-sm sm:text-base w-full sm:w-64 outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition-all font-sans"
                 value={meetingCode}
                 onChange={(e) => setMeetingCode(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleJoinMeeting()}
@@ -298,7 +287,7 @@ export default function OverviewView() {
               onClick={handleJoinMeeting}
               disabled={!meetingCode.trim()}
               className={cn(
-                "h-12 px-5 font-medium rounded-md text-base transition-colors",
+                "h-12 px-4 sm:px-5 shrink-0 font-medium rounded-md text-sm sm:text-base transition-colors",
                 meetingCode.trim()
                   ? "text-blue-600 hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-blue-950/20 font-semibold"
                   : "text-muted-foreground/40 cursor-default"
@@ -362,22 +351,22 @@ export default function OverviewView() {
                 return (
                   <div
                     key={meeting.id}
-                    className="flex items-center justify-between p-4 border rounded-lg hover:bg-accent/40 transition-colors"
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-4 border rounded-lg hover:bg-accent/40 transition-colors"
                   >
-                    <div className="flex items-center gap-3">
-                      <div className="h-10 w-10 rounded-full bg-blue-100 dark:bg-blue-950/40 flex items-center justify-center text-blue-600 dark:text-blue-400">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="h-10 w-10 shrink-0 rounded-full bg-blue-100 dark:bg-blue-950/40 flex items-center justify-center text-blue-600 dark:text-blue-400">
                         <Video className="h-5 w-5" />
                       </div>
-                      <div>
-                        <h4 className="text-sm font-medium">{meeting.title}</h4>
-                        <p className="text-xs text-muted-foreground mt-0.5">
+                      <div className="min-w-0">
+                        <h4 className="text-sm font-medium truncate">{meeting.title}</h4>
+                        <p className="text-xs text-muted-foreground mt-0.5 truncate">
                           {describeMeetingTime(meeting.scheduledFor)} • {summarizeAttendees(meeting.attendees)}
                         </p>
                       </div>
                     </div>
                     <Button
                       size="sm"
-                      className="rounded-full bg-blue-600 hover:bg-blue-700 text-white"
+                      className="w-full sm:w-auto shrink-0 rounded-full bg-blue-600 hover:bg-blue-700 text-white"
                       onClick={() =>
                         router.push(
                           isMeetingHost ? `${meeting.link}&host=true` : meeting.link
@@ -395,8 +384,8 @@ export default function OverviewView() {
       </div>
 
       {/* RIGHT COLUMN: Illustration Carousel */}
-      <div className="w-full lg:w-96 flex flex-col items-center justify-center p-6 text-center select-none shrink-0">
-        <div className="h-64 flex items-center justify-center">
+      <div className="w-full lg:w-96 flex flex-col items-center justify-center p-2 sm:p-6 text-center select-none shrink-0">
+        <div className="h-48 sm:h-64 flex items-center justify-center">
           {slides[currentSlide].illustration}
         </div>
         <div className="mt-6 space-y-2 min-h-24">
@@ -446,7 +435,7 @@ export default function OverviewView() {
       {createdMeetingLink && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-card text-card-foreground border rounded-2xl max-w-md w-full p-6 shadow-2xl relative animate-in zoom-in-95 duration-200">
-            <h3 className="text-xl font-semibold mb-2">Here's the link to your meeting</h3>
+            <h3 className="text-xl font-semibold mb-2">Here&apos;s the link to your meeting</h3>
             <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
               Copy this link and send it to people you want to meet with. Make sure you save it so you can use it later.
             </p>
