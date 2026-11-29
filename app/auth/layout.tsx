@@ -1,6 +1,6 @@
 import MaxWidthWrapper from "@/components/global/max-width-wrapper";
 import Navbar from "@/components/navigation/navbar";
-import { Footer } from "react-day-picker";
+import Footer from "@/components/navigation/footer";
 
 export default function AuthLayout({
   children,
@@ -8,14 +8,14 @@ export default function AuthLayout({
   children: React.ReactNode;
 }) {
   return (
-    <>
+    <div className="flex min-h-screen flex-col bg-background overflow-x-clip">
       <Navbar />
-      <div className="min-h-screen flex flex-col justify-center bg-background">
-        <MaxWidthWrapper className="justify-center flex">
+      <main className="flex flex-1 items-center justify-center py-8 sm:py-12">
+        <MaxWidthWrapper className="flex justify-center">
           {children}
         </MaxWidthWrapper>
-        <Footer />
-      </div>
-    </>
+      </main>
+      <Footer />
+    </div>
   );
 }

@@ -69,7 +69,7 @@ export default function FilePreview({ file }: Props) {
   };
 
   return (
-    <div className="rounded-xl border border-white/20 bg-white/10 p-2">
+    <div className="rounded-xl border border-current/20 bg-black/5 p-2 dark:bg-white/10">
       {isImage ? (
         <Image
           src={file.downloadUrl}
@@ -94,7 +94,7 @@ export default function FilePreview({ file }: Props) {
           {downloading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
         </Button>
       </div>
-      {error ? <p className="mt-1 text-[11px] text-red-300">{error}</p> : null}
+      {error ? <p className="mt-1 text-[11px] text-red-600 dark:text-red-300">{error}</p> : null}
     </div>
   );
 }

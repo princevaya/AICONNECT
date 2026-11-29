@@ -412,7 +412,7 @@ export default function MeetingPage() {
         <Button
           onClick={() => setIsHostPanelCollapsed(false)}
           size="sm"
-          className={`fixed bottom-24 right-3 z-50 rounded-full shadow-lg sm:bottom-auto sm:right-6 sm:top-6 ${
+          className={`fixed top-3 right-3 z-[10010] rounded-full shadow-lg sm:right-6 sm:top-6 ${
             pendingUsers.length > 0
               ? "bg-amber-500 text-slate-950 hover:bg-amber-400 animate-pulse font-semibold"
               : ""
@@ -428,12 +428,12 @@ export default function MeetingPage() {
             type="button"
             aria-label="Close host panel backdrop"
             onClick={() => setIsHostPanelCollapsed(true)}
-            className="fixed inset-0 z-40 bg-black/35 sm:hidden"
+            className="fixed inset-0 z-[10014] bg-black/35 sm:hidden"
           />
-          <div className="fixed bottom-3 left-2 right-2 z-50 max-h-[86vh] overflow-hidden rounded-xl border border-border bg-card/95 p-3 text-card-foreground shadow-xl backdrop-blur-sm sm:bottom-auto sm:top-6 sm:right-6 sm:left-auto sm:p-4 sm:w-[25rem] sm:max-w-[calc(100vw-2rem)]">
-          <div className="flex items-center justify-between gap-2 min-w-0">
-            <h3 className="font-semibold text-lg">Host Panel</h3>
-            <div className="flex items-center gap-2">
+          <div className="fixed inset-x-2 top-14 z-[10015] max-h-[78dvh] overflow-hidden rounded-xl border border-border bg-card/95 p-3 text-card-foreground shadow-xl backdrop-blur-sm sm:inset-x-auto sm:top-6 sm:right-6 sm:max-h-[86vh] sm:p-4 sm:w-[25rem] sm:max-w-[calc(100vw-2rem)]">
+          <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
+            <h3 className="font-semibold text-base sm:text-lg">Host Panel</h3>
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
               <span className="text-xs text-muted-foreground">
                 {isLoadingPending ? "Refreshing..." : `${pendingUsers.length} pending`}
               </span>

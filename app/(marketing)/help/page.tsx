@@ -1,5 +1,6 @@
 import AnimationContainer from "@/components/global/animation-container";
 import MaxWidthWrapper from "@/components/global/max-width-wrapper";
+import { HelpConciergeForm } from "@/components/marketing/interactive-actions";
 import {
   Accordion,
   AccordionContent,
@@ -15,9 +16,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import {
   ArrowRight,
   BookmarkCheck,
@@ -111,19 +109,19 @@ const HelpPage = () => {
     <div className="relative overflow-hidden bg-[radial-gradient(circle_at_top,rgba(0,0,0,0.12),transparent_60%)] pb-16">
       <MaxWidthWrapper className="relative z-10">
         <AnimationContainer>
-          <section className="mx-auto flex max-w-4xl flex-col items-center gap-4 py-16 text-center">
+          <section className="mx-auto flex max-w-4xl flex-col items-center gap-4 py-10 sm:py-16 text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/70 px-4 py-1 text-xs uppercase tracking-[0.2em] text-muted-foreground">
               <LifeBuoy className="h-4 w-4 text-primary" />
               Help Center
             </span>
-            <h1 className="text-balance font-heading text-4xl leading-[1.1] text-foreground sm:text-5xl md:text-6xl">
+            <h1 className="text-balance font-heading text-3xl leading-[1.12] text-foreground sm:text-5xl md:text-6xl">
               Humans + AI dedicated to your hiring flow
             </h1>
-            <p className="text-lg text-muted-foreground">
+            <p className="text-base sm:text-lg text-muted-foreground">
               Whether you need playbooks, troubleshooting, or creative strategy,
               our support studio is on-call across every timezone.
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-4">
+            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
               <Button className="gap-2" asChild>
                 <Link href="#contact">
                   Contact support
@@ -141,16 +139,16 @@ const HelpPage = () => {
         </AnimationContainer>
 
         <AnimationContainer delay={0.1}>
-          <section className="grid gap-6 rounded-4xl border border-border/60 bg-linear-to-br from-background/80 via-background/95 to-background/80 p-8 lg:grid-cols-[1.2fr_0.8fr]">
+          <section className="grid gap-6 rounded-2xl sm:rounded-4xl border border-border/60 bg-linear-to-br from-background/80 via-background/95 to-background/80 p-4 sm:p-8 lg:grid-cols-[1.2fr_0.8fr]">
             <Card className="border-none bg-transparent shadow-none">
-              <CardHeader>
-                <CardTitle className="text-2xl">Layers of support</CardTitle>
+              <CardHeader className="px-2 sm:px-6">
+                <CardTitle className="text-xl sm:text-2xl">Layers of support</CardTitle>
                 <CardDescription>
                   Choose the channel that matches the type of assistance you
                   need.
                 </CardDescription>
               </CardHeader>
-              <CardContent className="grid gap-4 sm:grid-cols-2">
+              <CardContent className="grid gap-4 sm:grid-cols-2 px-2 sm:px-6">
                 {SUPPORT_TIERS.map((tier) => (
                   <Card
                     key={tier.title}
@@ -163,7 +161,7 @@ const HelpPage = () => {
                         </span>
                         <tier.icon className="h-5 w-5 text-muted-foreground" />
                       </div>
-                      <CardTitle className="text-lg">{tier.title}</CardTitle>
+                      <CardTitle className="text-base sm:text-lg">{tier.title}</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <p className="text-sm text-muted-foreground">
@@ -208,9 +206,11 @@ const HelpPage = () => {
                 </div>
               </CardContent>
               <CardFooter>
-                <Button variant="ghost" className="gap-2 px-0 text-primary">
-                  Reserve a session
-                  <ArrowRight className="h-4 w-4" />
+                <Button variant="ghost" className="gap-2 px-0 text-primary" asChild>
+                  <Link href="#contact">
+                    Reserve a session
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
                 </Button>
               </CardFooter>
             </Card>
@@ -218,10 +218,10 @@ const HelpPage = () => {
         </AnimationContainer>
 
         <AnimationContainer delay={0.15}>
-          <section className="mt-16 grid gap-6 md:grid-cols-2" id="contact">
+          <section className="mt-12 sm:mt-16 grid gap-6 md:grid-cols-2 scroll-mt-20" id="contact">
             <Card className="border-border/60 bg-card/80">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-2xl">
+                <CardTitle className="flex items-center gap-2 text-xl sm:text-2xl">
                   <LifeBuoy className="h-5 w-5 text-primary" />
                   Reach our team
                 </CardTitle>
@@ -236,12 +236,12 @@ const HelpPage = () => {
                     href={channel.href}
                     className="flex items-center gap-4 rounded-2xl border border-border/60 bg-background/80 p-4 transition-colors hover:bg-accent/40"
                   >
-                    <channel.icon className="h-5 w-5 text-muted-foreground" />
-                    <div>
+                    <channel.icon className="h-5 w-5 text-muted-foreground shrink-0" />
+                    <div className="min-w-0">
                       <p className="text-sm font-medium text-foreground">
                         {channel.label}
                       </p>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-muted-foreground truncate">
                         {channel.value}
                       </p>
                     </div>
@@ -252,7 +252,7 @@ const HelpPage = () => {
 
             <Card className="border-border/60 bg-linear-to-br from-muted/40 via-background to-muted/40">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-2xl">
+                <CardTitle className="flex items-center gap-2 text-xl sm:text-2xl">
                   <UserRound className="h-5 w-5 text-primary" />
                   Concierge form
                 </CardTitle>
@@ -260,89 +260,26 @@ const HelpPage = () => {
                   Tell us what you need and we will route it to the right team.
                 </CardDescription>
               </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <Label htmlFor="name">Full name</Label>
-                    <Input
-                      id="name"
-                      placeholder="Alex Mercer"
-                      className="mt-1"
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="email">Work email</Label>
-                    <Input
-                      id="email"
-                      type="email"
-                      placeholder="alex@studio.com"
-                      className="mt-1"
-                    />
-                  </div>
-                </div>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <Label htmlFor="company">Company</Label>
-                    <Input
-                      id="company"
-                      placeholder="Studio North"
-                      className="mt-1"
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="topic">Topic</Label>
-                    <div className="relative mt-1">
-                      <select
-                        id="topic"
-                        className="h-11 w-full rounded-lg border border-input bg-background px-3 text-sm"
-                      >
-                        <option>General question</option>
-                        <option>Technical issue</option>
-                        <option>Billing</option>
-                        <option>Security</option>
-                        <option>Beta programs</option>
-                      </select>
-                    </div>
-                  </div>
-                </div>
-                <div>
-                  <Label htmlFor="details">Details</Label>
-                  <Textarea
-                    id="details"
-                    placeholder="Share relevant links, timelines, or context so we can respond faster."
-                    className="mt-1 min-h-30"
-                  />
-                </div>
-                <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-                  <input type="checkbox" id="updates" className="h-4 w-4" />
-                  <Label htmlFor="updates" className="cursor-pointer">
-                    Keep me posted about launches and webinars
-                  </Label>
-                </div>
+              <CardContent>
+                <HelpConciergeForm />
               </CardContent>
-              <CardFooter>
-                <Button className="w-full gap-2">
-                  Submit request
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              </CardFooter>
             </Card>
           </section>
         </AnimationContainer>
 
         <AnimationContainer delay={0.2}>
-          <section className="mt-16 rounded-4xl border border-border/60 bg-card/70 p-8">
-            <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+          <section id="faq" className="mt-12 sm:mt-16 rounded-2xl sm:rounded-4xl border border-border/60 bg-card/70 p-5 sm:p-8 scroll-mt-20">
+            <div className="grid gap-4 sm:gap-6 lg:grid-cols-[1.2fr_0.8fr]">
               <div>
-                <h2 className="text-3xl font-heading">
+                <h2 className="text-2xl sm:text-3xl font-heading">
                   Frequently asked questions
                 </h2>
-                <p className="mt-2 text-muted-foreground">
+                <p className="mt-2 text-sm sm:text-base text-muted-foreground">
                   Still curious? Start here before reaching out.
                 </p>
               </div>
-              <div className="flex items-center justify-end gap-4 text-sm text-muted-foreground">
-                <Share2 className="h-4 w-4" />
+              <div className="flex items-center justify-start lg:justify-end gap-2 text-xs sm:text-sm text-muted-foreground">
+                <Share2 className="h-4 w-4 shrink-0" />
                 Last updated{" "}
                 {new Date().toLocaleDateString(undefined, {
                   month: "short",

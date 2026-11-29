@@ -51,16 +51,16 @@ export default function JoinGroupPage() {
 
   if (success) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-background to-muted">
-        <div className="w-full max-w-md rounded-xl border border-border bg-card p-8 shadow-xl">
+      <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-background to-muted px-4 py-8">
+        <div className="w-full max-w-md rounded-xl border border-border bg-card p-6 sm:p-8 shadow-xl">
           <div className="text-center">
-            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
-              <svg className="h-8 w-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 dark:bg-emerald-500/20">
+              <svg className="h-8 w-8 text-green-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <h1 className="mb-2 text-2xl font-bold">Successfully Joined!</h1>
-            <p className="text-muted-foreground">Redirecting you to the group chat...</p>
+            <h1 className="mb-2 text-xl sm:text-2xl font-bold">Successfully Joined!</h1>
+            <p className="text-sm sm:text-base text-muted-foreground">Redirecting you to the group chat...</p>
           </div>
         </div>
       </div>
@@ -68,11 +68,11 @@ export default function JoinGroupPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-background to-muted">
-      <div className="w-full max-w-md rounded-xl border border-border bg-card p-8 shadow-xl">
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-background to-muted px-4 py-8">
+      <div className="w-full max-w-md rounded-xl border border-border bg-card p-5 sm:p-8 shadow-xl">
         <div className="mb-6 text-center">
-          <h1 className="mb-2 text-3xl font-bold">Join Group Chat</h1>
-          <p className="text-muted-foreground">Enter your invite code to join the group</p>
+          <h1 className="mb-2 text-2xl sm:text-3xl font-bold">Join Group Chat</h1>
+          <p className="text-sm sm:text-base text-muted-foreground">Enter your invite code to join the group</p>
         </div>
 
         <form onSubmit={handleJoin} className="space-y-4">
@@ -90,7 +90,7 @@ export default function JoinGroupPage() {
           </div>
 
           {error && (
-            <div className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-600">
+            <div className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-600 dark:border-red-500/30 dark:bg-red-950/50 dark:text-red-300">
               {error}
             </div>
           )}
@@ -101,7 +101,7 @@ export default function JoinGroupPage() {
         </form>
 
         <p className="mt-4 text-center text-xs text-muted-foreground">
-          Don't have an invite code? Ask a group member to generate one for you.
+          Don&apos;t have an invite code? Ask a group member to generate one for you.
         </p>
       </div>
     </div>

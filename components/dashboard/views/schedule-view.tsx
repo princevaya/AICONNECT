@@ -113,33 +113,17 @@ function getUtcDate(year: number, month: number, day: number, hour: number, minu
   return utcEstimate;
 }
 
-function getDefaultScheduleSlot() {
-  const target = new Date(Date.now() + 30 * 60 * 1000);
-  const roundedMin = Math.ceil(target.getMinutes() / 15) * 15;
-  target.setMinutes(roundedMin, 0, 0);
-  const h24 = target.getHours();
-  const period = h24 >= 12 ? "PM" : "AM";
-  const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
-  return {
-    date: target,
-    hour: String(h12).padStart(2, "0"),
-    minute: String(target.getMinutes()).padStart(2, "0"),
-    period,
-  };
-}
-
 /* ================= COMPONENT ================= */
 export default function ScheduleView() {
-  const initialSlot = useMemo(() => getDefaultScheduleSlot(), []);
   const [meetings, setMeetings] = useState<ScheduledMeeting[]>([]);
-  const [selectedDate, setSelectedDate] = useState(initialSlot.date);
+  const [selectedDate, setSelectedDate] = useState(new Date());
   
   // Time and field inputs
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [selectedHour, setSelectedHour] = useState(initialSlot.hour);
-  const [selectedMinute, setSelectedMinute] = useState(initialSlot.minute);
-  const [selectedPeriod, setSelectedPeriod] = useState(initialSlot.period);
+  const [selectedHour, setSelectedHour] = useState("10");
+  const [selectedMinute, setSelectedMinute] = useState("00");
+  const [selectedPeriod, setSelectedPeriod] = useState("AM");
   const [duration, setDuration] = useState("30 Minutes");
   const [customDuration, setCustomDuration] = useState("45");
   
@@ -166,8 +150,6 @@ export default function ScheduleView() {
   const [scheduleListTab, setScheduleListTab] = useState<"day" | "all">("day");
 
   const [lastScheduled, setLastScheduled] = useState<ScheduledMeeting | null>(null);
-  const [lastInviteSummary, setLastInviteSummary] = useState<{ sent: number; skipped: number; failed: number } | null>(null);
-  const [cancellingCode, setCancellingCode] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [globalError, setGlobalError] = useState<string | null>(null);
@@ -245,24 +227,7 @@ export default function ScheduleView() {
   const handleScheduleMeeting = async () => {
     setFormError(null);
 
-    const trimmedTitle = title.trim();
-    if (!trimmedTitle) return setFormError("Please enter a meeting title");
-    if (trimmedTitle.length < 3) {
-      return setFormError("Meeting title must be at least 3 characters long");
-    }
-
-    // Automatically include an email typed in the invite field if the user forgot to click Add.
-    const finalAttendees = [...attendeeList];
-    const pendingEmail = attendeeInput.trim().toLowerCase();
-    if (pendingEmail) {
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(pendingEmail)) {
-        return setFormError("Please enter a valid attendee email address");
-      }
-      if (!finalAttendees.includes(pendingEmail)) {
-        finalAttendees.push(pendingEmail);
-      }
-    }
+    if (!title.trim()) return setFormError("Please enter a meeting title");
 
     let h = parseInt(selectedHour);
     const m = parseInt(selectedMinute);
@@ -297,12 +262,12 @@ export default function ScheduleView() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          title: trimmedTitle,
+          title: title.trim(),
           description: description.trim() || null,
           scheduledFor: utcDate.toISOString(),
           timezone,
           duration: finalDuration,
-          attendees: finalAttendees,
+          attendees: attendeeList,
           allowJoinBeforeHost,
           waitingRoom,
           muteOnJoin,
@@ -318,13 +283,10 @@ export default function ScheduleView() {
       const meeting = normalizeMeeting(payload.meeting);
       setMeetings((prev) => upsertMeeting(prev, meeting));
       setLastScheduled(meeting);
-      setLastInviteSummary(payload.invites ?? null);
 
-      const nextSlot = getDefaultScheduleSlot();
       // Reset fields
       setTitle("");
       setDescription("");
-      setAttendeeInput("");
       setAttendeeList([]);
       setAllowJoinBeforeHost(false);
       setWaitingRoom(true);
@@ -333,35 +295,13 @@ export default function ScheduleView() {
       setAllowScreenSharing(true);
       setHasPassword(false);
       setMeetingPassword("");
-      setSelectedDate(nextSlot.date);
-      setSelectedHour(nextSlot.hour);
-      setSelectedMinute(nextSlot.minute);
-      setSelectedPeriod(nextSlot.period);
+      setSelectedHour("10");
+      setSelectedMinute("00");
+      setSelectedPeriod("AM");
     } catch (err: unknown) {
       setFormError(err instanceof Error ? err.message : "Failed to schedule");
     } finally {
       setIsSubmitting(false);
-    }
-  };
-
-  const handleCancelMeeting = async (code: string) => {
-    setCancellingCode(code);
-    setGlobalError(null);
-    try {
-      const res = await fetch(`/api/meetings/${encodeURIComponent(code)}`, {
-        method: "DELETE",
-      });
-      const payload = await res.json();
-      if (!payload.success) throw new Error(payload.error || "Failed to cancel meeting");
-      if (payload.meeting) {
-        setMeetings((prev) => upsertMeeting(prev, normalizeMeeting(payload.meeting)));
-      } else {
-        await fetchMeetings();
-      }
-    } catch (err: unknown) {
-      setGlobalError(err instanceof Error ? err.message : "Failed to cancel meeting");
-    } finally {
-      setCancellingCode(null);
     }
   };
 
@@ -394,10 +334,8 @@ export default function ScheduleView() {
 
   /* ---------- CANCEL / RESET ---------- */
   const handleCancel = () => {
-    const nextSlot = getDefaultScheduleSlot();
     setTitle("");
     setDescription("");
-    setAttendeeInput("");
     setAttendeeList([]);
     setAllowJoinBeforeHost(false);
     setWaitingRoom(true);
@@ -406,10 +344,9 @@ export default function ScheduleView() {
     setAllowScreenSharing(true);
     setHasPassword(false);
     setMeetingPassword("");
-    setSelectedDate(nextSlot.date);
-    setSelectedHour(nextSlot.hour);
-    setSelectedMinute(nextSlot.minute);
-    setSelectedPeriod(nextSlot.period);
+    setSelectedHour("10");
+    setSelectedMinute("00");
+    setSelectedPeriod("AM");
     setFormError(null);
   };
 
@@ -448,28 +385,28 @@ export default function ScheduleView() {
       : meetingsForDate;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 pb-12">
+    <div className="w-full max-w-[1680px] mx-auto space-y-6 px-4 sm:px-6 lg:px-10 xl:px-12 py-4 sm:py-6 pb-12">
       {/* Header */}
-      <header className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-center sm:justify-between">
+      <header className="flex flex-col gap-4 border-b border-border/60 pb-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-600/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 shadow-xs">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-600/10 text-blue-500 border border-blue-500/20">
             <CalendarDays className="h-5 w-5" />
           </div>
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
               Schedule Meeting
             </h1>
-            <p className="mt-0.5 text-xs sm:text-sm text-muted-foreground">
-              Plan meetings, configure waiting rooms, and automatically invite participants.
+            <p className="mt-0.5 text-sm text-muted-foreground">
+              Plan secure meetings, send calendar invites, and manage waiting room approvals.
             </p>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-3 py-1.5 font-medium text-foreground">
-            <CalendarCheck className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-muted/50 px-3 py-1.5 font-medium text-foreground/90">
+            <CalendarCheck className="h-3.5 w-3.5 text-blue-500" />
             {meetings.length} scheduled
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-3 py-1.5 font-medium text-foreground">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-muted/50 px-3 py-1.5 font-medium text-foreground/90">
             <Users className="h-3.5 w-3.5 text-emerald-500" />
             {totalAttendees} attendees
           </span>
@@ -478,7 +415,7 @@ export default function ScheduleView() {
             size="sm"
             onClick={fetchMeetings}
             disabled={isLoading}
-            className="h-8 rounded-full border-border px-3 text-xs hover:bg-muted"
+            className="h-8 rounded-full border-border/70 px-3 text-xs hover:bg-muted"
           >
             <RefreshCw className={`mr-1.5 h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} />
             Refresh
@@ -493,22 +430,26 @@ export default function ScheduleView() {
         </div>
       )}
 
-      <section className="grid items-start gap-6 lg:grid-cols-[360px_minmax(0,1fr)]">
+      <section className="grid items-start gap-6 xl:gap-8 lg:grid-cols-[350px_minmax(0,1fr)] xl:grid-cols-[400px_minmax(0,1fr)] 2xl:grid-cols-[440px_minmax(0,1fr)]">
         {/* Left Side: Compact Calendar & Schedule Feed */}
-        <Card className="border-border bg-card rounded-2xl shadow-sm overflow-hidden">
-          <CardHeader className="pb-3 border-b border-border/60">
-            <CardTitle className="text-base font-bold text-foreground">Select Date</CardTitle>
-            <CardDescription className="text-xs text-muted-foreground">
+        <Card className="border-border/80 bg-card/90 shadow-sm min-w-0">
+          <CardHeader className="pb-3">
+            <CardTitle className="text-base font-semibold">Select Date</CardTitle>
+            <CardDescription className="text-xs">
               Pick a date to schedule or inspect meetings
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4 pt-4">
-            <div className="flex justify-center">
+          <CardContent className="space-y-4">
+            <div className="flex justify-center overflow-x-auto">
               <Calendar
                 mode="single"
                 selected={selectedDate}
                 onSelect={(d) => d && setSelectedDate(d)}
-                className="rounded-xl border border-border bg-background/60 p-2 shadow-xs"
+                className="w-full rounded-xl border border-border/70 bg-background/60 p-2 sm:p-3 sm:[--cell-size:--spacing(9)] xl:[--cell-size:--spacing(10)]"
+                classNames={{
+                  root: "w-full",
+                  months: "flex gap-4 flex-col relative w-full",
+                }}
               />
             </div>
 
@@ -600,31 +541,16 @@ export default function ScheduleView() {
                             {cardCopyState[m.code] === "copied" ? "Copied!" : "Copy link"}
                           </Button>
                           {m.status !== "Completed" && m.status !== "Cancelled" && (
-                            <>
-                              <Button
-                                size="sm"
-                                onClick={() => {
-                                  window.location.href = `/meeting/join?room=${m.code}&host=true`;
-                                }}
-                                className="h-7 bg-blue-600 px-2.5 text-[11px] text-white hover:bg-blue-700"
-                              >
-                                <Video className="mr-1 h-3 w-3" />
-                                Join Host
-                              </Button>
-                              <Button
-                                size="sm"
-                                variant="ghost"
-                                disabled={cancellingCode === m.code}
-                                onClick={() => void handleCancelMeeting(m.code)}
-                                className="h-7 px-2 text-[11px] text-rose-500 hover:bg-rose-500/10 hover:text-rose-500"
-                              >
-                                {cancellingCode === m.code ? (
-                                  <Loader2 className="h-3 w-3 animate-spin" />
-                                ) : (
-                                  "Cancel"
-                                )}
-                              </Button>
-                            </>
+                            <Button
+                              size="sm"
+                              onClick={() => {
+                                window.location.href = `/meeting/join?room=${m.code}&host=true`;
+                              }}
+                              className="h-7 bg-blue-600 px-2.5 text-[11px] text-white hover:bg-blue-700"
+                            >
+                              <Video className="mr-1 h-3 w-3" />
+                              Join Host
+                            </Button>
                           )}
                         </div>
                       </div>
@@ -637,10 +563,10 @@ export default function ScheduleView() {
         </Card>
 
         {/* Right Side: Clean Scheduler Form */}
-        <Card className="border-border bg-card rounded-2xl shadow-sm overflow-hidden">
+        <Card className="border-border/80 bg-card/90 shadow-sm">
           <CardHeader className="border-b border-border/60 bg-muted/20 pb-4">
-            <CardTitle className="text-lg font-bold text-foreground">New Meeting Schedule</CardTitle>
-            <CardDescription className="text-xs sm:text-sm text-muted-foreground">
+            <CardTitle className="text-lg font-semibold">New Meeting Schedule</CardTitle>
+            <CardDescription className="text-xs sm:text-sm">
               Configure duration, timezone, invitations, and host moderation controls.
             </CardDescription>
           </CardHeader>
@@ -655,7 +581,7 @@ export default function ScheduleView() {
                   placeholder="e.g. Weekly Product Sync"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="h-10 rounded-xl border-border bg-background/80 focus-visible:ring-blue-600"
+                  className="h-10 rounded-lg border-border/80 bg-background/70"
                 />
               </div>
               <div className="space-y-1.5">
@@ -666,7 +592,7 @@ export default function ScheduleView() {
                   placeholder="e.g. Review deliverables and checklist"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="h-10 rounded-xl border-border bg-background/80 focus-visible:ring-blue-600"
+                  className="h-10 rounded-lg border-border/80 bg-background/70"
                 />
               </div>
             </div>
@@ -692,7 +618,7 @@ export default function ScheduleView() {
                 <label className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                   Start Time <span className="text-destructive">*</span>
                 </label>
-                <div className="grid grid-cols-[1fr_auto_1fr_84px] items-center gap-1.5">
+                <div className="grid grid-cols-[1fr_auto_1fr_76px] sm:grid-cols-[1fr_auto_1fr_84px] items-center gap-1 sm:gap-1.5">
                   <div className="relative">
                     <select
                       aria-label="Hour"
@@ -840,7 +766,7 @@ export default function ScheduleView() {
               <label className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 Invite Participants
               </label>
-              <div className="flex gap-2">
+              <div className="flex flex-col sm:flex-row gap-2">
                 <Input
                   placeholder="Enter email address and press Enter"
                   value={attendeeInput}
@@ -848,7 +774,7 @@ export default function ScheduleView() {
                   onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), handleAddAttendee())}
                   className="h-10 rounded-lg border-border/80 bg-background/70"
                 />
-                <Button variant="outline" type="button" onClick={handleAddAttendee} className="h-10 shrink-0 rounded-lg px-4">
+                <Button variant="outline" type="button" onClick={handleAddAttendee} className="h-10 w-full sm:w-auto shrink-0 rounded-lg px-4">
                   Add
                 </Button>
               </div>
@@ -982,7 +908,7 @@ export default function ScheduleView() {
                 variant="outline"
                 onClick={handleCancel}
                 disabled={isSubmitting}
-                className="h-11 rounded-xl px-4 border-border hover:bg-muted"
+                className="h-10 rounded-lg px-4"
               >
                 Reset
               </Button>
@@ -990,7 +916,7 @@ export default function ScheduleView() {
                 type="button"
                 onClick={handleScheduleMeeting}
                 disabled={isSubmitting}
-                className="h-11 rounded-xl bg-blue-600 px-6 font-semibold text-white hover:bg-blue-700 shadow-md shadow-blue-500/20 active:scale-[0.99] transition-transform"
+                className="h-10 rounded-lg bg-blue-600 px-6 font-semibold text-white hover:bg-blue-700"
               >
                 {isSubmitting ? (
                   <>
@@ -1018,14 +944,7 @@ export default function ScheduleView() {
                   </p>
                   {lastScheduled.notes && <p className="italic">&quot;{lastScheduled.notes}&quot;</p>}
                   {lastScheduled.attendees.length > 0 && (
-                    <p>
-                      {lastInviteSummary && lastInviteSummary.sent > 0
-                        ? `Invites emailed (${lastInviteSummary.sent}): `
-                        : lastInviteSummary && lastInviteSummary.skipped > 0
-                          ? "Attendees added (email provider not configured yet — share link manually): "
-                          : "Attendees: "}
-                      {lastScheduled.attendees.join(", ")}
-                    </p>
+                    <p>Invites sent to: {lastScheduled.attendees.join(", ")}</p>
                   )}
                   <p className="mt-2 select-all break-all border-t border-border/50 pt-2 font-mono text-[10px]">
                     {resolveLink(lastScheduled.link)}

@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Circle, PhoneOff, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ChevronDown, ChevronUp, Circle, PhoneOff, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import MeetingRoom from "@/components/meeting/meeting-room";
 
@@ -33,6 +33,7 @@ export default function CallRoomClient({
   const isVideoCall = call.type === "video";
   const isLive = call.status === "active" || call.status === "ringing";
   const endedRef = useRef(false);
+  const [showCallDetails, setShowCallDetails] = useState(false);
 
   const statusLabel =
     call.status === "active"
@@ -71,10 +72,10 @@ export default function CallRoomClient({
 
   return (
     <div className="flex min-h-dvh flex-col bg-[#ECE5DD] dark:bg-[#0B141A] text-foreground">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 bg-[#075E54] dark:bg-[#1F2C33] px-4 py-3 pt-[calc(0.85rem+env(safe-area-inset-top))] backdrop-blur">
-        <div className="min-w-0">
+      <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 border-b border-border/60 bg-[#075E54] dark:bg-[#1F2C33] px-3 py-2.5 sm:px-4 sm:py-3 pt-[calc(0.75rem+env(safe-area-inset-top))] backdrop-blur">
+        <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <span className={`h-2.5 w-2.5 rounded-full ${statusTone} ${isLive ? "animate-pulse" : ""}`} />
+            <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${statusTone} ${isLive ? "animate-pulse" : ""}`} />
             <p className="truncate text-sm font-semibold text-white">
               {isVideoCall ? "Video call" : "Audio call"} · {statusLabel}
             </p>
@@ -83,29 +84,41 @@ export default function CallRoomClient({
             {call.room.name} · {call.livekitRoomName}
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <Button
             size="sm"
             variant="ghost"
-            className="gap-2 text-white hover:bg-white/10 hover:text-white"
+            className="md:hidden gap-1 px-2 text-xs text-white hover:bg-white/10 hover:text-white"
+            onClick={() => setShowCallDetails((prev) => !prev)}
+            aria-expanded={showCallDetails}
+          >
+            Info
+            {showCallDetails ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+          </Button>
+          <Button
+            size="sm"
+            variant="ghost"
+            className="gap-1.5 px-2 sm:px-3 text-white hover:bg-white/10 hover:text-white"
             onClick={() => router.push(`/dashboard/external-chat?room=${encodeURIComponent(call.room.code)}`)}
           >
             <ArrowLeft className="h-4 w-4" />
-            Back to chat
+            <span className="hidden sm:inline">Back to chat</span>
+            <span className="sm:hidden">Back</span>
           </Button>
           <Button
             size="sm"
             variant="outline"
-            className="gap-2 border-white/15 bg-white/5 text-white hover:bg-white/10 hover:text-white"
+            className="gap-1.5 px-2.5 sm:px-3 border-white/15 bg-white/5 text-white hover:bg-white/10 hover:text-white"
             onClick={() => void leaveCall()}
           >
             <PhoneOff className="h-4 w-4" />
-            End Call
+            <span className="hidden xs:inline sm:inline">End Call</span>
+            <span className="xs:hidden sm:hidden">End</span>
           </Button>
         </div>
       </div>
 
-      <div className="grid gap-3 border-b border-border/60 px-4 py-3 text-xs text-foreground/80 dark:text-white/70 md:grid-cols-3 bg-card/40 dark:bg-transparent">
+      <div className={`${showCallDetails ? "grid" : "hidden"} gap-2 sm:gap-3 border-b border-border/60 px-3 py-2.5 sm:px-4 sm:py-3 text-xs text-foreground/80 dark:text-white/70 md:grid md:grid-cols-3 bg-card/40 dark:bg-transparent`}>
         <div className="rounded-2xl border border-border/60 bg-background/60 dark:bg-white/5 p-3">
           <p className="text-[11px] uppercase tracking-wide text-muted-foreground">Room</p>
           <p className="mt-1 truncate font-medium">{call.room.code}</p>

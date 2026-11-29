@@ -681,14 +681,14 @@ export default function VSCodeEditor({
 
               <button
                 onClick={runCode}
-                className="bg-[#007acc] text-white px-4 py-1 text-sm rounded hover:bg-[#005fa3]"
+                className="bg-[#007acc] text-white px-2.5 sm:px-4 py-1 text-xs sm:text-sm rounded hover:bg-[#005fa3]"
               >
                 ▶ Run
               </button>
 
               <button
                 onClick={previewWeb}
-                className="bg-[#17a2b8] text-white px-4 py-1 text-sm rounded hover:bg-[#138496]"
+                className="bg-[#17a2b8] text-white px-2.5 sm:px-4 py-1 text-xs sm:text-sm rounded hover:bg-[#138496]"
               >
                 🌐 Preview
               </button>
@@ -709,7 +709,7 @@ export default function VSCodeEditor({
 
           {/* editor */}
 
-          <div className="flex-1 relative">
+          <div className="flex-1 min-h-[12rem] relative">
 
             <Editor
               theme={
@@ -746,7 +746,7 @@ export default function VSCodeEditor({
           {/* terminal */}
 
           <div
-            className={`h-48 flex flex-col border-t ${terminal}`}
+            className={`h-36 sm:h-48 flex flex-col border-t ${terminal}`}
             style={{borderColor: explorerBorder}}
           >
 
@@ -784,8 +784,8 @@ export default function VSCodeEditor({
 
       {/* Preview Modal - Browser */}
       {showPreview && (
-        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-          <div className={`w-full max-w-4xl h-5/6 rounded-lg overflow-hidden flex flex-col shadow-2xl ${
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-2 sm:p-4">
+          <div className={`w-full max-w-4xl h-[88dvh] sm:h-5/6 rounded-lg overflow-hidden flex flex-col shadow-2xl ${
             darkMode
               ? "bg-[#1e1e1e]"
               : "bg-white"

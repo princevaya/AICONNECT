@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 /* 🔹 Interview Questions */
@@ -10,25 +11,44 @@ const QUESTIONS = [
   "Why should we hire you?",
 ];
 
+type SpeechRecognitionEventLike = {
+  results: ArrayLike<ArrayLike<{ transcript: string }>>;
+};
+
+type SpeechRecognitionLike = {
+  lang: string;
+  onstart: (() => void) | null;
+  onresult: ((event: SpeechRecognitionEventLike) => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+};
+
+type WindowWithSpeech = Window & {
+  SpeechRecognition?: new () => SpeechRecognitionLike;
+  webkitSpeechRecognition?: new () => SpeechRecognitionLike;
+};
+
 export default function LiveInterviewPage() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
-  const [stream, setStream] = useState<MediaStream | null>(null);
   const [questionIndex, setQuestionIndex] = useState(0);
-
-  const [aiText, setAiText] = useState("");
   const [userText, setUserText] = useState("");
   const [listening, setListening] = useState(false);
+  const [speechError, setSpeechError] = useState("");
+
+  const aiText =
+    questionIndex < QUESTIONS.length
+      ? QUESTIONS[questionIndex]
+      : "Thank you. Your interview is completed.";
 
   /* ================= CAMERA SETUP ================= */
   useEffect(() => {
-    let localStream: MediaStream;
+    let localStream: MediaStream | undefined;
 
     navigator.mediaDevices
       .getUserMedia({ video: true, audio: true })
       .then((mediaStream) => {
         localStream = mediaStream;
-        setStream(mediaStream);
 
         if (videoRef.current) {
           videoRef.current.srcObject = mediaStream;
@@ -42,35 +62,25 @@ export default function LiveInterviewPage() {
     };
   }, []);
 
-  /* ================= AI SPEAK ================= */
-  const speakAI = (text: string) => {
-    setAiText(text);
-
-    const utterance = new SpeechSynthesisUtterance(text);
+  /* ================= ASK QUESTION ================= */
+  useEffect(() => {
+    const utterance = new SpeechSynthesisUtterance(aiText);
     utterance.lang = "en-US";
     utterance.rate = 1;
 
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(utterance);
-  };
-
-  /* ================= ASK QUESTION ================= */
-  useEffect(() => {
-    if (questionIndex < QUESTIONS.length) {
-      speakAI(QUESTIONS[questionIndex]);
-    } else {
-      speakAI("Thank you. Your interview is completed.");
-    }
-  }, [questionIndex]);
+  }, [aiText]);
 
   /* ================= USER SPEAK ================= */
   const startListening = () => {
+    setSpeechError("");
+    const speechWindow = window as WindowWithSpeech;
     const SpeechRecognition =
-      (window as any).SpeechRecognition ||
-      (window as any).webkitSpeechRecognition;
+      speechWindow.SpeechRecognition || speechWindow.webkitSpeechRecognition;
 
     if (!SpeechRecognition) {
-      alert("Speech Recognition not supported in this browser");
+      setSpeechError("Speech Recognition is not supported in this browser.");
       return;
     }
 
@@ -79,7 +89,7 @@ export default function LiveInterviewPage() {
 
     recognition.onstart = () => setListening(true);
 
-    recognition.onresult = (event: any) => {
+    recognition.onresult = (event: SpeechRecognitionEventLike) => {
       setUserText(event.results[0][0].transcript);
 
       setTimeout(() => {
@@ -94,45 +104,51 @@ export default function LiveInterviewPage() {
 
   /* ================= UI ================= */
   return (
-    <div className="h-screen flex gap-6 p-6 bg-gray-100">
+    <div className="min-h-[calc(100dvh-5rem)] w-full max-w-[1680px] mx-auto flex flex-col lg:flex-row gap-4 sm:gap-6 px-3 sm:px-6 lg:px-10 py-4 sm:py-6 bg-background text-foreground">
       {/* 👤 USER VIDEO */}
-      <div className="flex-1 bg-black rounded-xl p-4 text-white">
-        <h2 className="mb-2 text-lg font-semibold">You</h2>
+      <div className="flex-1 min-w-0 rounded-xl border border-border bg-slate-950 p-3 sm:p-4 text-white">
+        <h2 className="mb-2 text-base sm:text-lg font-semibold">You</h2>
 
         <video
           ref={videoRef}
           autoPlay
           muted
           playsInline
-          className="w-full h-[80%] object-cover rounded-lg"
+          className="aspect-video lg:aspect-auto lg:h-[calc(100%-2.5rem)] w-full object-cover rounded-lg"
         />
       </div>
 
       {/* 🤖 AI INTERVIEWER */}
-      <div className="flex-1 bg-white rounded-xl p-6 text-center">
-        <h2 className="text-lg font-semibold mb-4">AI Interviewer</h2>
+      <div className="flex-1 min-w-0 rounded-xl border border-border bg-card p-4 sm:p-6 text-center text-card-foreground">
+        <h2 className="text-base sm:text-lg font-semibold mb-4">AI Interviewer</h2>
 
-        <img
-          src="/ai/ai-avatar.jpg"
+        <Image
+          src="/ai/ai-interviewer.webp"
           alt="AI Avatar"
-          className="w-56 h-56 mx-auto rounded-full object-cover"
+          width={224}
+          height={224}
+          className="w-36 h-36 sm:w-56 sm:h-56 mx-auto rounded-full object-cover border border-border"
         />
 
-        <p className="mt-6 text-gray-800">
+        <p className="mt-4 sm:mt-6 text-foreground">
           <strong>AI:</strong> {aiText}
         </p>
 
         {questionIndex < QUESTIONS.length && (
           <button
             onClick={startListening}
-            className="mt-6 px-6 py-2 bg-green-600 text-white rounded-lg"
+            className="mt-4 sm:mt-6 px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg"
           >
             {listening ? "Listening..." : "Answer"}
           </button>
         )}
 
+        {speechError && (
+          <p className="mt-3 text-sm text-destructive">{speechError}</p>
+        )}
+
         {userText && (
-          <p className="mt-4 text-gray-800">
+          <p className="mt-4 text-foreground">
             <strong>You:</strong> {userText}
           </p>
         )}

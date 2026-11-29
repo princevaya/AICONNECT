@@ -72,12 +72,12 @@ const initialFormState: FormState = {
 
 function statusChip(success: boolean, successLabel: string, failureLabel: string) {
   return success ? (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+    <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-200">
       <CheckCircle2 className="h-3.5 w-3.5" />
       {successLabel}
     </span>
   ) : (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-1 text-xs font-semibold text-rose-600 dark:text-rose-400">
+    <span className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-1 text-xs font-medium text-rose-700 dark:text-rose-200">
       <XCircle className="h-3.5 w-3.5" />
       {failureLabel}
     </span>
@@ -437,37 +437,31 @@ export default function InterviewWorkflow() {
   }
 
   return (
-    <div className="space-y-6 text-foreground max-w-6xl mx-auto pb-12">
-      {/* Top Banner */}
-      <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-600/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
-              <Sparkles className="h-3.5 w-3.5" />
-              AI Interview Studio
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-              Resume-Aware AI Interviews &amp; Instant Scoring
-            </h1>
-            <p className="max-w-3xl text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              Step through candidate verification, automated resume parsing, Gemini-driven dynamic questioning, and real-time speech evaluation.
+    <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 py-4 sm:py-6 pb-10 space-y-4 sm:space-y-6 text-foreground">
+      <div className="rounded-2xl sm:rounded-3xl border border-border bg-gradient-to-br from-card via-card to-muted/50 p-4 sm:p-6 lg:p-8 text-card-foreground shadow-lg">
+        <div className="flex flex-col gap-4 sm:gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="space-y-2 sm:space-y-3">
+            <p className="text-xs sm:text-sm uppercase tracking-[0.25em] sm:tracking-[0.35em] text-cyan-700 dark:text-cyan-300">AIConnect Interview Studio</p>
+            <h1 className="text-2xl font-semibold sm:text-3xl md:text-4xl">Resume-aware AI HR interviews with voice, video, and scoring</h1>
+            <p className="max-w-3xl text-sm leading-6 sm:leading-7 text-muted-foreground">
+              Move through a guided interview setup, let Gemini generate role-specific HR questions from the candidate&apos;s resume,
+              and finish with a downloadable performance report.
             </p>
           </div>
-          <div className="rounded-xl border border-border bg-muted/30 px-4 py-3 text-sm shrink-0">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Current Stage</p>
-            <p className="mt-1 text-base font-bold text-foreground">Step {currentStep} of {steps.length}: {steps[currentStep - 1]}</p>
+          <div className="rounded-2xl border border-border bg-muted/60 px-4 py-3 sm:px-5 sm:py-4 text-sm text-foreground shrink-0">
+            <p className="text-xs uppercase tracking-[0.25em] text-cyan-700 dark:text-cyan-300">Current Step</p>
+            <p className="mt-1 sm:mt-2 text-lg sm:text-xl font-semibold">{steps[currentStep - 1]}</p>
           </div>
         </div>
 
-        {/* Progress Bar & Stepper */}
-        <div className="mt-6 space-y-4">
-          <div className="h-2 overflow-hidden rounded-full bg-muted/60">
+        <div className="mt-6 sm:mt-8">
+          <div className="h-2 overflow-hidden rounded-full bg-muted">
             <div
-              className="h-full rounded-full bg-blue-600 transition-all duration-500 shadow-sm"
+              className="h-full rounded-full bg-gradient-to-r from-cyan-500 via-sky-500 to-emerald-400 transition-all duration-500"
               style={{ width: `${progress}%` }}
             />
           </div>
-          <div className="grid gap-2 grid-cols-2 sm:grid-cols-3 xl:grid-cols-6">
+          <div className="mt-3 sm:mt-4 grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-3 xl:grid-cols-6">
             {steps.map((step, index) => {
               const done = index + 1 < currentStep;
               const active = index + 1 === currentStep;
@@ -475,25 +469,18 @@ export default function InterviewWorkflow() {
                 <div
                   key={step}
                   className={cn(
-                    "rounded-xl border px-3 py-2 text-xs transition-all flex items-center gap-2",
+                    "rounded-xl sm:rounded-2xl border px-3 py-2 sm:px-4 sm:py-3 text-xs sm:text-sm transition-all",
                     active
-                      ? "border-blue-600 bg-blue-600 text-white font-semibold shadow-xs"
+                      ? "border-cyan-500/40 bg-cyan-500/10 text-cyan-700 dark:border-cyan-300/30 dark:bg-cyan-300/10 dark:text-white"
                       : done
-                        ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-medium"
-                        : "border-border bg-muted/20 text-muted-foreground"
+                        ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:border-emerald-300/20 dark:bg-emerald-300/10 dark:text-emerald-100"
+                        : "border-border bg-muted/40 text-muted-foreground"
                   )}
                 >
-                  {done ? (
-                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
-                  ) : (
-                    <span className={cn(
-                      "h-4 w-4 shrink-0 rounded-full flex items-center justify-center text-[10px] font-bold border",
-                      active ? "border-white bg-white/20 text-white" : "border-muted-foreground/40 text-muted-foreground"
-                    )}>
-                      {index + 1}
-                    </span>
-                  )}
-                  <span className="truncate">{step}</span>
+                  <div className="flex items-center gap-2 min-w-0">
+                    {done ? <CheckCircle2 className="h-4 w-4 shrink-0" /> : <Circle className="h-4 w-4 shrink-0" />}
+                    <span className="truncate font-medium">{step}</span>
+                  </div>
                 </div>
               );
             })}
@@ -501,78 +488,62 @@ export default function InterviewWorkflow() {
         </div>
       </div>
 
-      {/* STEP 1: Candidate Details */}
       {currentStep === 1 && (
-        <Card className="border-border bg-card rounded-2xl shadow-sm overflow-hidden">
-          <CardHeader className="border-b border-border/60 bg-muted/20 pb-4">
-            <CardTitle className="text-lg font-bold text-foreground">Step 1: Candidate Details</CardTitle>
-            <CardDescription className="text-xs text-muted-foreground">
-              Capture candidate contact information and initialize the interview session.
+        <Card className="border-border bg-card text-card-foreground">
+          <CardHeader>
+            <CardTitle>Step 1: Candidate Details</CardTitle>
+            <CardDescription className="text-muted-foreground">
+              Capture the candidate profile and create the interview session in the database.
             </CardDescription>
           </CardHeader>
-          <CardContent className="grid gap-4 pt-5 md:grid-cols-2">
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Candidate Name</label>
-              <Input
-                placeholder="e.g. Alex Morgan"
-                value={form.name}
-                onChange={(event) => updateForm("name", event.target.value)}
-                className="h-10 rounded-xl border-border bg-background/80 focus-visible:ring-blue-600"
-              />
-            </div>
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Email Address</label>
-              <Input
-                placeholder="e.g. alex@example.com"
-                value={form.email}
-                onChange={(event) => updateForm("email", event.target.value)}
-                className="h-10 rounded-xl border-border bg-background/80 focus-visible:ring-blue-600"
-              />
-            </div>
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Phone Number</label>
-              <Input
-                placeholder="e.g. +1 555-0199"
-                value={form.phone}
-                onChange={(event) => updateForm("phone", event.target.value)}
-                className="h-10 rounded-xl border-border bg-background/80 focus-visible:ring-blue-600"
-              />
-            </div>
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Job Role</label>
-              <Input
-                placeholder="e.g. Senior Frontend Engineer"
-                value={form.jobRole}
-                onChange={(event) => updateForm("jobRole", event.target.value)}
-                className="h-10 rounded-xl border-border bg-background/80 focus-visible:ring-blue-600"
-              />
-            </div>
-            {formError ? <p className="md:col-span-2 text-xs font-medium text-rose-500 bg-rose-500/10 p-3 rounded-xl border border-rose-500/20">{formError}</p> : null}
-            <div className="md:col-span-2 flex justify-end border-t border-border/60 pt-4">
-              <Button onClick={submitCandidateDetails} className="h-11 rounded-xl bg-blue-600 text-white hover:bg-blue-700 font-semibold px-6 shadow-md shadow-blue-500/20">
-                Continue to Resume Upload
+          <CardContent className="grid gap-4 md:grid-cols-2">
+            <Input
+              placeholder="Candidate name"
+              value={form.name}
+              onChange={(event) => updateForm("name", event.target.value)}
+              className="border-input bg-background text-foreground"
+            />
+            <Input
+              placeholder="Email address"
+              value={form.email}
+              onChange={(event) => updateForm("email", event.target.value)}
+              className="border-input bg-background text-foreground"
+            />
+            <Input
+              placeholder="Phone number"
+              value={form.phone}
+              onChange={(event) => updateForm("phone", event.target.value)}
+              className="border-input bg-background text-foreground"
+            />
+            <Input
+              placeholder="Job role"
+              value={form.jobRole}
+              onChange={(event) => updateForm("jobRole", event.target.value)}
+              className="border-input bg-background text-foreground"
+            />
+            {formError ? <p className="md:col-span-2 text-sm text-rose-600 dark:text-rose-300">{formError}</p> : null}
+            <div className="md:col-span-2 flex justify-end">
+              <Button onClick={submitCandidateDetails} className="w-full sm:w-auto bg-cyan-500 text-slate-950 hover:bg-cyan-400 dark:bg-cyan-400 dark:hover:bg-cyan-300">
+                Save Candidate Details
               </Button>
             </div>
           </CardContent>
         </Card>
       )}
 
-      {/* STEP 2: Resume Upload */}
       {currentStep === 2 && (
-        <Card className="border-border bg-card rounded-2xl shadow-sm overflow-hidden">
-          <CardHeader className="border-b border-border/60 bg-muted/20 pb-4">
-            <CardTitle className="text-lg font-bold text-foreground">Step 2: Upload Resume</CardTitle>
-            <CardDescription className="text-xs text-muted-foreground">
-              Upload the candidate's PDF resume for automated skill and experience extraction.
+        <Card className="border-border bg-card text-card-foreground">
+          <CardHeader>
+            <CardTitle>Step 2: Upload Resume</CardTitle>
+            <CardDescription className="text-muted-foreground">
+              Upload a PDF resume. The server will parse the document and store the extracted text.
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4 pt-5">
-            <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-blue-500/30 bg-blue-500/5 p-10 text-center transition hover:bg-blue-500/10">
-              <div className="h-12 w-12 rounded-xl bg-blue-600/10 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-3">
-                <Upload className="h-6 w-6" />
-              </div>
-              <span className="text-base font-semibold text-foreground">Click to upload or drag &amp; drop PDF</span>
-              <span className="mt-1 text-xs text-muted-foreground">PDF files up to 10MB supported</span>
+          <CardContent className="space-y-4">
+            <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl sm:rounded-3xl border border-dashed border-cyan-500/35 bg-cyan-500/5 p-6 sm:p-10 text-center transition hover:bg-cyan-500/10">
+              <Upload className="mb-3 h-8 w-8 text-cyan-600 dark:text-cyan-300" />
+              <span className="text-base sm:text-lg font-medium">Choose a PDF resume</span>
+              <span className="mt-2 text-sm text-muted-foreground">Only PDF files are accepted for parsing.</span>
               <input
                 type="file"
                 accept="application/pdf"
@@ -586,66 +557,65 @@ export default function InterviewWorkflow() {
               />
             </label>
             {resumeUploading ? (
-              <div className="flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400 bg-blue-500/10 p-3 rounded-xl border border-blue-500/20">
+              <div className="flex items-center gap-2 text-sm text-cyan-700 dark:text-cyan-200">
                 <Loader2 className="h-4 w-4 animate-spin" />
-                Parsing resume structure and extracting text...
+                Uploading and parsing resume...
               </div>
             ) : null}
             {resumeFileName ? (
-              <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-3.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4" />
-                {resumeFileName} uploaded &amp; processed successfully.
+              <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-700 dark:text-emerald-100">
+                {resumeFileName} uploaded successfully.
               </div>
             ) : null}
             {resumeText ? (
-              <div className="rounded-xl border border-border bg-muted/30 p-4">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Extracted Resume Content Preview</p>
-                <p className="mt-2 text-xs leading-relaxed text-foreground font-mono max-h-36 overflow-y-auto">{resumeText.slice(0, 700)}...</p>
+              <div className="rounded-2xl border border-border bg-muted/40 p-4">
+                <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground">Extracted Resume Preview</p>
+                <p className="mt-3 text-sm leading-6 sm:leading-7 text-foreground">{resumeText.slice(0, 700)}...</p>
               </div>
             ) : null}
-            {resumeError ? <p className="text-xs font-medium text-rose-500 bg-rose-500/10 p-3 rounded-xl border border-rose-500/20">{resumeError}</p> : null}
+            {resumeError ? <p className="text-sm text-rose-600 dark:text-rose-300">{resumeError}</p> : null}
           </CardContent>
         </Card>
       )}
 
-      {/* STEP 3: Question Generation */}
       {currentStep === 3 && (
-        <Card className="border-border bg-card rounded-2xl shadow-sm overflow-hidden">
-          <CardHeader className="border-b border-border/60 bg-muted/20 pb-4">
-            <CardTitle className="text-lg font-bold text-foreground">Step 3: AI Question Generation</CardTitle>
-            <CardDescription className="text-xs text-muted-foreground">
-              Gemini analyzes the parsed resume against the targeted job role to create personalized interview questions.
+        <Card className="border-border bg-card text-card-foreground">
+          <CardHeader>
+            <CardTitle>Step 3: AI Resume Analysis + Question Generation</CardTitle>
+            <CardDescription className="text-muted-foreground">
+              Gemini will prepare a resume-based interview plan, then keep adapting the next question from the candidate&apos;s previous answer.
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4 pt-5">
-            <div className="rounded-xl border border-blue-500/20 bg-blue-500/5 p-4 flex items-start gap-3">
-              <Sparkles className="mt-0.5 h-5 w-5 text-blue-600 dark:text-blue-400 shrink-0" />
-              <div>
-                <p className="text-sm font-semibold text-foreground">Ready to generate targeted questions</p>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  Target Role: <span className="font-semibold text-foreground">{form.jobRole}</span>. The AI will evaluate experience and customize scenario queries.
-                </p>
+          <CardContent className="space-y-4">
+            <div className="rounded-2xl sm:rounded-3xl border border-cyan-500/25 bg-cyan-500/10 p-4 sm:p-6">
+              <div className="flex items-start gap-3 sm:gap-4">
+                <Sparkles className="mt-1 h-5 w-5 shrink-0 text-cyan-600 dark:text-cyan-300" />
+                <div>
+                  <p className="font-medium">Candidate profile ready for analysis</p>
+                  <p className="mt-2 text-sm leading-6 sm:leading-7 text-muted-foreground">
+                    Job role: <span className="font-medium text-foreground">{form.jobRole}</span>. Resume extracted and ready for AI-driven question generation.
+                  </p>
+                </div>
               </div>
             </div>
-
             {questions.length > 0 ? (
-              <div className="grid gap-2.5">
+              <div className="grid gap-3">
                 {questions.map((question, index) => (
-                  <div key={question} className="rounded-xl border border-border bg-muted/20 p-3.5 text-xs text-foreground flex items-start gap-2">
-                    <span className="font-bold text-blue-600 dark:text-blue-400 shrink-0">Q{index + 1}.</span>
-                    <span>{question}</span>
+                  <div key={question} className="rounded-2xl border border-border bg-muted/40 p-4 text-sm text-foreground">
+                    <span className="mr-2 font-semibold text-cyan-700 dark:text-cyan-300">Q{index + 1}.</span>
+                    {question}
                   </div>
                 ))}
               </div>
             ) : null}
-            {questionError ? <p className="text-xs font-medium text-rose-500 bg-rose-500/10 p-3 rounded-xl border border-rose-500/20">{questionError}</p> : null}
-            <div className="flex justify-end border-t border-border/60 pt-4">
+            {questionError ? <p className="text-sm text-rose-600 dark:text-rose-300">{questionError}</p> : null}
+            <div className="flex justify-end">
               <Button
                 onClick={generateQuestions}
                 disabled={questionLoading}
-                className="h-11 rounded-xl bg-blue-600 text-white hover:bg-blue-700 font-semibold px-6 shadow-md shadow-blue-500/20"
+                className="w-full sm:w-auto bg-cyan-500 text-slate-950 hover:bg-cyan-400 dark:bg-cyan-400 dark:hover:bg-cyan-300"
               >
-                {questionLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                {questionLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                 Generate Questions
               </Button>
             </div>
@@ -653,36 +623,35 @@ export default function InterviewWorkflow() {
         </Card>
       )}
 
-      {/* STEP 4: Microphone Test */}
       {currentStep === 4 && (
-        <Card className="border-border bg-card rounded-2xl shadow-sm overflow-hidden">
-          <CardHeader className="border-b border-border/60 bg-muted/20 pb-4">
-            <CardTitle className="text-lg font-bold text-foreground">Step 4: Microphone Test</CardTitle>
-            <CardDescription className="text-xs text-muted-foreground">
-              Say “Hello Hello” to verify browser speech recognition before starting the interview.
+        <Card className="border-border bg-card text-card-foreground">
+          <CardHeader>
+            <CardTitle>Step 4: Microphone Test</CardTitle>
+            <CardDescription className="text-muted-foreground">
+              Ask the candidate to say “Hello Hello” to verify speech input.
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4 pt-5">
+          <CardContent className="space-y-4">
             <div className="flex flex-wrap items-center gap-3">
-              <Button onClick={startMicrophoneTest} className="h-10 rounded-xl bg-blue-600 text-white hover:bg-blue-700 font-semibold px-4">
-                <Mic className="mr-1.5 h-4 w-4" />
+              <Button onClick={startMicrophoneTest} className="bg-cyan-500 text-slate-950 hover:bg-cyan-400 dark:bg-cyan-400 dark:hover:bg-cyan-300">
+                <Mic className="h-4 w-4" />
                 Start Mic Test
               </Button>
-              {microphoneListening ? statusChip(false, "", "Listening for voice...") : null}
-              {statusChip(microphoneReady, "Voice Detected", "Awaiting Voice Input")}
+              {microphoneListening ? statusChip(false, "", "Listening...") : null}
+              {statusChip(microphoneReady, "Voice detected", "Awaiting voice sample")}
             </div>
             <Textarea
               value={microphoneTranscript}
               onChange={(event) => setMicrophoneTranscript(event.target.value)}
-              placeholder="Detected speech transcript will appear here in real time..."
-              className="min-h-24 rounded-xl border-border bg-background/80 text-foreground"
+              placeholder="Detected speech will appear here..."
+              className="min-h-28 border-input bg-background text-foreground"
             />
-            {interviewError ? <p className="text-xs font-medium text-rose-500 bg-rose-500/10 p-3 rounded-xl border border-rose-500/20">{interviewError}</p> : null}
-            <div className="flex justify-end border-t border-border/60 pt-4">
+            {interviewError ? <p className="text-sm text-rose-600 dark:text-rose-300">{interviewError}</p> : null}
+            <div className="flex justify-end">
               <Button
                 onClick={() => void continueAfterMicrophone()}
                 disabled={!microphoneReady}
-                className="h-11 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 font-semibold px-6 shadow-md shadow-emerald-600/20"
+                className="w-full sm:w-auto bg-emerald-500 text-slate-950 hover:bg-emerald-400 dark:bg-emerald-400 dark:hover:bg-emerald-300"
               >
                 Continue to Camera Test
               </Button>
@@ -691,154 +660,149 @@ export default function InterviewWorkflow() {
         </Card>
       )}
 
-      {/* STEP 5: Camera Test */}
       {currentStep === 5 && (
-        <Card className="border-border bg-card rounded-2xl shadow-sm overflow-hidden">
-          <CardHeader className="border-b border-border/60 bg-muted/20 pb-4">
-            <CardTitle className="text-lg font-bold text-foreground">Step 5: Camera Test</CardTitle>
-            <CardDescription className="text-xs text-muted-foreground">
-              Verify your camera feed and framing prior to beginning the interview.
+        <Card className="border-border bg-card text-card-foreground">
+          <CardHeader>
+            <CardTitle>Step 5: Camera Test</CardTitle>
+            <CardDescription className="text-muted-foreground">
+              Verify webcam access and preview the candidate video before the interview begins.
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4 pt-5">
-            <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] items-start">
-              <div className="overflow-hidden rounded-2xl border border-border bg-muted/40 shadow-inner">
-                <video ref={videoRef} autoPlay muted playsInline className="aspect-video h-full w-full object-cover scale-x-[-1]" />
+          <CardContent className="space-y-4">
+            <div className="grid gap-4 sm:gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+              <div className="overflow-hidden rounded-2xl sm:rounded-3xl border border-border bg-slate-900">
+                <video ref={videoRef} autoPlay muted playsInline className="aspect-video h-full w-full object-cover" />
                 {!cameraReady ? (
-                  <div className="flex aspect-video items-center justify-center bg-muted/60 text-xs text-muted-foreground">
-                    Camera preview will appear here
+                  <div className="flex aspect-video items-center justify-center bg-slate-900/90 text-sm text-slate-300">
+                    Camera is starting...
                   </div>
                 ) : null}
               </div>
-              <div className="rounded-2xl border border-border bg-muted/20 p-5 space-y-3">
-                <div className="flex items-center gap-2">
-                  <Video className="h-5 w-5 text-blue-600 dark:text-blue-400" />
-                  <p className="text-sm font-bold text-foreground">Webcam Verification</p>
+              <div className="rounded-2xl sm:rounded-3xl border border-border bg-muted/40 p-4 sm:p-6">
+                <div className="flex items-center gap-3">
+                  <Video className="h-5 w-5 text-cyan-600 dark:text-cyan-300" />
+                  <p className="font-medium">Webcam readiness</p>
                 </div>
-                <p className="text-xs leading-relaxed text-muted-foreground">
-                  Position your camera at eye level with good lighting. An active stream validates camera readiness.
+                <p className="mt-3 text-sm leading-6 sm:leading-7 text-muted-foreground">
+                  Start the webcam preview. A live stream counts as a successful camera check.
                 </p>
-                <div className="pt-2 flex flex-wrap items-center gap-3">
-                  <Button onClick={() => void startCamera()} className="h-10 rounded-xl bg-blue-600 text-white hover:bg-blue-700 font-semibold px-4">
+                <div className="mt-4 flex flex-wrap items-center gap-3">
+                  <Button onClick={() => void startCamera()} className="bg-cyan-500 text-slate-950 hover:bg-cyan-400 dark:bg-cyan-400 dark:hover:bg-cyan-300">
                     Start Camera
                   </Button>
-                  {statusChip(cameraReady, "Camera Ready", "Camera Inactive")}
+                  {statusChip(cameraReady, "Camera working", "Camera not ready")}
                 </div>
-                {cameraError ? <p className="text-xs font-medium text-rose-500 bg-rose-500/10 p-3 rounded-xl border border-rose-500/20">{cameraError}</p> : null}
+                {cameraError ? <p className="mt-4 text-sm text-rose-600 dark:text-rose-300">{cameraError}</p> : null}
               </div>
             </div>
-            <div className="flex justify-end border-t border-border/60 pt-4">
+            <div className="flex justify-end">
               <Button
                 onClick={() => void continueAfterCamera()}
                 disabled={!cameraReady}
-                className="h-11 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 font-semibold px-6 shadow-md shadow-emerald-600/20"
+                className="w-full sm:w-auto bg-emerald-500 text-slate-950 hover:bg-emerald-400 dark:bg-emerald-400 dark:hover:bg-emerald-300"
               >
-                Start Live Interview
+                Start Interview
               </Button>
             </div>
           </CardContent>
         </Card>
       )}
 
-      {/* STEP 6: Live Interview */}
       {currentStep === 6 && (
-        <div className="grid gap-6 xl:grid-cols-[1.1fr_1fr] items-start">
-          <Card className="border-border bg-card rounded-2xl shadow-sm overflow-hidden">
-            <CardHeader className="border-b border-border/60 bg-muted/20 pb-4">
-              <CardTitle className="text-base font-bold text-foreground">Candidate Live Video</CardTitle>
-              <CardDescription className="text-xs text-muted-foreground">
-                Your video remains live for AI non-verbal evaluation.
+        <div className="grid gap-4 sm:gap-6 xl:grid-cols-[1.2fr_1fr]">
+          <Card className="border-border bg-card text-card-foreground">
+            <CardHeader>
+              <CardTitle>Candidate Live Camera</CardTitle>
+              <CardDescription className="text-muted-foreground">
+                Live video feed stays visible throughout the interview.
               </CardDescription>
             </CardHeader>
-            <CardContent className="space-y-4 pt-5">
-              <div className="overflow-hidden rounded-2xl border border-border bg-muted/40 shadow-inner">
-                <video ref={videoRef} autoPlay muted playsInline className="aspect-video h-full w-full object-cover scale-x-[-1]" />
+            <CardContent className="space-y-4">
+              <div className="overflow-hidden rounded-2xl sm:rounded-3xl border border-border bg-slate-900">
+                <video ref={videoRef} autoPlay muted playsInline className="aspect-video h-full w-full object-cover" />
               </div>
-              <div className="grid gap-2.5 sm:grid-cols-3">
-                <div className="rounded-xl border border-border bg-muted/20 p-3">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Candidate</p>
-                  <p className="mt-1 text-sm font-bold text-foreground truncate">{form.name}</p>
+              <div className="grid gap-3 sm:grid-cols-3">
+                <div className="rounded-2xl border border-border bg-muted/40 p-3 sm:p-4">
+                  <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground">Candidate</p>
+                  <p className="mt-1 sm:mt-2 font-medium truncate">{form.name}</p>
                 </div>
-                <div className="rounded-xl border border-border bg-muted/20 p-3">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Target Role</p>
-                  <p className="mt-1 text-sm font-bold text-foreground truncate">{form.jobRole}</p>
+                <div className="rounded-2xl border border-border bg-muted/40 p-3 sm:p-4">
+                  <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground">Role</p>
+                  <p className="mt-1 sm:mt-2 font-medium truncate">{form.jobRole}</p>
                 </div>
-                <div className="rounded-xl border border-border bg-muted/20 p-3">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Question</p>
-                  <p className="mt-1 text-sm font-bold text-blue-600 dark:text-blue-400">
-                    {currentQuestionIndex + 1} of {questions.length}
+                <div className="rounded-2xl border border-border bg-muted/40 p-3 sm:p-4">
+                  <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground">Question</p>
+                  <p className="mt-1 sm:mt-2 font-medium">
+                    {currentQuestionIndex + 1}/{questions.length}
                   </p>
                 </div>
               </div>
             </CardContent>
           </Card>
 
-          <Card className="border-border bg-card rounded-2xl shadow-sm overflow-hidden">
-            <CardHeader className="border-b border-border/60 bg-muted/20 pb-4">
-              <CardTitle className="text-base font-bold text-foreground">AI HR Recruiter</CardTitle>
-              <CardDescription className="text-xs text-muted-foreground">
-                Listen to the spoken question, record your answer, and submit for evaluation.
+          <Card className="border-border bg-card text-card-foreground">
+            <CardHeader>
+              <CardTitle>AI HR Recruiter</CardTitle>
+              <CardDescription className="text-muted-foreground">
+                Recruiter avatar asks one personalized interview question at a time.
               </CardDescription>
             </CardHeader>
-            <CardContent className="space-y-4 pt-5">
-              <div className="rounded-2xl border border-blue-500/20 bg-blue-500/5 p-4">
-                <div className="flex items-center gap-4">
-                  <div className="relative h-20 w-20 overflow-hidden rounded-2xl border border-border shadow-sm shrink-0">
+            <CardContent className="space-y-4 sm:space-y-5">
+              <div className="rounded-2xl sm:rounded-3xl border border-cyan-500/25 bg-cyan-500/10 p-4">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                  <div className="relative h-20 w-20 sm:h-24 sm:w-24 shrink-0 overflow-hidden rounded-2xl sm:rounded-3xl border border-border">
                     <Image
                       src={recruiterAvatar}
                       alt="AI HR recruiter avatar"
                       fill
-                      sizes="80px"
+                      sizes="96px"
                       className="object-cover"
                       priority
                     />
                     <div
                       className={cn(
-                        "absolute inset-0 rounded-2xl transition-all",
-                        hrSpeaking ? "animate-pulse bg-blue-500/20" : "bg-transparent"
+                        "absolute inset-0 rounded-2xl sm:rounded-3xl transition-all",
+                        hrSpeaking ? "animate-pulse bg-cyan-300/15" : "bg-transparent"
                       )}
                     />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-xs font-bold text-foreground">AI Recruiter</span>
+                    <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                      <p className="text-xs uppercase tracking-[0.25em] text-cyan-700 dark:text-cyan-300">AI HR Recruiter</p>
                       <span
                         className={cn(
-                          "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold",
+                          "inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs",
                           hrSpeaking
-                            ? "border-blue-500/30 bg-blue-500/15 text-blue-600 dark:text-blue-400"
-                            : "border-border bg-muted/40 text-muted-foreground"
+                            ? "border-cyan-500/35 bg-cyan-500/15 text-cyan-800 dark:border-cyan-300/30 dark:bg-cyan-300/15 dark:text-cyan-100"
+                            : "border-border bg-background/70 text-muted-foreground"
                         )}
                       >
-                        <Radio className={cn("h-3 w-3", hrSpeaking ? "animate-pulse" : "")} />
-                        {hrSpeaking ? "Speaking..." : "Listening"}
+                        <Radio className={cn("h-3.5 w-3.5", hrSpeaking ? "animate-pulse" : "")} />
+                        {hrSpeaking ? "HR is speaking..." : "Waiting for your answer"}
                       </span>
                     </div>
-                    <p className="mt-2 text-xs sm:text-sm font-medium leading-relaxed text-foreground">
-                      {questions[currentQuestionIndex]}
-                    </p>
+                    <p className="mt-3 text-sm leading-6 sm:leading-7 text-foreground">{questions[currentQuestionIndex]}</p>
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-border bg-muted/20 p-4 space-y-3">
-                <div className="flex flex-wrap items-center gap-2">
+              <div className="rounded-2xl sm:rounded-3xl border border-border bg-muted/35 p-4">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                   {!interviewRecording ? (
                     <Button
                       onClick={startAnswerRecording}
                       disabled={hrSpeaking}
-                      className="h-9 rounded-xl bg-blue-600 text-white hover:bg-blue-700 font-semibold px-3 text-xs"
+                      className="bg-cyan-500 text-slate-950 hover:bg-cyan-400 dark:bg-cyan-400 dark:hover:bg-cyan-300"
                     >
-                      <Mic className="mr-1.5 h-3.5 w-3.5" />
-                      Record Answer
+                      <Mic className="h-4 w-4" />
+                      Start Answer Recording
                     </Button>
                   ) : (
                     <Button
                       onClick={stopAnswerRecording}
                       variant="outline"
-                      className="h-9 rounded-xl border-rose-500/30 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 font-semibold px-3 text-xs"
                     >
-                      <MicOff className="mr-1.5 h-3.5 w-3.5" />
+                      <MicOff className="h-4 w-4" />
                       Stop Recording
                     </Button>
                   )}
@@ -854,51 +818,53 @@ export default function InterviewWorkflow() {
                       window.speechSynthesis.speak(utterance);
                     }}
                     variant="outline"
-                    className="h-9 rounded-xl border-border px-3 text-xs hover:bg-muted"
                   >
-                    <Phone className="mr-1.5 h-3.5 w-3.5" />
-                    Replay
+                    <Phone className="h-4 w-4" />
+                    Replay Question
                   </Button>
                 </div>
                 <Textarea
                   value={currentAnswer}
                   onChange={(event) => setCurrentAnswer(event.target.value)}
-                  placeholder="Spoken answer will appear here or can be typed manually..."
-                  className="min-h-32 rounded-xl border-border bg-background/80 text-foreground text-xs leading-relaxed"
+                  placeholder="The candidate's spoken answer appears here and can also be edited manually..."
+                  className="mt-4 min-h-32 sm:min-h-40 border-input bg-background text-foreground"
                 />
-                {interviewError ? <p className="text-xs font-medium text-rose-500 bg-rose-500/10 p-2.5 rounded-xl border border-rose-500/20">{interviewError}</p> : null}
-                <div className="flex justify-end pt-1">
+                <p className="mt-3 text-xs text-muted-foreground">
+                  Each new question now starts with a fresh answer box. Record only after the HR speaking indicator stops.
+                </p>
+                {interviewError ? <p className="mt-3 text-sm text-rose-600 dark:text-rose-300">{interviewError}</p> : null}
+                <div className="mt-4 flex justify-end">
                   <Button
                     onClick={() => void submitAnswer()}
                     disabled={evaluationLoading}
-                    className="h-10 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 font-semibold px-5 shadow-md shadow-emerald-600/20 text-xs"
+                    className="w-full sm:w-auto bg-emerald-500 text-slate-950 hover:bg-emerald-400 dark:bg-emerald-400 dark:hover:bg-emerald-300"
                   >
-                    {evaluationLoading ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : null}
-                    {currentQuestionIndex === questions.length - 1 ? "Finish Interview & View Report" : "Submit Answer"}
+                    {evaluationLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                    {currentQuestionIndex === questions.length - 1 ? "Finish Interview" : "Submit Answer"}
                   </Button>
                 </div>
               </div>
 
               {latestFeedback ? (
-                <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-4 space-y-1.5">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Latest Evaluation</p>
-                  <p className="text-2xl font-extrabold text-foreground">{latestFeedback.score}/10</p>
-                  <p className="text-xs leading-relaxed text-muted-foreground">{latestFeedback.feedback}</p>
+                <div className="rounded-2xl sm:rounded-3xl border border-emerald-500/30 bg-emerald-500/10 p-4 sm:p-5">
+                  <p className="text-xs uppercase tracking-[0.25em] text-emerald-700 dark:text-emerald-200">Latest Evaluation</p>
+                  <p className="mt-2 sm:mt-3 text-2xl sm:text-3xl font-semibold text-foreground">{latestFeedback.score}/10</p>
+                  <p className="mt-2 sm:mt-3 text-sm leading-6 sm:leading-7 text-foreground/90">{latestFeedback.feedback}</p>
                 </div>
               ) : null}
 
-              <div className="grid gap-2.5 sm:grid-cols-2">
-                <div className="rounded-xl border border-border bg-muted/20 p-3">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Answered</p>
-                  <p className="mt-1 text-xl font-bold text-foreground">{answers.filter(Boolean).length} / {questions.length}</p>
+              <div className="grid gap-3 grid-cols-2">
+                <div className="rounded-2xl border border-border bg-muted/40 p-4">
+                  <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground">Answered</p>
+                  <p className="mt-2 text-2xl font-semibold">{answers.filter(Boolean).length}</p>
                 </div>
-                <div className="rounded-xl border border-border bg-muted/20 p-3">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Average Score</p>
-                  <p className="mt-1 text-xl font-bold text-blue-600 dark:text-blue-400">
+                <div className="rounded-2xl border border-border bg-muted/40 p-4">
+                  <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground">Average Score</p>
+                  <p className="mt-2 text-2xl font-semibold">
                     {evaluations.length
                       ? (evaluations.reduce((sum, item) => sum + item.score, 0) / evaluations.length).toFixed(1)
                       : "0.0"}
-                    <span className="text-xs font-normal text-muted-foreground"> / 10</span>
+                    /10
                   </p>
                 </div>
               </div>

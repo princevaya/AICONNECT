@@ -39,8 +39,9 @@ export default function ForgotPassword() {
             });
 
             setSuccessfulCreation(true);
-        } catch (err: any) {
-            setError(err.errors?.[0]?.longMessage || "Failed to send reset code");
+        } catch (err: unknown) {
+            const clerkErr = err as { errors?: Array<{ longMessage?: string }> } | null;
+            setError(clerkErr?.errors?.[0]?.longMessage || "Failed to send reset code");
         } finally {
             setIsLoading(false);
         }
@@ -77,20 +78,21 @@ export default function ForgotPassword() {
             } else {
                 setError("Password reset failed. Please try again.");
             }
-        } catch (err: any) {
-            setError(err.errors?.[0]?.longMessage || "Invalid code or password");
+        } catch (err: unknown) {
+            const clerkErr = err as { errors?: Array<{ longMessage?: string }> } | null;
+            setError(clerkErr?.errors?.[0]?.longMessage || "Invalid code or password");
         } finally {
             setIsLoading(false);
         }
     };
 
     return (
-        <div className="min-h-screen w-full flex items-center justify-center p-4 relative overflow-hidden">
+        <div className="w-full flex items-center justify-center py-4 relative">
             {/* Background gradients */}
-            <div className="absolute inset-0 -z-10">
-                <div className="absolute top-0 -left-4 w-72 h-72 bg-orange-300 dark:bg-orange-900/20 rounded-full mix-blend-multiply dark:mix-blend-normal filter blur-xl opacity-70 animate-blob" />
-                <div className="absolute top-0 -right-4 w-72 h-72 bg-red-300 dark:bg-red-900/20 rounded-full mix-blend-multiply dark:mix-blend-normal filter blur-xl opacity-70 animate-blob animation-delay-2000" />
-                <div className="absolute -bottom-8 left-20 w-72 h-72 bg-teal-300 dark:bg-teal-900/20 rounded-full mix-blend-multiply dark:mix-blend-normal filter blur-xl opacity-70 animate-blob animation-delay-4000" />
+            <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+                <div className="absolute top-0 -left-4 w-56 h-56 sm:w-72 sm:h-72 bg-orange-300 dark:bg-orange-900/20 rounded-full mix-blend-multiply dark:mix-blend-normal filter blur-xl opacity-70 animate-blob" />
+                <div className="absolute top-0 -right-4 w-56 h-56 sm:w-72 sm:h-72 bg-red-300 dark:bg-red-900/20 rounded-full mix-blend-multiply dark:mix-blend-normal filter blur-xl opacity-70 animate-blob animation-delay-2000" />
+                <div className="absolute -bottom-8 left-20 w-56 h-56 sm:w-72 sm:h-72 bg-teal-300 dark:bg-teal-900/20 rounded-full mix-blend-multiply dark:mix-blend-normal filter blur-xl opacity-70 animate-blob animation-delay-4000" />
             </div>
 
             <Card className="w-full max-w-md shadow-2xl border-border/50 backdrop-blur-sm bg-background/95">

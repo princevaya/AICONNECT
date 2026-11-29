@@ -1,10 +1,11 @@
 import AnimationContainer from "@/components/global/animation-container";
 import MaxWidthWrapper from "@/components/global/max-width-wrapper";
+import { ShareInsightButton } from "@/components/marketing/interactive-actions";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { findBlogPost, getAllBlogPosts } from "@/constants/blog";
 import { format } from "date-fns";
-import { ArrowLeft, Clock, Share2, Tag } from "lucide-react";
+import { ArrowLeft, Clock, Tag } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -31,22 +32,19 @@ const BlogArticlePage = async ({ params }: BlogArticlePageProps) => {
     <div className="relative overflow-hidden bg-[radial-gradient(circle_at_top,rgba(94,234,212,0.08),transparent_60%)] pb-20">
       <MaxWidthWrapper className="relative z-10">
         <AnimationContainer>
-          <div className="flex flex-wrap items-center justify-between gap-4 py-10">
+          <div className="flex flex-wrap items-center justify-between gap-3 py-6 sm:py-10">
             <Button variant="outline" className="gap-2" asChild>
               <Link href="/blog">
                 <ArrowLeft className="h-4 w-4" />
                 Back to journal
               </Link>
             </Button>
-            <Button variant="ghost" className="gap-2 text-muted-foreground">
-              Share insight
-              <Share2 className="h-4 w-4" />
-            </Button>
+            <ShareInsightButton />
           </div>
         </AnimationContainer>
 
         <AnimationContainer delay={0.1}>
-          <header className="space-y-6 pb-12">
+          <header className="space-y-5 pb-8 sm:pb-12">
             <div className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-card/60 px-4 py-1 text-xs uppercase tracking-[0.2em] text-muted-foreground">
               {post.category}
             </div>
@@ -54,10 +52,10 @@ const BlogArticlePage = async ({ params }: BlogArticlePageProps) => {
               <p className="text-sm font-medium text-muted-foreground">
                 {post.author} · {format(new Date(post.date), "PPP")}
               </p>
-              <h1 className="text-balance font-heading text-4xl leading-tight text-foreground sm:text-5xl md:text-6xl">
+              <h1 className="text-balance font-heading text-3xl leading-tight text-foreground sm:text-5xl md:text-6xl">
                 {post.title}
               </h1>
-              <p className="text-lg text-muted-foreground">{post.excerpt}</p>
+              <p className="text-base sm:text-lg text-muted-foreground">{post.excerpt}</p>
             </div>
             <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
               <span className="flex items-center gap-2">

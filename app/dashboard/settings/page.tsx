@@ -202,7 +202,7 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="p-4 sm:p-8 max-w-5xl mx-auto min-h-[calc(100vh-4rem)]">
+    <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-4 sm:py-8 min-h-[calc(100vh-4rem)]">
       <div className="flex items-center gap-3 sm:gap-4 mb-6 sm:mb-8">
         <Link href="/dashboard">
           <Button variant="outline" size="icon" className="rounded-full">
@@ -223,15 +223,15 @@ export default function SettingsPage() {
 
       <div className="flex flex-col md:flex-row gap-6 sm:gap-8">
         {/* Settings Navigation */}
-        <aside className="w-full md:w-64 flex md:flex-col gap-1 overflow-x-auto pb-1 md:pb-0">
-          <button onClick={() => setActiveTab("account")} className={`shrink-0 md:w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors ${activeTab === "account" ? "bg-primary/10 text-primary font-medium" : "hover:bg-muted"}`}>
-            <User className="h-4 w-4" /> Account Profile
+        <aside className="w-full md:w-64 flex md:flex-col gap-1.5 overflow-x-auto pb-2 md:pb-0">
+          <button onClick={() => setActiveTab("account")} className={`shrink-0 md:w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm border md:border-transparent transition-colors ${activeTab === "account" ? "bg-primary/10 text-primary font-medium border-primary/30" : "border-border/60 hover:bg-muted"}`}>
+            <User className="h-4 w-4 shrink-0" /> Account Profile
           </button>
-          <button onClick={() => setActiveTab("notifications")} className={`shrink-0 md:w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors ${activeTab === "notifications" ? "bg-primary/10 text-primary font-medium" : "hover:bg-muted"}`}>
-            <Bell className="h-4 w-4" /> Notifications
+          <button onClick={() => setActiveTab("notifications")} className={`shrink-0 md:w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm border md:border-transparent transition-colors ${activeTab === "notifications" ? "bg-primary/10 text-primary font-medium border-primary/30" : "border-border/60 hover:bg-muted"}`}>
+            <Bell className="h-4 w-4 shrink-0" /> Notifications
           </button>
-          <button onClick={() => setActiveTab("privacy")} className={`shrink-0 md:w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors ${activeTab === "privacy" ? "bg-primary/10 text-primary font-medium" : "hover:bg-muted"}`}>
-            <Shield className="h-4 w-4" /> Privacy & Security
+          <button onClick={() => setActiveTab("privacy")} className={`shrink-0 md:w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm border md:border-transparent transition-colors ${activeTab === "privacy" ? "bg-primary/10 text-primary font-medium border-primary/30" : "border-border/60 hover:bg-muted"}`}>
+            <Shield className="h-4 w-4 shrink-0" /> Privacy & Security
           </button>
         </aside>
 
@@ -308,10 +308,10 @@ export default function SettingsPage() {
                   { key: "browserNotifications" as const, label: "Browser / Mobile Push", desc: "Show desktop & mobile PWA notifications via service worker." },
                   { key: "soundAlerts" as const, label: "Sound Alerts", desc: "Play ringtone & subtle sound cues for new activity." },
                 ].map((item) => (
-                  <div key={item.key} className="flex items-center justify-between gap-3 p-4 border rounded-lg">
-                    <div>
+                  <div key={item.key} className="flex items-center justify-between gap-3 p-3.5 sm:p-4 border rounded-lg">
+                    <div className="min-w-0">
                       <p className="text-sm font-medium">{item.label}</p>
-                      <p className="text-xs text-muted-foreground">{item.desc}</p>
+                      <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer shrink-0">
                       <input
