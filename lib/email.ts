@@ -246,3 +246,84 @@ export async function sendMeetingInvite({
   });
   return { sent: true };
 }
+
+export function hasEmailProviderConfigured(): boolean {
+  return getMeetingSender() !== null;
+}
+
+export async function sendFriendInvitationEmail({
+  to,
+  inviterName,
+  inviteUrl,
+  expiresInDays = 7,
+}: {
+  to: string;
+  inviterName: string;
+  inviteUrl: string;
+  expiresInDays?: number;
+}): Promise<{ sent: boolean; skipped?: boolean }> {
+  const sender = getMeetingSender();
+  if (!sender) {
+    return { sent: false, skipped: true };
+  }
+
+  const cleanInviter = inviterName.trim() || "A friend";
+  const headline = `${cleanInviter} invited you to join AIConnect!`;
+  const safeHeadline = escapeHtml(headline);
+  const safeInviter = escapeHtml(cleanInviter);
+  const safeInviteUrl = escapeHtml(inviteUrl);
+
+  const html = `
+    <div style="font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f8fafc; padding: 32px 16px; color: #0f172a;">
+      <div style="max-width: 540px; margin: 0 auto; background-color: #ffffff; border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);">
+        <div style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); padding: 32px 24px; text-align: center;">
+          <h1 style="color: #ffffff; margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em;">${safeHeadline}</h1>
+          <p style="color: #dbeafe; margin: 8px 0 0 0; font-size: 14px;">Connect, message, and collaborate securely on AIConnect.</p>
+        </div>
+
+        <div style="padding: 32px 24px; background-color: #ffffff;">
+          <p style="margin: 0 0 16px 0; font-size: 15px; line-height: 1.6; color: #334155;">
+            Hi there,
+          </p>
+          <p style="margin: 0 0 24px 0; font-size: 15px; line-height: 1.6; color: #334155;">
+            <strong>${safeInviter}</strong> wants to connect with you on <strong>AIConnect</strong>. Accept this invitation to create your account or sign in, and you&apos;ll receive a friend request from ${safeInviter} automatically.
+          </p>
+
+          <div style="text-align: center; margin: 28px 0;">
+            <a href="${safeInviteUrl}" style="display: inline-block; padding: 14px 32px; background-color: #2563eb; color: #ffffff; font-weight: 600; font-size: 15px; border-radius: 10px; text-decoration: none;">
+              Accept Invitation
+            </a>
+          </div>
+
+          <div style="border-top: 1px solid #e2e8f0; padding-top: 18px; font-size: 13px; color: #64748b;">
+            <p style="margin: 0 0 6px 0;">Or copy and open this link in your browser:</p>
+            <a href="${safeInviteUrl}" style="color: #2563eb; text-decoration: underline; word-break: break-all;">${safeInviteUrl}</a>
+            <p style="margin: 12px 0 0 0; font-size: 12px; color: #94a3b8;">This invitation expires in ${expiresInDays} days.</p>
+          </div>
+        </div>
+
+        <div style="background-color: #f8fafc; padding: 16px 24px; text-align: center; font-size: 12px; color: #94a3b8; border-top: 1px solid #e2e8f0;">
+          Sent via AIConnect &bull; If you weren&apos;t expecting this invite, you can safely ignore this email.
+        </div>
+      </div>
+    </div>
+  `;
+
+  if (sender.type === "resend") {
+    await sender.client.emails.send({
+      from: process.env.RESEND_FROM ?? "AIConnect <onboarding@resend.dev>",
+      to,
+      subject: headline,
+      html,
+    });
+    return { sent: true };
+  }
+
+  await sender.client.sendMail({
+    from: `"AIConnect" <${process.env.GMAIL_USER}>`,
+    to,
+    subject: headline,
+    html,
+  });
+  return { sent: true };
+}

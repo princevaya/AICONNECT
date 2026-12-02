@@ -85,6 +85,8 @@ model User {
   externalChatRoomKeys               ExternalChatRoomKey[]
   externalChatStarredMessages        ExternalChatStarredMessage[]
   pushSubscriptions                  PushSubscription[]
+  sentUserInvitations                UserInvitation[]                @relation("UserInvitationsSent")
+  receivedUserInvitations            UserInvitation[]                @relation("UserInvitationsReceived")
 
   @@map("users")
 }
@@ -1011,4 +1013,28 @@ model PushSubscription {
 
   @@index([userId], map: "idx_push_subscriptions_user")
   @@map("push_subscriptions")
+}
+
+model UserInvitation {
+  id                String    @id @default(cuid())
+  inviterId         String    @map("inviter_id")
+  recipientId       String?   @map("recipient_id")
+  kind              String    @default("email")
+  email             String?
+  token             String    @unique
+  clerkInvitationId String?   @map("clerk_invitation_id")
+  status            String    @default("pending")
+  expiresAt         DateTime  @map("expires_at")
+  acceptedAt        DateTime? @map("accepted_at")
+  revokedAt         DateTime? @map("revoked_at")
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+
+  inviter   User  @relation("UserInvitationsSent", fields: [inviterId], references: [id], onDelete: Cascade)
+  recipient User? @relation("UserInvitationsReceived", fields: [recipientId], references: [id], onDelete: SetNull)
+
+  @@index([inviterId, createdAt], map: "idx_user_invitations_inviter_created")
+  @@index([email, status], map: "idx_user_invitations_email_status")
+  @@index([recipientId], map: "idx_user_invitations_recipient")
+  @@map("user_invitations")
 }

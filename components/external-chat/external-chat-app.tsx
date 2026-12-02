@@ -67,6 +67,7 @@ import DirectCallModal from "@/components/external-chat/direct-call-modal";
 import IncomingCallModal from "@/components/external-chat/incoming-call-modal";
 import StatusTabContent from "@/components/external-chat/status-tab-content";
 import StatusViewer from "@/components/external-chat/status-viewer";
+import InviteFriendsPanel from "@/components/invitations/invite-friends-panel";
 import {
   computeKeyFingerprint,
   decryptMessageText,
@@ -502,7 +503,7 @@ export default function ExternalChatApp() {
   const [incoming, setIncoming] = useState<Pending[]>([]);
   const [outgoingRequests, setOutgoingRequests] = useState<OutgoingPending[]>([]);
   const [connections, setConnections] = useState<Connection[]>([]);
-  const [navSection, setNavSection] = useState<"chats" | "calls" | "status" | "friends">("chats");
+  const [navSection, setNavSection] = useState<"chats" | "calls" | "status" | "friends" | "invite">("chats");
   const [directoryUsers, setDirectoryUsers] = useState<UserRow[]>([]);
   const [directorySearch, setDirectorySearch] = useState("");
   const [loadingDirectory, setLoadingDirectory] = useState(false);
@@ -1247,8 +1248,13 @@ export default function ExternalChatApp() {
   }, [activeRoomCode, authCooldownUntil, authLoaded, authUserId, loadConnections, loadMessages, loadRooms]);
 
   useEffect(() => {
-    if (typeof window !== "undefined" && "Notification" in window) {
-      setPushPermission(Notification.permission);
+    if (typeof window !== "undefined") {
+      if (new URLSearchParams(window.location.search).get("tab") === "invite") {
+        setNavSection("invite");
+      }
+      if ("Notification" in window) {
+        setPushPermission(Notification.permission);
+      }
     }
     if (typeof navigator !== "undefined" && "serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js").catch(() => undefined);
@@ -1261,6 +1267,13 @@ export default function ExternalChatApp() {
     const bootstrap = async () => {
       const profileLoaded = await loadProfile();
       if (!profileLoaded || cancelled) return;
+      await fetch("/api/invitations/claim", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: "{}",
+      }).catch(() => undefined);
+      if (cancelled) return;
       await Promise.all([
         loadConnections(),
         loadRooms(),
@@ -3497,7 +3510,7 @@ export default function ExternalChatApp() {
 
   return (
     <div className="whatsapp-scrollbar h-[100dvh] w-full overflow-hidden">
-      <ChatShell className="whatsapp-shell" infoOpen={!infoPanelCollapsed}>
+      <ChatShell className="whatsapp-shell" infoOpen={navSection !== "invite" && !infoPanelCollapsed}>
         <nav
           aria-label="WhatsApp navigation"
           className="hidden lg:flex flex-col items-center justify-between py-3 px-1.5 bg-[#F0F2F5] dark:bg-[#202C33] border-r border-[#E9EDEF] dark:border-[#222D34] select-none"
@@ -3529,6 +3542,12 @@ export default function ExternalChatApp() {
                 label: "Add Friend",
                 icon: UserPlus,
                 badge: incoming.length,
+              },
+              {
+                id: "invite" as const,
+                label: "Invite Friends",
+                icon: UserPlus,
+                badge: 0,
               },
             ].map((tab) => {
               const Icon = tab.icon;
@@ -3628,7 +3647,9 @@ export default function ExternalChatApp() {
                   ? "Status"
                   : navSection === "friends"
                     ? "Add Friend"
-                    : "Chats"}
+                    : navSection === "invite"
+                      ? "Invite Friends"
+                      : "Chats"}
             </h1>
             <div className="flex items-center gap-1">
               <Button
@@ -3752,6 +3773,30 @@ export default function ExternalChatApp() {
             </div>
           ) : navSection === "friends" ? (
             renderAddFriendDirectory()
+          ) : navSection === "invite" ? (
+            <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 py-2">
+              <div className="rounded-xl border border-[#E9EDEF] dark:border-[#222D34] bg-[#F5F6F6] dark:bg-[#202C33] p-3.5 space-y-2">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#00A884]">
+                  How Invites Work
+                </p>
+                <ol className="list-inside list-decimal space-y-1.5 text-xs text-[#54656F] dark:text-[#AEBAC1]">
+                  <li>Share your unique referral link, WhatsApp invite, or send a direct email.</li>
+                  <li>Your friend signs up or signs in using that invite.</li>
+                  <li>A normal pending friend request is automatically sent from you.</li>
+                  <li>Once they accept in Friends, direct chat unlocks.</li>
+                </ol>
+              </div>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setNavSection("friends")}
+                className="justify-start gap-2 border-[#E9EDEF] dark:border-[#222D34] text-xs text-[#111B21] dark:text-[#E9EDEF]"
+              >
+                <UserPlus className="h-3.5 w-3.5 text-[#00A884]" />
+                View Friends &amp; Requests
+              </Button>
+            </div>
           ) : (
             <>
               <div className="px-3 pb-2">
@@ -3993,6 +4038,13 @@ export default function ExternalChatApp() {
         </ChatPanel>
 
         <ChatPanel className="flex min-h-0 flex-col whatsapp-panel bg-[#EFEAE2] dark:bg-[#0B141A]">
+          {navSection === "invite" ? (
+            <InviteFriendsPanel
+              onBackToChats={() => setNavSection("chats")}
+              onOpenMobileSidebar={() => setMobileSidebarOpen(true)}
+            />
+          ) : (
+            <>
           <div className="sticky top-0 z-10 border-b border-[#E9EDEF] dark:border-[#222D34] bg-[#F0F2F5] dark:bg-[#202C33] px-2 py-2 sm:px-3 whatsapp-header">
             <div className="flex items-center justify-between gap-1.5 sm:gap-2">
               <div className="flex min-w-0 flex-1 items-center gap-1 sm:gap-2">
@@ -5023,9 +5075,11 @@ export default function ExternalChatApp() {
               </div>
             ) : null}
           </form>
+            </>
+          )}
         </ChatPanel>
 
-        <ChatPanel className={`${infoPanelCollapsed ? "hidden" : "fixed inset-y-0 right-0 z-40 flex w-[88vw] max-w-sm shadow-2xl lg:static lg:z-auto lg:w-auto lg:max-w-none lg:shadow-none"} min-h-0 flex-col p-3 whatsapp-panel bg-white dark:bg-[#111B21] border-l border-[#E9EDEF] dark:border-[#222D34]`}>
+        <ChatPanel className={`${infoPanelCollapsed || navSection === "invite" ? "hidden" : "fixed inset-y-0 right-0 z-40 flex w-[88vw] max-w-sm shadow-2xl lg:static lg:z-auto lg:w-auto lg:max-w-none lg:shadow-none"} min-h-0 flex-col p-3 whatsapp-panel bg-white dark:bg-[#111B21] border-l border-[#E9EDEF] dark:border-[#222D34]`}>
           <div className="mb-3 flex items-center justify-between gap-2 border-b border-[#E9EDEF] dark:border-[#222D34] pb-2.5">
             <div>
               <p className="text-sm font-semibold text-[#111B21] dark:text-[#E9EDEF]">Contact &amp; Room Info</p>
@@ -5794,12 +5848,13 @@ export default function ExternalChatApp() {
                 </Button>
               </div>
             </div>
-            <div className="mb-3 grid grid-cols-4 gap-1 rounded-lg border border-border/70 bg-muted/40 p-1">
+            <div className="mb-3 grid grid-cols-5 gap-1 rounded-lg border border-border/70 bg-muted/40 p-1">
               {[
                 { id: "chats" as const, label: "Chats", icon: MessageSquare },
                 { id: "calls" as const, label: "Calls", icon: History },
                 { id: "status" as const, label: "Status", icon: CircleDot },
                 { id: "friends" as const, label: "Friends", icon: UserPlus },
+                { id: "invite" as const, label: "Invite", icon: UserPlus },
               ].map((tab) => {
                 const Icon = tab.icon;
                 const active = navSection === tab.id;
@@ -5810,6 +5865,7 @@ export default function ExternalChatApp() {
                     onClick={() => {
                       setNavSection(tab.id);
                       if (tab.id === "calls") void loadCallHistory();
+                      if (tab.id === "invite") setMobileSidebarOpen(false);
                     }}
                     className={`flex items-center justify-center gap-1 rounded-md px-1.5 py-1.5 text-xs font-medium ${
                       active ? "bg-[#25D366] text-white" : "text-muted-foreground"
